@@ -28,7 +28,7 @@ The engine's original strength is around 400 Elo (estimated) at depth 3. The goa
 git clone https://github.com/Kodu-511/VitaminChess.git
 cd VitaminChess
 pip install pygame
-python chess/chess/ChessMain.py
+python chess/vitaminchess/ChessMain.py
 ```
 
 ## How to play

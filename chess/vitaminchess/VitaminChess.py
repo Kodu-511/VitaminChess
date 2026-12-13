@@ -1,5 +1,5 @@
 import random
-from chess import ChessEngine
+from vitaminchess import ChessEngine
 gs = ChessEngine.GameState()
 
 pieceScore = {"K": 0, "Q": 9, "R": 5, "B": 3, "N": 3, "p": 1}
