@@ -2,7 +2,7 @@ import copy
 
 import pytest
 
-from vitaminchess.ChessEngine import GameState
+from vitaminchess.core.ChessEngine import GameState
 from helpers import find_move, play
 
 

@@ -1,4 +1,4 @@
-from vitaminchess.ChessEngine import GameState
+from vitaminchess.core.ChessEngine import GameState
 from helpers import find_move, play
 
 OPEN = "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1"
