@@ -2,18 +2,21 @@
 #Run: python chess/vitaminchess/arena/match.py alphabeta random --games 4 --depth 2
 import argparse
 import csv
+import math
+import multiprocessing
 import sys
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 if __package__ in (None, ""): #run as a script: make the vitaminchess package importable
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from vitaminchess.core.ChessEngine import GameState
 from vitaminchess.engines.search import ENGINES, SearchLimits, get_engine
+from vitaminchess.heuristics import describe_heuristics, parse_heuristics
 
 START_FEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
 GAME_COLUMNS = ["game", "white", "black", "result", "reason", "plies", "white_avg_ms", "black_avg_ms",
-                "start_fen", "moves"]
+                "white_heuristics", "black_heuristics", "start_fen", "moves"]
 
 
 @dataclass
@@ -24,6 +27,8 @@ class GameRecord:
     result: str = "*" #1-0, 0-1 or 1/2-1/2
     reason: str = ""
     moves: list = field(default_factory=list) #moves in coordinate notation, e.g. e2e4
+    whiteHeuristics: str = ""
+    blackHeuristics: str = ""
     thinkMs: dict = field(default_factory=lambda: {"w": [], "b": []})
 
     def averageMs(self, colour):
@@ -36,7 +41,9 @@ Plays one game. maxPlies adjudicates a draw when the game runs too long.
 '''
 def play_game(white, black, whiteLimits, blackLimits, fen=None, maxPlies=200):
     gs = GameState(fen)
-    record = GameRecord(white, black, gs.getFen())
+    record = GameRecord(white, black, gs.getFen(),
+                        whiteHeuristics=describe_heuristics(whiteLimits.heuristics),
+                        blackHeuristics=describe_heuristics(blackLimits.heuristics))
     players = {True: (get_engine(white), whiteLimits), False: (get_engine(black), blackLimits)}
     while True:
         gs.getValidMoves()
@@ -63,24 +70,38 @@ def play_game(white, black, whiteLimits, blackLimits, fen=None, maxPlies=200):
 '''
 Plays `games` games between engines a and b, a taking white in the even-numbered ones.
 Every start position is played with both colours. seed varies the games reproducibly; None repeats them.
+jobs is how many games run at the same time, each in its own process.
 '''
-def run_match(a, b, games, limitsA, limitsB, startFens=None, maxPlies=200, seed=1, progress=None):
+def run_match(a, b, games, limitsA, limitsB, startFens=None, maxPlies=200, seed=1, progress=None, jobs=1):
     startFens = startFens or [START_FEN]
-    records = []
+    schedule = [] #play_game arguments for every game
     for game in range(games):
         aIsWhite = game % 2 == 0
         fen = startFens[(game // 2) % len(startFens)]
         seedA = None if seed is None else seed + 2 * game
         seedB = None if seed is None else seed + 2 * game + 1
-        la = SearchLimits(limitsA.depth, limitsA.time_ms, seedA)
-        lb = SearchLimits(limitsB.depth, limitsB.time_ms, seedB)
+        la = replace(limitsA, seed=seedA)
+        lb = replace(limitsB, seed=seedB)
         if aIsWhite:
-            record = play_game(a, b, la, lb, fen, maxPlies)
+            schedule.append((a, b, la, lb, fen, maxPlies))
         else:
-            record = play_game(b, a, lb, la, fen, maxPlies)
+            schedule.append((b, a, lb, la, fen, maxPlies))
+    if jobs > 1:
+        with multiprocessing.Pool(jobs) as pool:
+            return collect(pool.imap(playScheduled, schedule), progress)
+    return collect(map(playScheduled, schedule), progress)
+
+
+def playScheduled(arguments):
+    return play_game(*arguments)
+
+
+def collect(games, progress):
+    records = []
+    for record in games:
         records.append(record)
         if progress:
-            progress(game + 1, record)
+            progress(len(records), record)
     return records
 
 
@@ -99,6 +120,21 @@ def score_for_a(records):
     return wins, draws, losses
 
 
+'''
+Elo difference for engine a and its 95% margin, from the wins, draws and losses.
+None when a scored 0% or 100%, where the formula has no finite answer.
+'''
+def elo_difference(wins, draws, losses):
+    games = wins + draws + losses
+    score = (wins + draws / 2) / games if games else 0
+    if score <= 0 or score >= 1:
+        return None
+    variance = (wins * (1 - score) ** 2 + draws * (0.5 - score) ** 2 + losses * score ** 2) / games
+    error = 1.96 * math.sqrt(variance / games)
+    slope = 400 / math.log(10) / (score * (1 - score)) #Elo per unit of score at this point
+    return 400 * math.log10(score / (1 - score)), slope * error
+
+
 def write_games(records, path):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -107,7 +143,7 @@ def write_games(records, path):
         writer.writerow(GAME_COLUMNS)
         for i, r in enumerate(records, 1):
             writer.writerow([i, r.white, r.black, r.result, r.reason, len(r.moves), r.averageMs("w"),
-                             r.averageMs("b"), r.startFen, " ".join(r.moves)])
+                             r.averageMs("b"), r.whiteHeuristics, r.blackHeuristics, r.startFen, " ".join(r.moves)])
     return path
 
 
@@ -123,12 +159,17 @@ def main(argv=None):
                         help="time per move for both engines (iterative deepening up to the depth)")
     parser.add_argument("--max-plies", type=int, default=200, help="adjudicate a draw after this many plies")
     parser.add_argument("--seed", type=int, default=1, help="base seed for tie-breaking; -1 turns shuffling off")
+    parser.add_argument("--heuristics-a", default="default", help="engine a: all, none, default or a list")
+    parser.add_argument("--heuristics-b", default="default", help="engine b: all, none, default or a list")
+    parser.add_argument("--jobs", type=int, default=1, help="games to play at the same time")
     parser.add_argument("--positions", default=None, help="CSV with name and fen columns to use as openings")
     parser.add_argument("--out", default=None, help="write one CSV row per game here")
     args = parser.parse_args(argv)
 
-    limitsA = SearchLimits(args.depth_a or args.depth, args.time_ms)
-    limitsB = SearchLimits(args.depth_b or args.depth, args.time_ms)
+    limitsA = SearchLimits(args.depth_a or args.depth, args.time_ms,
+                           heuristics=parse_heuristics(args.heuristics_a))
+    limitsB = SearchLimits(args.depth_b or args.depth, args.time_ms,
+                           heuristics=parse_heuristics(args.heuristics_b))
     startFens = None
     if args.positions:
         from vitaminchess.arena.benchmark import load_positions
@@ -139,9 +180,14 @@ def main(argv=None):
             n, record.white, record.black, record.result, record.reason, len(record.moves)), flush=True)
 
     records = run_match(args.a, args.b, args.games, limitsA, limitsB, startFens, args.max_plies,
-                        None if args.seed == -1 else args.seed, progress)
+                        None if args.seed == -1 else args.seed, progress, args.jobs)
     wins, draws, losses = score_for_a(records)
-    print("%s vs %s: +%d =%d -%d" % (args.a, args.b, wins, draws, losses))
+    print("%s (%s) vs %s (%s): +%d =%d -%d" % (
+        args.a, describe_heuristics(limitsA.heuristics), args.b, describe_heuristics(limitsB.heuristics),
+        wins, draws, losses))
+    elo = elo_difference(wins, draws, losses)
+    if elo is not None:
+        print("Elo difference: %+.0f +/- %.0f (95%%)" % elo)
     if args.out:
         print("wrote", write_games(records, args.out))
 

@@ -11,6 +11,7 @@ import pygame as p
 sys.path.insert(0, str(Path(__file__).resolve().parents[2])) #the chess/ folder, so vitaminchess imports work
 from vitaminchess.core import ChessEngine
 from vitaminchess.engines import search
+from vitaminchess.heuristics import parse_heuristics
 
 BOARD_WIDTH = BOARD_HEIGHT = 512
 MoveLogPanelWidth = 250
@@ -44,6 +45,8 @@ def parseArgs(argv=None):
     parser.add_argument("--depth", type=int, default=3, help="engine search depth in plies")
     parser.add_argument("--time-ms", type=int, default=None,
                         help="engine time per move; uses iterative deepening up to --depth")
+    parser.add_argument("--heuristics", type=parse_heuristics, default="default",
+                        help="all, none, default, or a list like ordering")
     return parser.parse_args(argv)
 
 '''
@@ -146,7 +149,8 @@ def main():
         #AI move finder
         if not gameOver and not humanTurn:
             engineName = players['w' if gs.whiteToMove else 'b']
-            limits = search.SearchLimits(depth=depth, time_ms=args.time_ms, seed=random.randrange(2**32))
+            limits = search.SearchLimits(depth=depth, time_ms=args.time_ms, seed=random.randrange(2**32),
+                                         heuristics=args.heuristics)
             result = search.choose_move(gs, limits, engineName)
             lastSearch = (engineName, result)
             AImove = result.move
