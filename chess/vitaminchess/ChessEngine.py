@@ -2,8 +2,11 @@
 #It will also determine the current Valid moves
 #It will also keep a move log
 
+STARTING_FEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+
+
 class GameState():
-    def __init__(self):
+    def __init__(self, fen=None):
         #chess board is 8x8, each element in the list has 2 charas
      #first one represents color of the piece, second one represents the piece
         #"--" represents an empty space with no piece
@@ -31,6 +34,93 @@ class GameState():
         self.currentCastlingRight = CastleRights(True, True, True, True)
         self.castleRightsLog = [CastleRights(self.currentCastlingRight.wks, self.currentCastlingRight.bks,
                                              self.currentCastlingRight.wqs,self.currentCastlingRight.bqs)]
+        self.halfmoveClock = 0
+        self.fullmoveNumber = 1
+        if fen is not None:
+            self.loadFen(fen)
+
+    '''
+    Sets up the board from a FEN string
+    '''
+    def loadFen(self, fen):
+        fields = fen.split()
+        if len(fields) < 4:
+            raise ValueError("FEN needs at least 4 fields: " + fen)
+        rows = fields[0].split('/')
+        if len(rows) != 8:
+            raise ValueError("FEN board needs 8 ranks: " + fen)
+        board = []
+        for r, rowText in enumerate(rows):
+            row = []
+            for ch in rowText:
+                if ch.isdigit():
+                    row.extend(["--"] * int(ch))
+                elif ch.lower() in "pnbrqk":
+                    color = 'w' if ch.isupper() else 'b'
+                    piece = 'p' if ch.lower() == 'p' else ch.upper()
+                    row.append(color + piece)
+                    if piece == 'K':
+                        if color == 'w':
+                            self.whiteKingLocation = (r, len(row) - 1)
+                        else:
+                            self.blackKingLocation = (r, len(row) - 1)
+                else:
+                    raise ValueError("Bad FEN character '" + ch + "': " + fen)
+            if len(row) != 8:
+                raise ValueError("FEN rank needs 8 squares: " + rowText)
+            board.append(row)
+        self.board = board
+
+        if fields[1] not in ('w', 'b'):
+            raise ValueError("FEN side to move must be w or b: " + fen)
+        self.whiteToMove = fields[1] == 'w'
+
+        castling = fields[2]
+        self.currentCastlingRight = CastleRights('K' in castling, 'k' in castling, 'Q' in castling, 'q' in castling)
+        self.castleRightsLog = [CastleRights(self.currentCastlingRight.wks, self.currentCastlingRight.bks,
+                                             self.currentCastlingRight.wqs, self.currentCastlingRight.bqs)]
+
+        if fields[3] == '-':
+            self.enPassantPossible = ()
+        else:
+            self.enPassantPossible = (Move.ranksToRows[fields[3][1]], Move.filesToCols[fields[3][0]])
+        self.enPassantPossibleLog = [self.enPassantPossible]
+
+        self.halfmoveClock = int(fields[4]) if len(fields) > 4 else 0
+        self.fullmoveNumber = int(fields[5]) if len(fields) > 5 else 1
+        self.moveLog = []
+        self.checkMate = False
+        self.staleMate = False
+
+    '''
+    Returns the current position as a FEN string
+    '''
+    def getFen(self):
+        rows = []
+        for row in self.board:
+            text = ""
+            empty = 0
+            for square in row:
+                if square == "--":
+                    empty += 1
+                    continue
+                if empty:
+                    text += str(empty)
+                    empty = 0
+                letter = square[1].upper()
+                text += letter if square[0] == 'w' else letter.lower()
+            if empty:
+                text += str(empty)
+            rows.append(text)
+        rights = self.currentCastlingRight
+        castling = ("K" if rights.wks else "") + ("Q" if rights.wqs else "") + \
+                   ("k" if rights.bks else "") + ("q" if rights.bqs else "")
+        enPassant = "-"
+        if self.enPassantPossible:
+            enPassant = Move.colsToFiles[self.enPassantPossible[1]] + Move.rowsToRanks[self.enPassantPossible[0]]
+        return " ".join(["/".join(rows), 'w' if self.whiteToMove else 'b', castling or "-", enPassant,
+                         str(self.halfmoveClock), str(self.fullmoveNumber)])
+
     '''
     Takes a move as a parameter and executes it(This will not work special movies like en passant, castling or Pawn Promotion)
     '''
