@@ -4,6 +4,7 @@ import pytest
 
 from vitaminchess.core.ChessEngine import GameState
 from vitaminchess.eval.evaluation import FULL_PHASE, PHASE, evaluate, taper
+from vitaminchess.eval.pawns import DOUBLED, ISOLATED, PASSED_ENDGAME, PASSED_MIDDLEGAME, pawnStructure
 from vitaminchess.eval.weights import WEIGHTS
 from vitaminchess.heuristics import HEURISTICS
 
@@ -62,3 +63,36 @@ def test_every_table_is_complete():
         tables = WEIGHTS["tapered"][stage]
         assert set(tables) == set("pNBRQK")
         assert all(len(table) == 8 and all(len(row) == 8 for row in table) for table in tables.values())
+
+
+def pawns(*names):
+    return tuple((8 - int(name[1]), "abcdefgh".index(name[0])) for name in names)
+
+
+def total(*terms):
+    return tuple(sum(values) for values in zip(*terms))
+
+
+def passed(rank):
+    return PASSED_MIDDLEGAME[rank - 1], PASSED_ENDGAME[rank - 1]
+
+
+def test_pawn_structure_terms():
+    wall = pawns("a7", "b7", "c7", "d7", "e7", "f7", "g7", "h7")  # stops every pawn from being passed
+    assert pawnStructure(pawns("a2", "b2", "c2", "d2", "e2", "f2", "g2", "h2"), wall) == (0, 0)
+    # a lone pawn is isolated and passed
+    assert pawnStructure(pawns("e4"), ()) == total(ISOLATED, passed(4))
+    # neighbours are not isolated
+    assert pawnStructure(pawns("e4", "d4"), ()) == total(passed(4), passed(4))
+    # two pawns on one file: one doubled penalty, both isolated
+    assert pawnStructure(pawns("e4", "e3"), ()) == total(DOUBLED, ISOLATED, ISOLATED, passed(4), passed(3))
+    # an enemy pawn ahead on a neighbouring file stops it being passed; one level with it does not
+    assert pawnStructure(pawns("e4"), pawns("d5")) == (0, 0)
+    assert pawnStructure(pawns("e5"), pawns("d5")) == total(passed(5), [-v for v in passed(4)])
+    # the a and h files are not neighbours
+    assert pawnStructure(pawns("a4", "h4"), ()) == total(ISOLATED, ISOLATED, passed(4), passed(4))
+
+
+def test_pawn_switch_changes_the_score():
+    board = GameState("4k3/8/8/8/4P3/8/8/4K3 w - - 0 1").board
+    assert evaluate(board, frozenset({"pawns"})) == 110 + ISOLATED[1] + PASSED_ENDGAME[3]
