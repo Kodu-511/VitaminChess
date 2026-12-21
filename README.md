@@ -28,7 +28,14 @@ The engine's original strength is around 400 Elo (estimated) at depth 3. The goa
 git clone https://github.com/Kodu-511/VitaminChess.git
 cd VitaminChess
 pip install pygame
-python chess/vitaminchess/ChessMain.py
+python chess/vitaminchess/ui/ChessMain.py
+```
+
+To run the tests (rules, perft and the bug regressions):
+
+```bash
+pip install pytest
+python -m pytest tests -q
 ```
 
 ## How to play
@@ -38,7 +45,7 @@ You're white. The engine is black and has no mercy (it has some bugs instead).
 | Do this | To |
 |---|---|
 | Click a piece, then a square | Move |
-| <kbd>Z</kbd> | Undo (see the Hall of Shame) |
+| <kbd>Z</kbd> | Undo your last move (and the engine's reply) |
 | <kbd>R</kbd> | Start over |
 
 ## How It Works
@@ -58,7 +65,14 @@ Knights love the centre. Pawns dream of promotion. Kings get no bonus, they just
 
 ### v2.x.x (Latest)
 
-To be updated.
+#### v2.0
+
+- Fixed all six Hall of Shame bugs
+- Added underpromotion and draws by repetition, fifty moves and insufficient material
+- Added a FEN loader
+- Move generation verified by perft
+- Added tests for every rule
+- Split the code into `core/`, `engines/`, `eval/` and `ui/`
 
 ## Elo Ladder
 
@@ -80,12 +94,12 @@ VitaminChess vs the [chess.com](https://www.chess.com/play/computer) bots, climb
 
 Known bugs in v1.0 (Legacy). They get ticked off, with a comment, as they die.
 
-- [ ] **Stalemate looks like winning.** With a queen up, the engine happily stalemates you and throws the win away.
-- [ ] **Crashes when it's doomed.** If every move leads to it getting mated, the game crashes instead of losing with dignity.
-- [ ] **Black can't capture en passant.** White can. Very unfair, mostly to the engine.
-- [ ] **Ghost rook castling.** Move the a1 rook and you can still castle queenside with it.
-- [ ] **Castling through danger.** Pawn-attacked squares don't always count as attacked.
-- [ ] **Undo doesn't really undo.** <kbd>Z</kbd> takes back the engine's move, and it immediately moves again.
+- [x] **Stalemate looks like winning.** With a queen up, the engine happily stalemates you and throws the win away. *Fixed in v2.0: no legal moves now scores as mate only when in check, otherwise a draw.*
+- [x] **Crashes when it's doomed.** If every move leads to it getting mated, the game crashes instead of losing with dignity. *Fixed in v2.0: the search always returns a legal move, and prefers the slowest loss.*
+- [x] **Black can't capture en passant.** White can. Very unfair, mostly to the engine. *Fixed in v2.0: the en passant square was off by a bracket.*
+- [x] **Ghost rook castling.** Move the a1 rook and you can still castle queenside with it. *Fixed in v2.0: rights now check the rook's rank and file.*
+- [x] **Castling through danger.** Pawn-attacked squares don't always count as attacked. *Fixed in v2.0: attacks are detected directly, pawn diagonals included.*
+- [x] **Undo doesn't really undo.** <kbd>Z</kbd> takes back the engine's move, and it immediately moves again. *Fixed in v2.0: undo takes back both your move and the engine's reply.*
 
 Any new bugs and issues go in the [Issues](https://github.com/Kodu-511/VitaminChess/issues) section. Found one? Open an issue with the position and the move. Bonus points if the move was truly unhinged.
 

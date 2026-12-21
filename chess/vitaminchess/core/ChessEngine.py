@@ -2,8 +2,11 @@
 #It will also determine the current Valid moves
 #It will also keep a move log
 
+STARTING_FEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+
+
 class GameState():
-    def __init__(self):
+    def __init__(self, fen=None):
         #chess board is 8x8, each element in the list has 2 charas
      #first one represents color of the piece, second one represents the piece
         #"--" represents an empty space with no piece
@@ -31,6 +34,109 @@ class GameState():
         self.currentCastlingRight = CastleRights(True, True, True, True)
         self.castleRightsLog = [CastleRights(self.currentCastlingRight.wks, self.currentCastlingRight.bks,
                                              self.currentCastlingRight.wqs,self.currentCastlingRight.bqs)]
+        self.halfmoveClock = 0 #half moves since the last capture or pawn move
+        self.fullmoveNumber = 1
+        self.draw = False
+        self.drawReason = ""
+        if fen is not None:
+            self.loadFen(fen)
+        else:
+            self.resetHistory()
+
+    '''
+    Starts the draw counters from the current position
+    '''
+    def resetHistory(self):
+        self.halfmoveClockLog = []
+        key = self.positionKey()
+        self.positionKeyLog = [key]
+        self.positionCounts = {key: 1} #how often each position has been seen, for threefold repetition
+        self.draw = False
+        self.drawReason = ""
+
+    '''
+    Sets up the board from a FEN string
+    '''
+    def loadFen(self, fen):
+        fields = fen.split()
+        if len(fields) < 4:
+            raise ValueError("FEN needs at least 4 fields: " + fen)
+        rows = fields[0].split('/')
+        if len(rows) != 8:
+            raise ValueError("FEN board needs 8 ranks: " + fen)
+        board = []
+        for r, rowText in enumerate(rows):
+            row = []
+            for ch in rowText:
+                if ch.isdigit():
+                    row.extend(["--"] * int(ch))
+                elif ch.lower() in "pnbrqk":
+                    color = 'w' if ch.isupper() else 'b'
+                    piece = 'p' if ch.lower() == 'p' else ch.upper()
+                    row.append(color + piece)
+                    if piece == 'K':
+                        if color == 'w':
+                            self.whiteKingLocation = (r, len(row) - 1)
+                        else:
+                            self.blackKingLocation = (r, len(row) - 1)
+                else:
+                    raise ValueError("Bad FEN character '" + ch + "': " + fen)
+            if len(row) != 8:
+                raise ValueError("FEN rank needs 8 squares: " + rowText)
+            board.append(row)
+        self.board = board
+
+        if fields[1] not in ('w', 'b'):
+            raise ValueError("FEN side to move must be w or b: " + fen)
+        self.whiteToMove = fields[1] == 'w'
+
+        castling = fields[2]
+        self.currentCastlingRight = CastleRights('K' in castling, 'k' in castling, 'Q' in castling, 'q' in castling)
+        self.castleRightsLog = [CastleRights(self.currentCastlingRight.wks, self.currentCastlingRight.bks,
+                                             self.currentCastlingRight.wqs, self.currentCastlingRight.bqs)]
+
+        if fields[3] == '-':
+            self.enPassantPossible = ()
+        else:
+            self.enPassantPossible = (Move.ranksToRows[fields[3][1]], Move.filesToCols[fields[3][0]])
+        self.enPassantPossibleLog = [self.enPassantPossible]
+
+        self.halfmoveClock = int(fields[4]) if len(fields) > 4 else 0
+        self.fullmoveNumber = int(fields[5]) if len(fields) > 5 else 1
+        self.moveLog = []
+        self.checkMate = False
+        self.staleMate = False
+        self.resetHistory()
+
+    '''
+    Returns the current position as a FEN string
+    '''
+    def getFen(self):
+        rows = []
+        for row in self.board:
+            text = ""
+            empty = 0
+            for square in row:
+                if square == "--":
+                    empty += 1
+                    continue
+                if empty:
+                    text += str(empty)
+                    empty = 0
+                letter = square[1].upper()
+                text += letter if square[0] == 'w' else letter.lower()
+            if empty:
+                text += str(empty)
+            rows.append(text)
+        rights = self.currentCastlingRight
+        castling = ("K" if rights.wks else "") + ("Q" if rights.wqs else "") + \
+                   ("k" if rights.bks else "") + ("q" if rights.bqs else "")
+        enPassant = "-"
+        if self.enPassantPossible:
+            enPassant = Move.colsToFiles[self.enPassantPossible[1]] + Move.rowsToRanks[self.enPassantPossible[0]]
+        return " ".join(["/".join(rows), 'w' if self.whiteToMove else 'b', castling or "-", enPassant,
+                         str(self.halfmoveClock), str(self.fullmoveNumber)])
+
     '''
     Takes a move as a parameter and executes it(This will not work special movies like en passant, castling or Pawn Promotion)
     '''
@@ -48,7 +154,7 @@ class GameState():
 
         #PAWN PROMOTION
         if move.isPawnPromote:
-            self.board[move.endRow][move.endCol] = move.pieceMoved[0] + 'Q'
+            self.board[move.endRow][move.endCol] = move.pieceMoved[0] + move.promotionChoice
 
         #ENPASSANT MOVE
         if move.isEnpassantMove:
@@ -56,7 +162,7 @@ class GameState():
 
         #updating enpassant variable
         if move.pieceMoved[1] == 'p' and abs(move.startRow - move.endRow) == 2: #diff btw values is 2 so the pawn moved two squares up
-            self.enPassantPossible = ((move.startRow + move.endRow // 2), (move.startCol))
+            self.enPassantPossible = ((move.startRow + move.endRow) // 2, move.startCol)
         else:
             self.enPassantPossible = ()
         self.enPassantPossibleLog.append(self.enPassantPossible)
@@ -74,6 +180,18 @@ class GameState():
             else: #Queen side castle
                 self.board[move.endRow][move.endCol+1] = self.board[move.endRow][move.endCol - 2]#moves the rook
                 self.board[move.endRow][move.endCol - 2] = "--"#removes rook from prev position
+
+        #DRAW COUNTERS
+        self.halfmoveClockLog.append(self.halfmoveClock)
+        if move.pieceMoved[1] == 'p' or move.isCapture:
+            self.halfmoveClock = 0
+        else:
+            self.halfmoveClock += 1
+        if move.pieceMoved[0] == 'b':
+            self.fullmoveNumber += 1
+        key = self.positionKey()
+        self.positionKeyLog.append(key)
+        self.positionCounts[key] = self.positionCounts.get(key, 0) + 1
 
     '''
     undo the last move made
@@ -111,9 +229,20 @@ class GameState():
                 else: #kingside
                     self.board[move.endRow][move.endCol-2] = self.board[move.endRow][move.endCol+1]
                     self.board[move.endRow][move.endCol+1] = "--"
+            #UNDO DRAW COUNTERS
+            key = self.positionKeyLog.pop()
+            self.positionCounts[key] -= 1
+            if self.positionCounts[key] == 0:
+                del self.positionCounts[key]
+            self.halfmoveClock = self.halfmoveClockLog.pop()
+            if move.pieceMoved[0] == 'b':
+                self.fullmoveNumber -= 1
+
             #GAME END
             self.checkMate = False
             self.staleMate = False
+            self.draw = False
+            self.drawReason = ""
 
     """
     Castle Rights
@@ -125,14 +254,16 @@ class GameState():
         elif move.pieceMoved == 'bK':
             self.currentCastlingRight.bks = False
             self.currentCastlingRight.bqs = False
-        elif move.pieceMoved == 'wR' and move.startRow == 0: #left rook
-            self.currentCastlingRight.wqs = False
-        elif move.pieceMoved == 'wR' and move.startRow ==7: #right rook
-            self.currentCastlingRight.wks = False
-        elif move.pieceMoved == 'bR' and move.startRow == 0: #left rook
-            self.currentCastlingRight.bqs = False
-        elif move.pieceMoved == 'bR' and move.startRow ==7: #right rook
-            self.currentCastlingRight.bks = False
+        elif move.pieceMoved == 'wR' and move.startRow == 7: #rook leaving its home square
+            if move.startCol == 0: #left rook
+                self.currentCastlingRight.wqs = False
+            elif move.startCol == 7: #right rook
+                self.currentCastlingRight.wks = False
+        elif move.pieceMoved == 'bR' and move.startRow == 0:
+            if move.startCol == 0: #left rook
+                self.currentCastlingRight.bqs = False
+            elif move.startCol == 7: #right rook
+                self.currentCastlingRight.bks = False
 
         #if rook is captured
         if move.pieceCaptured == 'wR':
@@ -166,6 +297,8 @@ class GameState():
                 moves.remove(moves[i])
             self.whiteToMove = not self.whiteToMove
             self.undoMove()
+        self.draw = False
+        self.drawReason = ""
         if len(moves) == 0:#either checkmate or stalemate
             if self.InCheck():
                 self.checkMate = True
@@ -174,10 +307,54 @@ class GameState():
         else:
             self.checkMate = False
             self.staleMate = False
+            self.drawReason = self.getDrawReason()
+            self.draw = self.drawReason != ""
 
         self.currentCastlingRight = tempCastleRights
         self.enPassantPossible = tempEnpassantPossible #returning the value back
         return moves
+
+    '''
+    Returns why the position is a draw (other than stalemate), or "" if it isn't
+    '''
+    def getDrawReason(self):
+        if self.halfmoveClock >= 100:
+            return "fifty-move rule"
+        if self.positionCounts.get(self.positionKeyLog[-1], 0) >= 3:
+            return "threefold repetition"
+        if self.insufficientMaterial():
+            return "insufficient material"
+        return ""
+
+    '''
+    True when neither side can possibly checkmate: K v K, K+minor v K, or only bishops on one colour
+    '''
+    def insufficientMaterial(self):
+        minors = []
+        for r in range(8):
+            for c in range(8):
+                piece = self.board[r][c][1]
+                if piece in 'pRQ':
+                    return False
+                if piece in 'BN':
+                    minors.append((piece, (r + c) % 2))
+        if len(minors) <= 1:
+            return True
+        return all(piece == 'B' for piece, _ in minors) and len(set(colour for _, colour in minors)) == 1
+
+    '''
+    Identifies a position for repetition: board, side to move, castling rights, and en passant if it can be taken
+    '''
+    def positionKey(self):
+        rights = self.currentCastlingRight
+        enPassant = ()
+        if self.enPassantPossible:
+            r, c = self.enPassantPossible
+            pawn, pawnRow = ('wp', r + 1) if self.whiteToMove else ('bp', r - 1)
+            if any(0 <= c + dc <= 7 and self.board[pawnRow][c + dc] == pawn for dc in (-1, 1)):
+                enPassant = self.enPassantPossible
+        return ("".join("".join(row) for row in self.board), self.whiteToMove,
+                rights.wks, rights.wqs, rights.bks, rights.bqs, enPassant)
 
     '''
     Determine if the current square is in check
@@ -193,12 +370,35 @@ class GameState():
     """
 
     def squareUnderAttack(self, r, c):
-        self.whiteToMove = not self.whiteToMove #switch to opp pov
-        oppMoves = self.getPossibleMoves()
-        self.whiteToMove = not self.whiteToMove
-        for move in oppMoves:
-            if move.endRow == r and move.endCol == c: #sq is under attack
+        #looks outwards from the square for enemy pieces, so empty squares count too
+        enemy = 'b' if self.whiteToMove else 'w'
+        board = self.board
+        #pawns attack diagonally forwards, so look one row back towards the enemy side
+        pawnRow = r - 1 if enemy == 'b' else r + 1
+        if 0 <= pawnRow <= 7:
+            for dc in (-1, 1):
+                if 0 <= c + dc <= 7 and board[pawnRow][c + dc] == enemy + 'p':
+                    return True
+        for dr, dc in ((-2, 1), (2, 1), (-2, -1), (2, -1), (1, -2), (1, 2), (-1, 2), (-1, -2)):
+            endRow, endCol = r + dr, c + dc
+            if 0 <= endRow <= 7 and 0 <= endCol <= 7 and board[endRow][endCol] == enemy + 'N':
                 return True
+        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)):
+            endRow, endCol = r + dr, c + dc
+            if 0 <= endRow <= 7 and 0 <= endCol <= 7 and board[endRow][endCol] == enemy + 'K':
+                return True
+        for directions, sliders in ((((1, 0), (-1, 0), (0, 1), (0, -1)), 'RQ'),
+                                    (((1, 1), (1, -1), (-1, 1), (-1, -1)), 'BQ')):
+            for dr, dc in directions:
+                endRow, endCol = r + dr, c + dc
+                while 0 <= endRow <= 7 and 0 <= endCol <= 7:
+                    square = board[endRow][endCol]
+                    if square != "--":
+                        if square[0] == enemy and square[1] in sliders:
+                            return True
+                        break
+                    endRow += dr
+                    endCol += dc
         return False
 
     '''
@@ -223,37 +423,46 @@ class GameState():
 
         if self.whiteToMove: #white pawn moves
             if self.board[r-1][c] == "--": #1 sq pawn advance
-                moves.append(Move((r,c),(r-1, c), self.board))
+                self.addPawnMove(moves, Move((r,c),(r-1, c), self.board))
                 if r == 6 and self.board[r-2][c] == "--": # 2 sq pawn advance
-                    moves.append(Move((r, c), (r-2, c), self.board))
+                    self.addPawnMove(moves, Move((r, c), (r-2, c), self.board))
             if c-1 >= 0 :#checking if its not the edge
                 if self.board[r-1][c-1][0] == 'b':   # capturing enemy piece
-                    moves.append(Move((r,c),(r-1,c-1), self.board))
+                    self.addPawnMove(moves, Move((r,c),(r-1,c-1), self.board))
                 elif  (r-1,c-1) == self.enPassantPossible:
-                    moves.append(Move((r,c), (r-1,c-1), self.board, isEnpassantMove=True))
+                    self.addPawnMove(moves, Move((r,c), (r-1,c-1), self.board, isEnpassantMove=True))
 
             if c+1 <= 7 :#checking if its not the edge
                 if self.board[r-1][c+1][0] == 'b':   # capturing e
-                    moves.append(Move((r,c),(r-1,c+1), self.board))
+                    self.addPawnMove(moves, Move((r,c),(r-1,c+1), self.board))
                 elif (r - 1, c + 1) == self.enPassantPossible:
-                    moves.append(Move((r, c), (r - 1, c + 1), self.board, isEnpassantMove=True))
+                    self.addPawnMove(moves, Move((r, c), (r - 1, c + 1), self.board, isEnpassantMove=True))
 
         if not self.whiteToMove: #black pawn moves
             if self.board[r+1][c] == "--": #1 sq pawn advance
-                moves.append(Move((r,c),(r+1, c), self.board))
+                self.addPawnMove(moves, Move((r,c),(r+1, c), self.board))
                 if r == 1 and self.board[r+2][c] == "--": # 2 sq pawn
-                    moves.append(Move((r, c), (r+2, c), self.board))
+                    self.addPawnMove(moves, Move((r, c), (r+2, c), self.board))
             if c-1 >= 0 :#checking if its not the edge
                 if self.board[r+1][c-1][0] == 'w':   # capturing enemy piece
-                    moves.append(Move((r,c),(r+1,c-1), self.board))
+                    self.addPawnMove(moves, Move((r,c),(r+1,c-1), self.board))
                 elif (r + 1, c - 1) == self.enPassantPossible:
-                    moves.append(Move((r, c), (r + 1, c - 1), self.board, isEnpassantMove=True))
+                    self.addPawnMove(moves, Move((r, c), (r + 1, c - 1), self.board, isEnpassantMove=True))
 
             if c+1 <= 7 :#checking if its not the edge
                 if self.board[r+1][c+1][0] == 'w':   # capturing e
-                    moves.append(Move((r,c),(r+1,c+1), self.board))
+                    self.addPawnMove(moves, Move((r,c),(r+1,c+1), self.board))
                 elif (r + 1, c + 1) == self.enPassantPossible:
-                    moves.append(Move((r, c), (r + 1, c + 1), self.board, isEnpassantMove=True))
+                    self.addPawnMove(moves, Move((r, c), (r + 1, c + 1), self.board, isEnpassantMove=True))
+
+    def addPawnMove(self, moves, move):
+        #a pawn reaching the last rank can become any of these pieces
+        if move.isPawnPromote:
+            for piece in ('Q', 'R', 'B', 'N'):
+                moves.append(Move((move.startRow, move.startCol), (move.endRow, move.endCol), self.board,
+                                  promotionChoice=piece))
+        else:
+            moves.append(move)
 
     def getRookMoves(self, r, c, moves):
         directions = ((-1,0), (1,0), (0,-1), (0,1))
@@ -361,7 +570,9 @@ class Move():
     filesToCols =  {"a": 0, "b": 1, "c": 2, "d": 3, "e": 4, "f": 5, "g": 6, "h": 7}
     colsToFiles = {v: k for k, v in filesToCols.items()}
 
-    def __init__(self, startSq, endSq, board, isEnpassantMove = False, isCastleMove=False):
+    promotionCodes = {'Q': 1, 'R': 2, 'B': 3, 'N': 4}
+
+    def __init__(self, startSq, endSq, board, isEnpassantMove = False, isCastleMove=False, promotionChoice='Q'):
         self.startRow = startSq[0]
         self.startCol = startSq[1]
         self.endRow = endSq[0]
@@ -380,6 +591,9 @@ class Move():
         self.isPawnPromote = False
         if (self.pieceMoved == 'wp' and self.endRow == 0) or (self.pieceMoved == 'bp' and self.endRow == 7):
             self.isPawnPromote = True
+        self.promotionChoice = promotionChoice #piece the pawn becomes: Q, R, B or N
+        if self.isPawnPromote:
+            self.moveId += self.promotionCodes[promotionChoice] * 10000
 
         #Castle Moves
         self.isCastleMove = isCastleMove
@@ -393,7 +607,10 @@ class Move():
         return False
 
     def getChessNotation(self):
-        return self.getRankFile(self.startRow, self.startCol) + self.getRankFile(self.endRow, self.endCol)
+        notation = self.getRankFile(self.startRow, self.startCol) + self.getRankFile(self.endRow, self.endCol)
+        if self.isPawnPromote:
+            notation += self.promotionChoice.lower()
+        return notation
 
     def getRankFile(self, r, c):
         return self.colsToFiles[c] + self.rowsToRanks[r]
@@ -406,11 +623,10 @@ class Move():
         endSquare = self.getRankFile(self.endRow, self.endCol)
         #pawn moves
         if self.pieceMoved[1]=="p":
-            if self.isCapture:
-                return self.colsToFiles[self.startCol] + "x" + endSquare
-            else:
-                return endSquare
-            #pawn promotions
+            moveString = self.colsToFiles[self.startCol] + "x" + endSquare if self.isCapture else endSquare
+            if self.isPawnPromote: #pawn promotions
+                moveString += "=" + self.promotionChoice
+            return moveString
 
 
         #piece moves
@@ -442,3 +658,20 @@ class Move():
 
 
 
+
+
+'''
+Counts the leaf nodes of the legal move tree to the given depth, to check move generation
+'''
+def perft(gs, depth):
+    if depth == 0:
+        return 1
+    moves = gs.getValidMoves()
+    if depth == 1:
+        return len(moves)
+    nodes = 0
+    for move in moves:
+        gs.makeMove(move)
+        nodes += perft(gs, depth - 1)
+        gs.undoMove()
+    return nodes
