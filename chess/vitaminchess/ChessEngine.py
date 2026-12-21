@@ -658,3 +658,20 @@ class Move():
 
 
 
+
+
+'''
+Counts the leaf nodes of the legal move tree to the given depth, to check move generation
+'''
+def perft(gs, depth):
+    if depth == 0:
+        return 1
+    moves = gs.getValidMoves()
+    if depth == 1:
+        return len(moves)
+    nodes = 0
+    for move in moves:
+        gs.makeMove(move)
+        nodes += perft(gs, depth - 1)
+        gs.undoMove()
+    return nodes
