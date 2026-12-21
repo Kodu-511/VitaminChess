@@ -1,7 +1,7 @@
 # v2.2 logs
 
 The raw data behind [docs/heuristics.md](../../../docs/heuristics.md): 1,300 games and six benchmark runs, played on
-21 and 22 December 2026 on an Intel Core i5-13420H with Windows 11 and Python 3.13.
+22 December 2026 on an Intel Core i5-13420H with Windows 11 and Python 3.13.
 
 - **`*-games-*.csv`** has one row per game: the heuristics of each side, the result, how the game ended, its length, the
   average time per move, the starting position and every move.
