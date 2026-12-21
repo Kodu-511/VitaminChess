@@ -1,5 +1,5 @@
-from vitaminchess import ChessMain
-from vitaminchess.ChessEngine import GameState
+from vitaminchess.ui import ChessMain
+from vitaminchess.core.ChessEngine import GameState
 from helpers import play
 
 

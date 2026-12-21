@@ -1,7 +1,7 @@
 import random
 
-from vitaminchess import VitaminChess
-from vitaminchess.ChessEngine import GameState
+from vitaminchess.engines import VitaminChess
+from vitaminchess.core.ChessEngine import GameState
 
 
 def best_move(fen, seed):

@@ -1,4 +1,4 @@
-from vitaminchess.ChessEngine import Move
+from vitaminchess.core.ChessEngine import Move
 
 
 def sq(name):

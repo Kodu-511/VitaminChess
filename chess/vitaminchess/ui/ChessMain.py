@@ -6,8 +6,9 @@ from pathlib import Path
 
 import pygame as p
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from vitaminchess import ChessEngine, VitaminChess
+sys.path.insert(0, str(Path(__file__).resolve().parents[2])) #the chess/ folder, so vitaminchess imports work
+from vitaminchess.core import ChessEngine
+from vitaminchess.engines import VitaminChess
 
 BOARD_WIDTH = BOARD_HEIGHT = 512
 MoveLogPanelWidth = 250
