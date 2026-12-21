@@ -1,0 +1,3 @@
+# Only for the learning tools in chess/vitaminchess/learning. The game itself needs just pygame.
+numpy==2.5.5
+zstandard==0.26.0
