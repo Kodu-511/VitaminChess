@@ -92,14 +92,13 @@ Knights love the centre. Pawns dream of promotion. Kings get no bonus, they just
 
 ### v2.x.x (Latest)
 
-#### What's new in v2.2.2
+#### What's new in v2.2.3
 
-- Quiescence search: keeps following captures and queen promotions, so the engine no longer stops halfway through a trade
-- Beat v2.2.1 87-3 with 10 draws at 300 ms per move
-- The cost: 3.5 times more nodes at depth 4
-- The benchmark counts quiescence nodes in their own `qnodes` column
+- Tapered piece-square tables: separate middlegame and endgame tables, mixed by how many pieces are left
+- Kings now have tables too: hide in the middlegame, walk to the centre in the endgame
+- Beat v2.2.2 127-38 with 35 draws at 300 ms per move
 
-Older versions are in the [release notes](RELEASE_NOTES.md).
+Older versions are in the [release notes](RELEASE_NOTES.md). What each heuristic does and what it gained is in [docs/heuristics.md](docs/heuristics.md).
 
 ## Elo Ladder
 
