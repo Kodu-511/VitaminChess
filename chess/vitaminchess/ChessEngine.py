@@ -215,14 +215,16 @@ class GameState():
         elif move.pieceMoved == 'bK':
             self.currentCastlingRight.bks = False
             self.currentCastlingRight.bqs = False
-        elif move.pieceMoved == 'wR' and move.startRow == 0: #left rook
-            self.currentCastlingRight.wqs = False
-        elif move.pieceMoved == 'wR' and move.startRow ==7: #right rook
-            self.currentCastlingRight.wks = False
-        elif move.pieceMoved == 'bR' and move.startRow == 0: #left rook
-            self.currentCastlingRight.bqs = False
-        elif move.pieceMoved == 'bR' and move.startRow ==7: #right rook
-            self.currentCastlingRight.bks = False
+        elif move.pieceMoved == 'wR' and move.startRow == 7: #rook leaving its home square
+            if move.startCol == 0: #left rook
+                self.currentCastlingRight.wqs = False
+            elif move.startCol == 7: #right rook
+                self.currentCastlingRight.wks = False
+        elif move.pieceMoved == 'bR' and move.startRow == 0:
+            if move.startCol == 0: #left rook
+                self.currentCastlingRight.bqs = False
+            elif move.startCol == 7: #right rook
+                self.currentCastlingRight.bks = False
 
         #if rook is captured
         if move.pieceCaptured == 'wR':
