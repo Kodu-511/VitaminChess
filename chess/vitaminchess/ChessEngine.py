@@ -138,7 +138,7 @@ class GameState():
 
         #PAWN PROMOTION
         if move.isPawnPromote:
-            self.board[move.endRow][move.endCol] = move.pieceMoved[0] + 'Q'
+            self.board[move.endRow][move.endCol] = move.pieceMoved[0] + move.promotionChoice
 
         #ENPASSANT MOVE
         if move.isEnpassantMove:
@@ -338,37 +338,46 @@ class GameState():
 
         if self.whiteToMove: #white pawn moves
             if self.board[r-1][c] == "--": #1 sq pawn advance
-                moves.append(Move((r,c),(r-1, c), self.board))
+                self.addPawnMove(moves, Move((r,c),(r-1, c), self.board))
                 if r == 6 and self.board[r-2][c] == "--": # 2 sq pawn advance
-                    moves.append(Move((r, c), (r-2, c), self.board))
+                    self.addPawnMove(moves, Move((r, c), (r-2, c), self.board))
             if c-1 >= 0 :#checking if its not the edge
                 if self.board[r-1][c-1][0] == 'b':   # capturing enemy piece
-                    moves.append(Move((r,c),(r-1,c-1), self.board))
+                    self.addPawnMove(moves, Move((r,c),(r-1,c-1), self.board))
                 elif  (r-1,c-1) == self.enPassantPossible:
-                    moves.append(Move((r,c), (r-1,c-1), self.board, isEnpassantMove=True))
+                    self.addPawnMove(moves, Move((r,c), (r-1,c-1), self.board, isEnpassantMove=True))
 
             if c+1 <= 7 :#checking if its not the edge
                 if self.board[r-1][c+1][0] == 'b':   # capturing e
-                    moves.append(Move((r,c),(r-1,c+1), self.board))
+                    self.addPawnMove(moves, Move((r,c),(r-1,c+1), self.board))
                 elif (r - 1, c + 1) == self.enPassantPossible:
-                    moves.append(Move((r, c), (r - 1, c + 1), self.board, isEnpassantMove=True))
+                    self.addPawnMove(moves, Move((r, c), (r - 1, c + 1), self.board, isEnpassantMove=True))
 
         if not self.whiteToMove: #black pawn moves
             if self.board[r+1][c] == "--": #1 sq pawn advance
-                moves.append(Move((r,c),(r+1, c), self.board))
+                self.addPawnMove(moves, Move((r,c),(r+1, c), self.board))
                 if r == 1 and self.board[r+2][c] == "--": # 2 sq pawn
-                    moves.append(Move((r, c), (r+2, c), self.board))
+                    self.addPawnMove(moves, Move((r, c), (r+2, c), self.board))
             if c-1 >= 0 :#checking if its not the edge
                 if self.board[r+1][c-1][0] == 'w':   # capturing enemy piece
-                    moves.append(Move((r,c),(r+1,c-1), self.board))
+                    self.addPawnMove(moves, Move((r,c),(r+1,c-1), self.board))
                 elif (r + 1, c - 1) == self.enPassantPossible:
-                    moves.append(Move((r, c), (r + 1, c - 1), self.board, isEnpassantMove=True))
+                    self.addPawnMove(moves, Move((r, c), (r + 1, c - 1), self.board, isEnpassantMove=True))
 
             if c+1 <= 7 :#checking if its not the edge
                 if self.board[r+1][c+1][0] == 'w':   # capturing e
-                    moves.append(Move((r,c),(r+1,c+1), self.board))
+                    self.addPawnMove(moves, Move((r,c),(r+1,c+1), self.board))
                 elif (r + 1, c + 1) == self.enPassantPossible:
-                    moves.append(Move((r, c), (r + 1, c + 1), self.board, isEnpassantMove=True))
+                    self.addPawnMove(moves, Move((r, c), (r + 1, c + 1), self.board, isEnpassantMove=True))
+
+    def addPawnMove(self, moves, move):
+        #a pawn reaching the last rank can become any of these pieces
+        if move.isPawnPromote:
+            for piece in ('Q', 'R', 'B', 'N'):
+                moves.append(Move((move.startRow, move.startCol), (move.endRow, move.endCol), self.board,
+                                  promotionChoice=piece))
+        else:
+            moves.append(move)
 
     def getRookMoves(self, r, c, moves):
         directions = ((-1,0), (1,0), (0,-1), (0,1))
@@ -476,7 +485,9 @@ class Move():
     filesToCols =  {"a": 0, "b": 1, "c": 2, "d": 3, "e": 4, "f": 5, "g": 6, "h": 7}
     colsToFiles = {v: k for k, v in filesToCols.items()}
 
-    def __init__(self, startSq, endSq, board, isEnpassantMove = False, isCastleMove=False):
+    promotionCodes = {'Q': 1, 'R': 2, 'B': 3, 'N': 4}
+
+    def __init__(self, startSq, endSq, board, isEnpassantMove = False, isCastleMove=False, promotionChoice='Q'):
         self.startRow = startSq[0]
         self.startCol = startSq[1]
         self.endRow = endSq[0]
@@ -495,6 +506,9 @@ class Move():
         self.isPawnPromote = False
         if (self.pieceMoved == 'wp' and self.endRow == 0) or (self.pieceMoved == 'bp' and self.endRow == 7):
             self.isPawnPromote = True
+        self.promotionChoice = promotionChoice #piece the pawn becomes: Q, R, B or N
+        if self.isPawnPromote:
+            self.moveId += self.promotionCodes[promotionChoice] * 10000
 
         #Castle Moves
         self.isCastleMove = isCastleMove
@@ -508,7 +522,10 @@ class Move():
         return False
 
     def getChessNotation(self):
-        return self.getRankFile(self.startRow, self.startCol) + self.getRankFile(self.endRow, self.endCol)
+        notation = self.getRankFile(self.startRow, self.startCol) + self.getRankFile(self.endRow, self.endCol)
+        if self.isPawnPromote:
+            notation += self.promotionChoice.lower()
+        return notation
 
     def getRankFile(self, r, c):
         return self.colsToFiles[c] + self.rowsToRanks[r]
@@ -521,11 +538,10 @@ class Move():
         endSquare = self.getRankFile(self.endRow, self.endCol)
         #pawn moves
         if self.pieceMoved[1]=="p":
-            if self.isCapture:
-                return self.colsToFiles[self.startCol] + "x" + endSquare
-            else:
-                return endSquare
-            #pawn promotions
+            moveString = self.colsToFiles[self.startCol] + "x" + endSquare if self.isCapture else endSquare
+            if self.isPawnPromote: #pawn promotions
+                moveString += "=" + self.promotionChoice
+            return moveString
 
 
         #piece moves
