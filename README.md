@@ -92,13 +92,13 @@ Knights love the centre. Pawns dream of promotion. Kings get no bonus, they just
 
 ### v2.x.x (Latest)
 
-#### What's new in v2.2.5
+#### What's new in v2.3.1
 
-- Mobility: a bonus for pieces that can move to more squares
-- King safety: penalties for a broken pawn shield and for several pieces attacking the king
-- Neither one clearly helped over 200 games each, so both are off by default; turn them on with `--heuristics all`
-- The default engine plays the same as v2.2.3
-- The logs of all 1,300 test games are in [bench/logs/v2.2](bench/logs/v2.2)
+- A data pipeline for learning the evaluation weights from real games
+- 828,830 quiet positions from 84,523 Lichess games (CC0), split into train, validation and test by game
+- The rebuild is repeatable: same source file, same positions
+- The engine itself plays the same as v2.2.5
+- How the data was picked is in [docs/learning.md](docs/learning.md)
 
 Older versions are in the [release notes](RELEASE_NOTES.md). What each heuristic does and what it gained is in [docs/heuristics.md](docs/heuristics.md).
 

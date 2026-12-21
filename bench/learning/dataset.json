@@ -1,0 +1,57 @@
+{
+  "source": "https://database.lichess.org/standard/lichess_db_standard_rated_2013-12.pgn.zst",
+  "license": "CC0 1.0",
+  "sha256": "a77d132bdf7aece20f7f3b9b3aa69eae891f2a339e59bb148984c1577eba2de9",
+  "filters": {
+    "termination": "Normal",
+    "min_elo": 1600,
+    "max_elo_gap": 200,
+    "min_seconds": 180,
+    "min_plies": 30,
+    "skip_plies": 12,
+    "positions_per_game": 10
+  },
+  "file": {
+    "games in file": 578262,
+    "rating too low": 195605,
+    "not a normal ending": 194538,
+    "too fast or no clock": 84750,
+    "rating gap too big": 13325,
+    "too short": 5521
+  },
+  "splits": {
+    "train": {
+      "games": 67396,
+      "unreadable games": 0,
+      "positions checked": 1087136,
+      "positions": 662249,
+      "duplicates dropped": 9596,
+      "white wins": 32663,
+      "draws": 3700,
+      "black wins": 31033,
+      "sha256": "025f9408e02953a95de7fabb68e12137ae62473bf52c7ebe92e8914fdd8b53c1"
+    },
+    "validation": {
+      "games": 8669,
+      "unreadable games": 0,
+      "positions checked": 139984,
+      "positions": 84442,
+      "duplicates dropped": 2027,
+      "white wins": 4306,
+      "draws": 447,
+      "black wins": 3916,
+      "sha256": "569031480700d3cdb7770bba254455aeb526f1072a19f16cbbde00ae7128907c"
+    },
+    "test": {
+      "games": 8458,
+      "unreadable games": 0,
+      "positions checked": 136705,
+      "positions": 82139,
+      "duplicates dropped": 2159,
+      "white wins": 4196,
+      "draws": 470,
+      "black wins": 3792,
+      "sha256": "abbbcaf1e4fdf725ae5c0b8879b944a212407ba79088439ba9268fb01b61712b"
+    }
+  }
+}
