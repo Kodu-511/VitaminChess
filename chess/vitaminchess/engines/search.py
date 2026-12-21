@@ -1,0 +1,234 @@
+#Search: every engine picks a move through one interface, choose_move(state, limits) -> SearchResult
+#Scores are centipawns from the point of view of the side to move (positive is good for whoever moves).
+#There is no module-level search state: each call keeps its own counters, clock and best move.
+import random
+import time
+from dataclasses import dataclass
+from typing import Optional
+
+from vitaminchess.eval.evaluation import CHECKMATE, STALEMATE, evaluate
+
+MAX_DEPTH = 64 #deepest iterative deepening will go when only a time limit is given
+INFINITY = CHECKMATE + 1 #outside every real score
+TIME_CHECK_INTERVAL = 256 #nodes between looks at the clock
+
+
+@dataclass(frozen=True)
+class SearchLimits:
+    depth: Optional[int] = 3 #plies to search; with time_ms it is the deepest depth to try (None = no cap)
+    time_ms: Optional[int] = None #time limit; when set, iterative deepening runs depth 1, 2, ... until it runs out
+    seed: Optional[int] = None #shuffles the root moves (or the random engine's pick) reproducibly; None = no shuffle
+
+
+@dataclass
+class SearchResult:
+    move: object #the chosen Move, or None when there are no legal moves
+    score: int #centipawns for the side to move; mating in n plies scores CHECKMATE - n
+    depth: int #deepest depth that was searched completely
+    nodes: int #positions visited, the root included
+    cutoffs: int #alpha-beta cutoffs (always 0 for random and minimax)
+    time_ms: float #wall-clock time of the whole call
+
+
+class SearchTimeout(Exception):
+    pass
+
+
+'''
+Counters and clock for one call to choose_move
+'''
+class SearchStats:
+    def __init__(self):
+        self.nodes = 0
+        self.cutoffs = 0
+        self.deadline = None #perf_counter() value after which the search gives up
+
+    def visit(self):
+        self.nodes += 1
+        if self.deadline is not None and self.nodes % TIME_CHECK_INTERVAL == 0 \
+                and time.perf_counter() > self.deadline:
+            raise SearchTimeout
+
+
+def sideToMoveSign(state):
+    return 1 if state.whiteToMove else -1
+
+
+def mateScore(ply):
+    #the side to move is checkmated, ply half-moves from the root
+    return -(CHECKMATE - ply)
+
+
+class Engine:
+    name = ""
+
+    def choose_move(self, state, limits=None):
+        raise NotImplementedError
+
+
+'''
+Picks any legal move. The baseline every other engine has to beat.
+'''
+class RandomEngine(Engine):
+    name = "random"
+
+    def choose_move(self, state, limits=None):
+        limits = limits or SearchLimits()
+        start = time.perf_counter()
+        moves = state.getValidMoves()
+        rng = random.Random(limits.seed) if limits.seed is not None else random
+        move = rng.choice(moves) if moves else None
+        score = sideToMoveSign(state) * evaluate(state.board) #static score of the current position
+        return SearchResult(move, score, 0, 1, 0, (time.perf_counter() - start) * 1000)
+
+
+'''
+Shared driver for the tree searches: fixed depth, or iterative deepening when there is a time limit
+'''
+class TreeSearchEngine(Engine):
+
+    def choose_move(self, state, limits=None):
+        limits = limits or SearchLimits()
+        start = time.perf_counter()
+        stats = SearchStats()
+        rootMoves = state.getValidMoves()
+        if limits.seed is not None:
+            random.Random(limits.seed).shuffle(rootMoves)
+
+        if not rootMoves: #checkmated or stalemated: nothing to search
+            score = mateScore(0) if state.checkMate else STALEMATE
+            return SearchResult(None, score, 0, 1, 0, (time.perf_counter() - start) * 1000)
+
+        if limits.time_ms is None:
+            depths = [max(1, limits.depth or 1)]
+            deadline = None
+        else:
+            depths = range(1, (limits.depth or MAX_DEPTH) + 1)
+            deadline = start + limits.time_ms / 1000
+
+        best = None #(move, score, depth) of the deepest finished iteration
+        rootPly = len(state.moveLog)
+        for depth in depths:
+            if best is not None and deadline is not None and time.perf_counter() > deadline:
+                break
+            stats.deadline = deadline if best is not None else None #depth 1 always finishes, so there is a move
+            try:
+                move, score = self.searchRoot(state, rootMoves, depth, stats)
+            except SearchTimeout:
+                while len(state.moveLog) > rootPly: #unwind the moves the aborted search had made
+                    state.undoMove()
+                break
+            best = (move, score, depth)
+            if abs(score) >= CHECKMATE - MAX_DEPTH: #a forced mate was found; deeper search cannot change it
+                break
+
+        state.getValidMoves() #restore the root's mate and draw flags, which undoMove clears
+        move, score, depth = best
+        return SearchResult(move, score, depth, stats.nodes, stats.cutoffs, (time.perf_counter() - start) * 1000)
+
+    def searchRoot(self, state, moves, depth, stats):
+        raise NotImplementedError
+
+
+'''
+Unpruned minimax: a depth-limited depth-first search over every line.
+White maximises and black minimises a score from white's point of view.
+'''
+class MinimaxEngine(TreeSearchEngine):
+    name = "minimax"
+
+    def searchRoot(self, state, moves, depth, stats):
+        stats.visit()
+        maximising = state.whiteToMove
+        bestMove, bestScore = None, None
+        for move in moves:
+            state.makeMove(move)
+            score = self.minimax(state, depth - 1, 1, stats)
+            state.undoMove()
+            if bestScore is None or (score > bestScore if maximising else score < bestScore):
+                bestMove, bestScore = move, score
+        return bestMove, bestScore if maximising else -bestScore #report it for the side to move
+
+    def minimax(self, state, depth, ply, stats):
+        stats.visit()
+        moves = state.getValidMoves()
+        if not moves: #checkmate or stalemate
+            if state.checkMate:
+                return sideToMoveSign(state) * mateScore(ply) #mates found sooner score higher
+            return STALEMATE
+        if state.draw: #repetition, fifty-move rule or insufficient material
+            return STALEMATE
+        if depth == 0:
+            return evaluate(state.board)
+
+        if state.whiteToMove:
+            best = -INFINITY
+            for move in moves:
+                state.makeMove(move)
+                best = max(best, self.minimax(state, depth - 1, ply + 1, stats))
+                state.undoMove()
+        else:
+            best = INFINITY
+            for move in moves:
+                state.makeMove(move)
+                best = min(best, self.minimax(state, depth - 1, ply + 1, stats))
+                state.undoMove()
+        return best
+
+
+'''
+Alpha-beta in negamax form: skips lines that cannot change the result.
+Same root value as minimax at the same depth, usually from far fewer nodes.
+'''
+class AlphaBetaEngine(TreeSearchEngine):
+    name = "alphabeta"
+
+    def searchRoot(self, state, moves, depth, stats):
+        stats.visit()
+        alpha = -INFINITY
+        bestMove, bestScore = None, -INFINITY
+        for move in moves:
+            state.makeMove(move)
+            score = -self.alphaBeta(state, depth - 1, 1, -INFINITY, -alpha, stats)
+            state.undoMove()
+            if score > bestScore:
+                bestMove, bestScore = move, score
+                alpha = max(alpha, score)
+        return bestMove, bestScore
+
+    def alphaBeta(self, state, depth, ply, alpha, beta, stats):
+        stats.visit()
+        moves = state.getValidMoves()
+        if not moves: #checkmate or stalemate
+            return mateScore(ply) if state.checkMate else STALEMATE
+        if state.draw: #repetition, fifty-move rule or insufficient material
+            return STALEMATE
+        if depth == 0:
+            return sideToMoveSign(state) * evaluate(state.board)
+
+        best = -INFINITY
+        for move in moves: #no move ordering yet: that is a v2.2 heuristic
+            state.makeMove(move)
+            score = -self.alphaBeta(state, depth - 1, ply + 1, -beta, -alpha, stats)
+            state.undoMove()
+            if score > best:
+                best = score
+            if best > alpha:
+                alpha = best
+            if alpha >= beta:
+                stats.cutoffs += 1
+                break
+        return best
+
+
+ENGINES = {engine.name: engine for engine in (RandomEngine(), MinimaxEngine(), AlphaBetaEngine())}
+
+
+def get_engine(name):
+    if name not in ENGINES:
+        raise ValueError("unknown engine %r, pick one of %s" % (name, ", ".join(ENGINES)))
+    return ENGINES[name]
+
+
+def choose_move(state, limits=None, engine="alphabeta"):
+    return get_engine(engine).choose_move(state, limits)

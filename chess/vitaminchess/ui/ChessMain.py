@@ -1,6 +1,7 @@
 #This program is responsible for handling User input and display image of current position
 
 
+import random
 import sys
 from pathlib import Path
 
@@ -8,7 +9,7 @@ import pygame as p
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2])) #the chess/ folder, so vitaminchess imports work
 from vitaminchess.core import ChessEngine
-from vitaminchess.engines import VitaminChess
+from vitaminchess.engines import search
 
 BOARD_WIDTH = BOARD_HEIGHT = 512
 MoveLogPanelWidth = 250
@@ -105,9 +106,7 @@ def main():
 
         #AI move finder
         if not gameOver and not humanTurn:
-            AImove = VitaminChess.findBestMove(gs, validMoves)
-            if AImove is None and len(validMoves) > 0:
-                AImove = VitaminChess.findRandomMove(validMoves)
+            AImove = search.choose_move(gs, search.SearchLimits(depth=3, seed=random.randrange(2**32))).move
             if AImove is not None:
                 gs.makeMove(AImove)
                 moveMade = True
