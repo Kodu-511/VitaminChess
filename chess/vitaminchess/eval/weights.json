@@ -179,5 +179,11 @@
       ]
     }
   },
+  "pawns": {
+    "doubled": [-10, -20],
+    "isolated": [-12, -15],
+    "passed_middlegame": [0, 5, 5, 10, 20, 35, 55, 0],
+    "passed_endgame": [0, 10, 15, 25, 45, 75, 120, 0]
+  },
   "ordering": {"capture": 1000000, "victim_factor": 10, "killers": [900000, 800000], "history_max": 700000}
 }

@@ -2,6 +2,12 @@
 
 Older v2.x.x versions, newest first. The latest version is in the [README](README.md#v2xx-latest).
 
+## v2.2.3
+
+- Tapered piece-square tables: separate middlegame and endgame tables, mixed by how many pieces are left
+- Kings now have tables too: hide in the middlegame, walk to the centre in the endgame
+- Beat v2.2.2 127-38 with 35 draws at 300 ms per move
+
 ## v2.2.2
 
 - Quiescence search: keeps following captures and queen promotions, so the engine no longer stops halfway through a trade

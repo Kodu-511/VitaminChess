@@ -1,6 +1,7 @@
 #Evaluation: the one shared evaluator (material + piece-square tables). Every number comes from weights.json.
 #Scores are whole centipawns from WHITE's point of view (positive is good for white).
 #The engines turn this into "good for the side to move", so every reported score uses that one perspective.
+from vitaminchess.eval.pawns import pawnStructure
 from vitaminchess.eval.weights import WEIGHTS
 
 CHECKMATE = 100000 #bigger than any material score; being mated in n plies scores -(CHECKMATE - n)
@@ -26,6 +27,7 @@ BASELINE = buildPieceValues(WEIGHTS["material"], WEIGHTS["piece_square"], "p")
 MIDDLEGAME = buildPieceValues(WEIGHTS["material"], WEIGHTS["tapered"]["middlegame"], "pNBRQK")
 ENDGAME = buildPieceValues(WEIGHTS["material"], WEIGHTS["tapered"]["endgame"], "pNBRQK")
 PHASE = {colour + kind: value for kind, value in WEIGHTS["tapered"]["phase"].items() for colour in "wb"}
+EVALUATION_HEURISTICS = frozenset({"tapered", "pawns"}) #the switches that change this score
 FULL_PHASE = 24 #phase of the starting position: every knight, bishop, rook and queen on the board
 
 
@@ -42,16 +44,28 @@ Score in centipawns from white's point of view: material plus piece-square bonus
 Mate, stalemate and the draw rules are scored by the search, not here.
 '''
 def evaluate(board, heuristics=frozenset()):
-    if "tapered" not in heuristics:
+    if heuristics.isdisjoint(EVALUATION_HEURISTICS):
         return baselineScore(board)
+    tapered = "tapered" in heuristics
+    middlegameValues = MIDDLEGAME if tapered else BASELINE
+    endgameValues = ENDGAME if tapered else BASELINE
     middlegame = endgame = phase = 0
+    whitePawns, blackPawns = [], []
     for row in range(8):
         for col in range(8):
             square = board[row][col]
             if square != "--":
-                middlegame += MIDDLEGAME[square][row][col]
-                endgame += ENDGAME[square][row][col]
+                middlegame += middlegameValues[square][row][col]
+                endgame += endgameValues[square][row][col]
                 phase += PHASE[square]
+                if square == "wp":
+                    whitePawns.append((row, col))
+                elif square == "bp":
+                    blackPawns.append((row, col))
+    if "pawns" in heuristics:
+        pawnMiddlegame, pawnEndgame = pawnStructure(tuple(whitePawns), tuple(blackPawns))
+        middlegame += pawnMiddlegame
+        endgame += pawnEndgame
     return taper(middlegame, endgame, phase)
 
 
