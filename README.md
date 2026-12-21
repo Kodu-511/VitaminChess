@@ -63,17 +63,16 @@ Every turn, the bot plays out the game in its head before touching a piece.
 
 Knights love the centre. Pawns dream of promotion. Kings get no bonus, they just try not to die.
 
-### v2.0.0 (Latest)
+### v2.x.x (Latest)
 
-Same search as v1.0, but the rules are now right.
+#### v2.0
 
-| Change | What it means |
-|---|---|
-| Full rules | Underpromotion, threefold repetition, fifty-move rule, insufficient material |
-| FEN loader | `GameState(fen)` starts from any position |
-| Perft | Move generation matches the reference counts: start position to depth 4, Kiwipete to depth 3 |
-| Tests | Legal moves, check, mate, stalemate, castling, en passant, promotion, make/undo |
-| Layout | `core/` rules, `engines/` search, `eval/` scoring, `ui/` pygame, all under `chess/vitaminchess/` |
+- Fixed all six Hall of Shame bugs
+- Added underpromotion and draws by repetition, fifty moves and insufficient material
+- Added a FEN loader
+- Move generation verified by perft
+- Added tests for every rule
+- Split the code into `core/`, `engines/`, `eval/` and `ui/`
 
 ## Elo Ladder
 
