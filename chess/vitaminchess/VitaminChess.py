@@ -127,6 +127,10 @@ def findBestMove(gs, validMoves):
 
 def findMoveMinmax(gs, validMoves, depth, whiteToMove):
     global  nextMove
+    if len(validMoves) == 0: #no legal moves: checkmate or stalemate
+        if gs.InCheck():
+            return -CHECKMATE if whiteToMove else CHECKMATE
+        return STALEMATE
     if depth == 0:
         return  scoreMaterial(gs.board)
 
@@ -161,6 +165,8 @@ def findMoveMinmax(gs, validMoves, depth, whiteToMove):
 
 def findMoveNegaMax(gs, validMoves, depth, turnMultiplier):
     global nextMove
+    if len(validMoves) == 0: #no legal moves: checkmate or stalemate
+        return -CHECKMATE if gs.InCheck() else STALEMATE
     if depth == 0:
         return  turnMultiplier * scoreBoard(gs)
 
@@ -178,6 +184,8 @@ def findMoveNegaMax(gs, validMoves, depth, turnMultiplier):
 
 def findMoveNegaMaxAlphaBeta(gs, validMoves, depth,alpha ,beta, turnMultiplier):
     global nextMove
+    if len(validMoves) == 0: #no legal moves: checkmate or stalemate
+        return -CHECKMATE if gs.InCheck() else STALEMATE
     if depth == 0:
         return  turnMultiplier * scoreBoard(gs)
 
