@@ -31,6 +31,7 @@ class SearchResult:
     nodes: int #positions visited, the root included
     cutoffs: int #alpha-beta cutoffs (always 0 for random and minimax)
     time_ms: float #wall-clock time of the whole call
+    qnodes: int = 0 #how many of the nodes were visited by quiescence search
 
 
 class SearchTimeout(Exception):
@@ -43,7 +44,9 @@ Counters and clock for one call to choose_move
 class SearchStats:
     def __init__(self):
         self.nodes = 0
+        self.qnodes = 0
         self.cutoffs = 0
+        self.quiescence = False #True when the quiescence heuristic is on
         self.orderer = None #MoveOrderer when the ordering heuristic is on
         self.deadline = None #perf_counter() value after which the search gives up
 
@@ -97,6 +100,7 @@ class TreeSearchEngine(Engine):
         stats = SearchStats()
         if "ordering" in limits.heuristics:
             stats.orderer = MoveOrderer()
+        stats.quiescence = "quiescence" in limits.heuristics
         rootMoves = state.getValidMoves()
         if limits.seed is not None:
             random.Random(limits.seed).shuffle(rootMoves)
@@ -130,7 +134,8 @@ class TreeSearchEngine(Engine):
 
         state.getValidMoves() #restore the root's mate and draw flags, which undoMove clears
         move, score, depth = best
-        return SearchResult(move, score, depth, stats.nodes, stats.cutoffs, (time.perf_counter() - start) * 1000)
+        return SearchResult(move, score, depth, stats.nodes, stats.cutoffs, (time.perf_counter() - start) * 1000,
+                            stats.qnodes)
 
     def searchRoot(self, state, moves, depth, stats):
         raise NotImplementedError
@@ -139,6 +144,7 @@ class TreeSearchEngine(Engine):
 '''
 Unpruned minimax: a depth-limited depth-first search over every line.
 White maximises and black minimises a score from white's point of view.
+It is the plain reference engine, so ordering and quiescence do not apply to it.
 '''
 class MinimaxEngine(TreeSearchEngine):
     name = "minimax"
@@ -212,6 +218,8 @@ class AlphaBetaEngine(TreeSearchEngine):
         if state.draw: #repetition, fifty-move rule or insufficient material
             return STALEMATE
         if depth == 0:
+            if stats.quiescence:
+                return self.quiesce(state, moves, state.InCheck(), ply, alpha, beta, stats)
             return sideToMoveSign(state) * evaluate(state.board)
 
         best = -INFINITY
@@ -231,6 +239,50 @@ class AlphaBetaEngine(TreeSearchEngine):
                     stats.orderer.cutoff(move, depth, ply)
                 break
         return best
+
+    '''
+    Quiescence: at depth 0, keeps playing captures and queen promotions until the position is quiet.
+    The side to move may stop at any point and take the static score, unless it is in check: then it tries every move.
+    moves are the legal moves when in check, otherwise any list that holds all legal captures and promotions.
+    '''
+    def quiesce(self, state, moves, inCheck, ply, alpha, beta, stats):
+        best = -INFINITY
+        if not inCheck:
+            best = sideToMoveSign(state) * evaluate(state.board)
+            if best >= beta:
+                stats.cutoffs += 1
+                return best
+            alpha = max(alpha, best)
+            moves = [move for move in moves
+                     if (move.promotionChoice == "Q" if move.isPawnPromote else move.isCapture)]
+        if stats.orderer is not None:
+            moves = stats.orderer.order(moves, ply)
+        for move in moves:
+            state.makeMove(move)
+            score = -self.quiesceNode(state, ply + 1, -beta, -alpha, stats)
+            state.undoMove()
+            best = max(best, score)
+            alpha = max(alpha, best)
+            if alpha >= beta:
+                stats.cutoffs += 1
+                break
+        return best
+
+    def quiesceNode(self, state, ply, alpha, beta, stats):
+        stats.visit()
+        stats.qnodes += 1
+        inCheck = state.InCheck()
+        if inCheck:
+            moves = state.getValidMoves()
+            if not moves:
+                return mateScore(ply)
+            if state.draw:
+                return STALEMATE
+        elif state.insufficientMaterial():
+            return STALEMATE
+        else:
+            moves = state.getCaptureMoves() #a stalemate here goes unseen: checking for it costs too much
+        return self.quiesce(state, moves, inCheck, ply, alpha, beta, stats)
 
 
 ENGINES = {engine.name: engine for engine in (RandomEngine(), MinimaxEngine(), AlphaBetaEngine())}

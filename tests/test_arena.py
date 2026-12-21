@@ -8,7 +8,7 @@ from vitaminchess.engines.search import SearchLimits
 def test_benchmark_writes_one_row_per_search(tmp_path):
     positions = benchmark.load_positions()[:2]
     out = tmp_path / "bench.csv"
-    benchmark.main(["--engines", "minimax,alphabeta", "--depths", "1,2", "--out", str(out),
+    benchmark.main(["--engines", "minimax,alphabeta", "--depths", "1,2", "--heuristics=-quiescence", "--out", str(out),
                     "--positions", str(benchmark.DEFAULT_POSITIONS)])
     with open(out, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))

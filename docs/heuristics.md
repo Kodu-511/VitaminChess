@@ -45,3 +45,37 @@ Reproduce:
 python chess/vitaminchess/arena/benchmark.py --engines alphabeta --depths 3,4 --heuristics none --heuristics ordering
 python chess/vitaminchess/arena/match.py alphabeta alphabeta --heuristics-a ordering --heuristics-b none --games 100 --depth 30 --time-ms 300 --positions bench/openings.csv --jobs 10
 ```
+
+## Quiescence search (`quiescence`, v2.2.2)
+
+A fixed-depth search can stop right after a queen takes a defended pawn and count the pawn as won. At depth 0,
+quiescence search keeps going until there is nothing left to capture:
+
+- The side to move may **stop and take the static score**, or try a **capture or queen promotion**.
+- **In check** it cannot stop, so it tries every legal move, and it can see checkmate.
+- It has no depth limit. Captures run out by themselves.
+
+It applies to alpha-beta only. Minimax stays the plain reference engine, so compare the two with
+`--heuristics=-quiescence`. After the first capture it does not test for stalemate, because that needs every legal
+move. The tests check it against a version with no pruning, and the values match.
+
+"Before" is ordering alone and "after" is ordering plus quiescence.
+
+| Fixed depth | Nodes before | Nodes after | Time before | Time after |
+|---|---|---|---|---|
+| Depth 3 | 8,500 | 43,350 | 1.8 s | 5.3 s |
+| Depth 4 | 33,682 | 116,384 | 8.0 s | 15.5 s |
+
+| 100 games, on against off | Wins | Draws | Losses | Elo difference |
+|---|---|---|---|---|
+| 300 ms per move | 87 | 10 | 3 | +424 ± 102 |
+| Depth 2, no time limit | 91 | 8 | 1 | +512 ± 119 |
+
+At depth 2 the version with quiescence used 187 ms per move on average and the one without used 61 ms.
+
+Reproduce:
+
+```bash
+python chess/vitaminchess/arena/benchmark.py --engines alphabeta --depths 3,4 --heuristics ordering --heuristics ordering,quiescence
+python chess/vitaminchess/arena/match.py alphabeta alphabeta --heuristics-a ordering,quiescence --heuristics-b ordering --games 100 --depth 30 --time-ms 300 --positions bench/openings.csv --jobs 10
+```

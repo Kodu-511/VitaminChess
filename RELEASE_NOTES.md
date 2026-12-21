@@ -2,6 +2,15 @@
 
 Older v2.x.x versions, newest first. The latest version is in the [README](README.md#v2xx-latest).
 
+## v2.2.1
+
+- Move ordering: captures by MVV-LVA, then killer moves, then history
+- Same answers, 17 times fewer nodes at depth 4 on the benchmark positions
+- Beat v2.1 82-10 with 8 draws at 300 ms per move
+- Every heuristic has an on/off switch (`--heuristics`)
+- All evaluation and ordering numbers now live in `weights.json`
+- Definitions and measurements are in [docs/heuristics.md](docs/heuristics.md)
+
 ## v2.1
 
 - One search interface for every engine: random, minimax and alpha-beta

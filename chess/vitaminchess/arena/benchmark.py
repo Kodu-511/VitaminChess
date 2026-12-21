@@ -17,7 +17,7 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_POSITIONS = REPO_ROOT / "bench" / "positions.csv"
 DEFAULT_RESULTS = REPO_ROOT / "bench" / "results"
 COLUMNS = ["position", "engine", "heuristics", "depth_limit", "time_limit_ms", "run", "move", "score", "depth",
-           "nodes", "cutoffs", "time_ms", "nodes_per_s", "fen", "python", "platform"]
+           "nodes", "qnodes", "cutoffs", "time_ms", "nodes_per_s", "fen", "python", "platform"]
 
 
 '''
@@ -44,7 +44,7 @@ def run_benchmark(positions, engines, depths, time_ms=None, runs=1, progress=Non
                             "position": name, "engine": engineName, "heuristics": describe_heuristics(heuristics),
                             "depth_limit": depth, "time_limit_ms": time_ms if time_ms is not None else "", "run": run,
                             "move": result.move.getChessNotation() if result.move else "",
-                            "score": result.score, "depth": result.depth, "nodes": result.nodes,
+                            "score": result.score, "depth": result.depth, "nodes": result.nodes, "qnodes": result.qnodes,
                             "cutoffs": result.cutoffs, "time_ms": round(result.time_ms, 2),
                             "nodes_per_s": round(result.nodes / (result.time_ms / 1000)) if result.time_ms > 0 else "",
                             "fen": fen, "python": pythonVersion, "platform": machine,

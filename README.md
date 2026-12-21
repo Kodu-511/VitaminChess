@@ -92,14 +92,12 @@ Knights love the centre. Pawns dream of promotion. Kings get no bonus, they just
 
 ### v2.x.x (Latest)
 
-#### What's new in v2.2.1
+#### What's new in v2.2.2
 
-- Move ordering: captures by MVV-LVA, then killer moves, then history
-- Same answers, 17 times fewer nodes at depth 4 on the benchmark positions
-- Beat v2.1 82-10 with 8 draws at 300 ms per move
-- Every heuristic has an on/off switch (`--heuristics`)
-- All evaluation and ordering numbers now live in `weights.json`
-- Definitions and measurements are in [docs/heuristics.md](docs/heuristics.md)
+- Quiescence search: keeps following captures and queen promotions, so the engine no longer stops halfway through a trade
+- Beat v2.2.1 87-3 with 10 draws at 300 ms per move
+- The cost: 3.5 times more nodes at depth 4
+- The benchmark counts quiescence nodes in their own `qnodes` column
 
 Older versions are in the [release notes](RELEASE_NOTES.md).
 
