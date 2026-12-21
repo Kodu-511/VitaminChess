@@ -5,7 +5,7 @@ import pytest
 PACKAGE = Path(__file__).resolve().parent.parent / "chess" / "vitaminchess"
 
 
-@pytest.mark.parametrize("layer", ["core", "engines", "eval"])
+@pytest.mark.parametrize("layer", ["core", "engines", "eval", "arena"])
 def test_game_logic_does_not_depend_on_the_ui(layer):
     for source in (PACKAGE / layer).glob("*.py"):
         text = source.read_text(encoding="utf-8")
