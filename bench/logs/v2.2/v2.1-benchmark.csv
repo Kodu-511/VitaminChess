@@ -1,0 +1,21 @@
+position,engine,depth_limit,time_limit_ms,run,move,score,depth,nodes,cutoffs,time_ms,nodes_per_s,fen,python,platform
+start,alphabeta,3,,1,b2b3,20,3,865,56,129.83,6663,rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1,3.13.17,Windows-11-10.0.26300-SP0
+start,alphabeta,4,,1,b2b3,0,4,3111,867,481.9,6456,rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1,3.13.17,Windows-11-10.0.26300-SP0
+italian_black,alphabeta,3,,1,d8f6,110,3,3843,158,861.51,4461,r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3,3.13.17,Windows-11-10.0.26300-SP0
+italian_black,alphabeta,4,,1,g8f6,-130,4,29383,3191,6386.65,4601,r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3,3.13.17,Windows-11-10.0.26300-SP0
+kiwipete,alphabeta,3,,1,e2a6,260,3,24134,966,7291.0,3310,r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1,3.13.17,Windows-11-10.0.26300-SP0
+kiwipete,alphabeta,4,,1,e2a6,-60,4,436108,20799,148941.92,2928,r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1,3.13.17,Windows-11-10.0.26300-SP0
+promotion_tactics,alphabeta,3,,1,f3d4,-240,3,2202,226,691.83,3183,r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq - 0 1,3.13.17,Windows-11-10.0.26300-SP0
+promotion_tactics,alphabeta,4,,1,g1h1,-590,4,74068,1794,20269.32,3654,r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq - 0 1,3.13.17,Windows-11-10.0.26300-SP0
+pinned_knight,alphabeta,3,,1,d7c8q,530,3,4371,104,1201.57,3638,rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1NnPP/RNBQK2R w KQ - 1 8,3.13.17,Windows-11-10.0.26300-SP0
+pinned_knight,alphabeta,4,,1,d7c8q,230,4,20159,3091,7049.83,2860,rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1NnPP/RNBQK2R w KQ - 1 8,3.13.17,Windows-11-10.0.26300-SP0
+rook_endgame,alphabeta,3,,1,b4f4,150,3,844,40,113.47,7438,8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1,3.13.17,Windows-11-10.0.26300-SP0
+rook_endgame,alphabeta,4,,1,b4f4,30,4,8759,1293,1264.68,6926,8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1,3.13.17,Windows-11-10.0.26300-SP0
+pawn_endgame,alphabeta,3,,1,e2e3,110,3,50,10,3.17,15794,8/8/8/4k3/8/8/4P3/4K3 w - - 0 1,3.13.17,Windows-11-10.0.26300-SP0
+pawn_endgame,alphabeta,4,,1,e2e3,110,4,131,36,7.77,16859,8/8/8/4k3/8/8/4P3/4K3 w - - 0 1,3.13.17,Windows-11-10.0.26300-SP0
+promotion_race,alphabeta,3,,1,a1b2,930,3,61,12,4.44,13738,8/4P2k/8/8/8/8/1p6/K7 w - - 0 1,3.13.17,Windows-11-10.0.26300-SP0
+promotion_race,alphabeta,4,,1,a1b2,930,4,252,41,26.26,9596,8/4P2k/8/8/8/8/1p6/K7 w - - 0 1,3.13.17,Windows-11-10.0.26300-SP0
+mate_in_1_white,alphabeta,3,,1,c1c8,99999,3,698,24,35.13,19868,k7/8/1K6/8/8/8/8/2Q5 w - - 0 1,3.13.17,Windows-11-10.0.26300-SP0
+mate_in_1_white,alphabeta,4,,1,c1c8,99999,4,1321,625,200.7,6582,k7/8/1K6/8/8/8/8/2Q5 w - - 0 1,3.13.17,Windows-11-10.0.26300-SP0
+mate_in_1_black,alphabeta,3,,1,a8a1,99999,3,612,31,43.3,14134,r5k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1,3.13.17,Windows-11-10.0.26300-SP0
+mate_in_1_black,alphabeta,4,,1,a8a1,99999,4,995,423,105.66,9417,r5k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1,3.13.17,Windows-11-10.0.26300-SP0
