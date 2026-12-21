@@ -98,11 +98,12 @@ def main():
         #AI move finder
         if not gameOver and not humanTurn:
             AImove = VitaminChess.findBestMove(gs, validMoves)
-            if AImove is None:
-                AIMove = VitaminChess.findRandomMove(validMoves)
-            gs.makeMove(AImove)
-            moveMade = True
-            animate = True
+            if AImove is None and len(validMoves) > 0:
+                AImove = VitaminChess.findRandomMove(validMoves)
+            if AImove is not None:
+                gs.makeMove(AImove)
+                moveMade = True
+                animate = True
 
 
         if moveMade: #If a move is made, we have to make a new list of Valid moves

@@ -123,19 +123,22 @@ def findBestMove(gs, validMoves):
     random.shuffle(validMoves)
     #findMoveMinmax(gs,validMoves, DEPTH, gs.whiteToMove)
     findMoveNegaMaxAlphaBeta(gs, validMoves, DEPTH,-CHECKMATE, CHECKMATE, 1 if gs.whiteToMove else -1)
+    if nextMove is None and len(validMoves) > 0: #never leave the caller without a move
+        nextMove = validMoves[0]
     return nextMove
 
 def findMoveMinmax(gs, validMoves, depth, whiteToMove):
     global  nextMove
     if len(validMoves) == 0: #no legal moves: checkmate or stalemate
-        if gs.InCheck():
-            return -CHECKMATE if whiteToMove else CHECKMATE
+        if gs.InCheck(): #mates found sooner score higher
+            ply = DEPTH - depth
+            return -(CHECKMATE - ply) if whiteToMove else CHECKMATE - ply
         return STALEMATE
     if depth == 0:
         return  scoreMaterial(gs.board)
 
     if whiteToMove:
-        maxScore = -CHECKMATE
+        maxScore = -CHECKMATE - 1 #below any real score, so a move is always picked
         for move in validMoves:
             gs.makeMove(move)
             nextMoves = gs.getValidMoves()
@@ -148,7 +151,7 @@ def findMoveMinmax(gs, validMoves, depth, whiteToMove):
         return maxScore
 
     else:
-        minScore = CHECKMATE
+        minScore = CHECKMATE + 1
         for move in validMoves:
             gs.makeMove(move)
             nextMoves = gs.getValidMoves()
@@ -166,11 +169,11 @@ def findMoveMinmax(gs, validMoves, depth, whiteToMove):
 def findMoveNegaMax(gs, validMoves, depth, turnMultiplier):
     global nextMove
     if len(validMoves) == 0: #no legal moves: checkmate or stalemate
-        return -CHECKMATE if gs.InCheck() else STALEMATE
+        return -(CHECKMATE - (DEPTH - depth)) if gs.InCheck() else STALEMATE #mates found sooner score higher
     if depth == 0:
         return  turnMultiplier * scoreBoard(gs)
 
-    maxScore = -CHECKMATE
+    maxScore = -CHECKMATE - 1 #below any real score, so a move is always picked
     for move in validMoves:
         gs.makeMove(move)
         nextMoves = gs.getValidMoves()
@@ -185,13 +188,13 @@ def findMoveNegaMax(gs, validMoves, depth, turnMultiplier):
 def findMoveNegaMaxAlphaBeta(gs, validMoves, depth,alpha ,beta, turnMultiplier):
     global nextMove
     if len(validMoves) == 0: #no legal moves: checkmate or stalemate
-        return -CHECKMATE if gs.InCheck() else STALEMATE
+        return -(CHECKMATE - (DEPTH - depth)) if gs.InCheck() else STALEMATE #mates found sooner score higher
     if depth == 0:
         return  turnMultiplier * scoreBoard(gs)
 
 
     #move ordering - implement later(to make algo more efficient)
-    maxScore = -CHECKMATE
+    maxScore = -CHECKMATE - 1 #below any real score, so a move is always picked
     for move in validMoves:
         gs.makeMove(move)
         nextMoves = gs.getValidMoves()
