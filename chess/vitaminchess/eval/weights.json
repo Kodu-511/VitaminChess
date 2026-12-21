@@ -185,5 +185,16 @@
     "passed_middlegame": [0, 5, 5, 10, 20, 35, 55, 0],
     "passed_endgame": [0, 10, 15, 25, 45, 75, 120, 0]
   },
+  "mobility": {
+    "typical": {"N": 4, "B": 6, "R": 7, "Q": 13},
+    "middlegame": {"N": 4, "B": 4, "R": 2, "Q": 1},
+    "endgame": {"N": 4, "B": 5, "R": 4, "Q": 2}
+  },
+  "king_safety": {
+    "missing_shield": -12,
+    "open_file": -10,
+    "attackers": {"N": 10, "B": 10, "R": 15, "Q": 20},
+    "attack_max": 150
+  },
   "ordering": {"capture": 1000000, "victim_factor": 10, "killers": [900000, 800000], "history_max": 700000}
 }

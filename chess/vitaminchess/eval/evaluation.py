@@ -2,6 +2,7 @@
 #Scores are whole centipawns from WHITE's point of view (positive is good for white).
 #The engines turn this into "good for the side to move", so every reported score uses that one perspective.
 from vitaminchess.eval.pawns import pawnStructure
+from vitaminchess.eval.pieces import pieceActivity
 from vitaminchess.eval.weights import WEIGHTS
 
 CHECKMATE = 100000 #bigger than any material score; being mated in n plies scores -(CHECKMATE - n)
@@ -27,7 +28,7 @@ BASELINE = buildPieceValues(WEIGHTS["material"], WEIGHTS["piece_square"], "p")
 MIDDLEGAME = buildPieceValues(WEIGHTS["material"], WEIGHTS["tapered"]["middlegame"], "pNBRQK")
 ENDGAME = buildPieceValues(WEIGHTS["material"], WEIGHTS["tapered"]["endgame"], "pNBRQK")
 PHASE = {colour + kind: value for kind, value in WEIGHTS["tapered"]["phase"].items() for colour in "wb"}
-EVALUATION_HEURISTICS = frozenset({"tapered", "pawns"}) #the switches that change this score
+EVALUATION_HEURISTICS = frozenset({"tapered", "pawns", "mobility", "king_safety"}) #the switches that change this score
 FULL_PHASE = 24 #phase of the starting position: every knight, bishop, rook and queen on the board
 
 
@@ -50,7 +51,8 @@ def evaluate(board, heuristics=frozenset()):
     middlegameValues = MIDDLEGAME if tapered else BASELINE
     endgameValues = ENDGAME if tapered else BASELINE
     middlegame = endgame = phase = 0
-    whitePawns, blackPawns = [], []
+    whitePawns, blackPawns, pieces = [], [], []
+    kings = {}
     for row in range(8):
         for col in range(8):
             square = board[row][col]
@@ -62,10 +64,20 @@ def evaluate(board, heuristics=frozenset()):
                     whitePawns.append((row, col))
                 elif square == "bp":
                     blackPawns.append((row, col))
+                elif square[1] == "K":
+                    kings[square[0]] = (row, col)
+                else:
+                    pieces.append((square, row, col))
     if "pawns" in heuristics:
         pawnMiddlegame, pawnEndgame = pawnStructure(tuple(whitePawns), tuple(blackPawns))
         middlegame += pawnMiddlegame
         endgame += pawnEndgame
+    mobility, kingSafety = "mobility" in heuristics, "king_safety" in heuristics
+    if mobility or kingSafety:
+        activityMiddlegame, activityEndgame = pieceActivity(board, pieces, kings, whitePawns, blackPawns,
+                                                            mobility, kingSafety)
+        middlegame += activityMiddlegame
+        endgame += activityEndgame
     return taper(middlegame, endgame, phase)
 
 
