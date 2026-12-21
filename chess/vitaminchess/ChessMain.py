@@ -69,6 +69,10 @@ def main():
                         playerClicks.append(sqSelected) #append for both 1st and 2nd clicks
                     if len(playerClicks) == 2: #meaning this was users second click
                         move = ChessEngine.Move(playerClicks[0], playerClicks[1], gs.board)
+                        if move.isPawnPromote and any(move == m for m in validMoves):
+                            #the queen promotion is legal, so ask which piece the pawn becomes
+                            choice = choosePromotion(screen, clock, move.pieceMoved[0], move.endCol)
+                            move = ChessEngine.Move(playerClicks[0], playerClicks[1], gs.board, promotionChoice=choice)
                         print(move.getChessNotation())
                         for i in range(len(validMoves)):
                             if move == validMoves[i]:
@@ -77,6 +81,7 @@ def main():
                                 animate = True
                                 sqSelected = () #reset user clicks
                                 playerClicks = []
+                                break
                         if not moveMade:
                             playerClicks = [sqSelected]
             #///////////////KEY HANDLERS//////////////////
@@ -140,6 +145,34 @@ def undoTurn(gs, playerOne, playerTwo):
     humanTurn = (gs.whiteToMove and playerOne) or (not gs.whiteToMove and playerTwo)
     if not humanTurn and (playerOne or playerTwo) and len(gs.moveLog) > 0:
         gs.undoMove() #take back the engine's move as well as the human's
+
+'''
+Lets the player pick the promotion piece: click one, or press Q, R, B or N
+'''
+def choosePromotion(screen, clock, color, col):
+    choices = ['Q', 'R', 'B', 'N']
+    keys = {p.K_q: 'Q', p.K_r: 'R', p.K_b: 'B', p.K_n: 'N'}
+    #draw the choices in a column on the promotion file, starting from the promotion square
+    startRow = 0 if color == 'w' else DIMENSION - len(choices)
+    if color == 'b':
+        choices.reverse()
+    while True:
+        for i, piece in enumerate(choices):
+            rect = p.Rect(col * SQ_SIZE, (startRow + i) * SQ_SIZE, SQ_SIZE, SQ_SIZE)
+            p.draw.rect(screen, p.Color('lightyellow'), rect)
+            p.draw.rect(screen, p.Color('black'), rect, 1)
+            screen.blit(IMAGES[color + piece], rect)
+        p.display.flip()
+        for e in p.event.get():
+            if e.type == p.QUIT:
+                return 'Q'
+            if e.type == p.KEYDOWN and e.key in keys:
+                return keys[e.key]
+            if e.type == p.MOUSEBUTTONDOWN:
+                x, y = e.pos
+                if x // SQ_SIZE == col and 0 <= y // SQ_SIZE - startRow < len(choices):
+                    return choices[y // SQ_SIZE - startRow]
+        clock.tick(FPS)
 
 '''
 HIGHLIGHT SQUARES
