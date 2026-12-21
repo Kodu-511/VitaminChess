@@ -2,6 +2,12 @@
 
 Older v2.x.x versions, newest first. The latest version is in the [README](README.md#v2xx-latest).
 
+## v2.2.4
+
+- Pawn structure: penalties for doubled and isolated pawns, bonuses for passed pawns
+- It did not help: 73 wins, 49 draws and 78 losses against v2.2.3 at 300 ms per move, which is too close to call
+- So it is off by default; turn it on with `--heuristics all`
+
 ## v2.2.3
 
 - Tapered piece-square tables: separate middlegame and endgame tables, mixed by how many pieces are left

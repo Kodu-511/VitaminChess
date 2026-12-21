@@ -1,7 +1,7 @@
 #The on/off switches for the v2.2 heuristics. Definitions and measurements are in docs/heuristics.md
 #A set of names goes in SearchLimits.heuristics; the command line tools take "all", "none", "default" or a list.
 
-HEURISTICS = ("ordering", "quiescence", "tapered", "pawns")
+HEURISTICS = ("ordering", "quiescence", "tapered", "pawns", "mobility", "king_safety")
 DEFAULT_HEURISTICS = frozenset({"ordering", "quiescence", "tapered"}) #only the ones that won their test match
 
 

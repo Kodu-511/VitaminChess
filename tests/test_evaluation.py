@@ -5,6 +5,8 @@ import pytest
 from vitaminchess.core.ChessEngine import GameState
 from vitaminchess.eval.evaluation import FULL_PHASE, PHASE, evaluate, taper
 from vitaminchess.eval.pawns import DOUBLED, ISOLATED, PASSED_ENDGAME, PASSED_MIDDLEGAME, pawnStructure
+from vitaminchess.eval.pieces import (ATTACK_MAX, ATTACKERS, MISSING_SHIELD, MOBILITY_ENDGAME, OPEN_FILE, TYPICAL,
+                                      attackScore, shieldScore)
 from vitaminchess.eval.weights import WEIGHTS
 from vitaminchess.heuristics import HEURISTICS
 
@@ -96,3 +98,36 @@ def test_pawn_structure_terms():
 def test_pawn_switch_changes_the_score():
     board = GameState("4k3/8/8/8/4P3/8/8/4K3 w - - 0 1").board
     assert evaluate(board, frozenset({"pawns"})) == 110 + ISOLATED[1] + PASSED_ENDGAME[3]
+
+
+def test_mobility_counts_reachable_squares():
+    mobility = frozenset({"mobility"})
+    free = GameState("4k3/8/8/8/8/8/8/1N2K3 w - - 0 1").board  # 3 squares: a3, c3, d2
+    plain = evaluate(free)
+    extra = evaluate(free, mobility) - plain
+    assert extra == (3 - TYPICAL["N"]) * MOBILITY_ENDGAME["N"]  # knight weights are equal in both stages
+    blocked = GameState("4k3/8/8/8/8/P1P5/3P4/1N2K3 w - - 0 1").board  # own pawns take all three squares
+    assert evaluate(blocked, mobility) - evaluate(blocked) == (0 - TYPICAL["N"]) * MOBILITY_ENDGAME["N"]
+
+
+def test_king_attack_needs_two_attackers():
+    assert attackScore(0, 0) == attackScore(1, ATTACKERS["Q"]) == 0
+    assert attackScore(2, 30) == 30 and attackScore(3, 45) == 90
+    assert attackScore(6, 90) == ATTACK_MAX
+
+
+def test_pawn_shield():
+    g1 = (7, 6)
+    assert shieldScore(g1, pawns("f2", "g2", "h2"), -1) == 0
+    assert shieldScore(g1, pawns("f2", "g3", "h3"), -1) == 0
+    assert shieldScore(g1, pawns("f2", "g4", "h2"), -1) == MISSING_SHIELD
+    assert shieldScore(g1, pawns("f2", "h2"), -1) == MISSING_SHIELD + OPEN_FILE
+    assert shieldScore((7, 7), pawns("g2", "h2"), -1) == 0  # a king on the edge has only two files
+    assert shieldScore((0, 6), pawns("f7", "g7", "h7"), 1) == 0  # black's pawns stand the other way
+
+
+def test_king_safety_prefers_an_intact_shield():
+    safety = frozenset({"king_safety"})
+    fen = "r1bq1rk1/pppp1ppp/2n2n2/4p3/4P3/2N2N2/%s/R1BQ1RK1 w - - 0 1"
+    whole, broken = (GameState(fen % rank).board for rank in ("PPPP1PPP", "PPPPP1P1"))
+    assert evaluate(whole, safety) - evaluate(whole) > evaluate(broken, safety) - evaluate(broken)

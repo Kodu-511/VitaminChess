@@ -140,3 +140,46 @@ Reproduce:
 ```bash
 python chess/vitaminchess/arena/match.py alphabeta alphabeta --heuristics-a ordering,quiescence,tapered,pawns --heuristics-b ordering,quiescence,tapered --games 200 --depth 30 --time-ms 300 --positions bench/openings.csv --jobs 10
 ```
+
+## Mobility and king safety (`mobility`, `king_safety`, v2.2.5, off by default)
+
+Two switches that share one scan of the board.
+
+**Mobility** counts the squares each knight, bishop, rook and queen can move to, minus a typical number for that piece
+(4, 6, 7 and 13), times a weight. Pins are ignored.
+
+**King safety** has two parts and counts only in the middlegame score:
+
+- **Shield:** looks at the king's file and the files next to it. A file costs 12 when no own pawn stands one or two rows
+  ahead of the king, and another 10 when the file has no own pawn at all.
+- **Attackers:** when two or more enemy pieces reach the squares around the king, their weights (knight 10, bishop 10,
+  rook 15, queen 20) are added up and multiplied by the number of attackers minus one, up to 150.
+
+"Before" is ordering, quiescence and tapered tables: 47,736 nodes in 6.1 s at depth 3, and 134,993 nodes in 20.1 s at
+depth 4.
+
+| After adding | Nodes, depth 3 | Time, depth 3 | Nodes, depth 4 | Time, depth 4 |
+|---|---|---|---|---|
+| `mobility` | 46,204 | 6.4 s | 136,361 | 21.3 s |
+| `king_safety` | 44,662 | 6.3 s | 129,149 | 20.2 s |
+| both | 48,258 | 7.0 s | 137,526 | 22.0 s |
+
+| 200 games at 300 ms per move, on against off | Wins | Draws | Losses | Elo difference |
+|---|---|---|---|---|
+| `mobility` | 67 | 56 | 77 | -17 ± 41 |
+| `king_safety` | 81 | 47 | 72 | +16 ± 42 |
+| both | 75 | 62 | 63 | +21 ± 40 |
+
+**None of the three matches shows a clear gain.** Every margin is larger than the difference, so all of them could be
+zero. Both switches stay off by default. One evaluation takes about 19 µs with both on and 6 µs without them. The
+weights were written by hand and were not tuned.
+
+Reproduce, changing the list for the other two rows:
+
+```bash
+python chess/vitaminchess/arena/match.py alphabeta alphabeta --heuristics-a ordering,quiescence,tapered,mobility --heuristics-b ordering,quiescence,tapered --games 200 --depth 30 --time-ms 300 --positions bench/openings.csv --jobs 10
+```
+
+## Raw data
+
+Every game and benchmark run on this page is saved in [`bench/logs/v2.2`](../bench/logs/v2.2).
