@@ -60,3 +60,38 @@ def test_same_seed_replays_the_same_games():
     first = match.run_match("random", "random", 2, SearchLimits(), SearchLimits(), maxPlies=20, seed=9)
     second = match.run_match("random", "random", 2, SearchLimits(), SearchLimits(), maxPlies=20, seed=9)
     assert [r.moves for r in first] == [r.moves for r in second]
+
+
+def test_games_in_parallel_match_games_one_by_one():
+    one = match.run_match("random", "random", 4, SearchLimits(), SearchLimits(), maxPlies=20, seed=9)
+    many = match.run_match("random", "random", 4, SearchLimits(), SearchLimits(), maxPlies=20, seed=9, jobs=2)
+    assert [r.moves for r in one] == [r.moves for r in many]
+
+
+def test_games_record_the_heuristics_of_each_side():
+    on, off = SearchLimits(depth=1), SearchLimits(depth=1, heuristics=frozenset())
+    first, second = match.run_match("alphabeta", "alphabeta", 2, on, off, maxPlies=2)
+    assert first.blackHeuristics == second.whiteHeuristics == "none"
+    assert "ordering" in first.whiteHeuristics and "ordering" in second.blackHeuristics
+
+
+def test_elo_difference():
+    assert match.elo_difference(10, 0, 0) is None
+    assert match.elo_difference(5, 0, 5)[0] == 0
+    elo, margin = match.elo_difference(75, 0, 25)
+    assert round(elo) == 191 and margin > 0
+
+
+def test_opening_file_loads():
+    openings = benchmark.load_positions(benchmark.REPO_ROOT / "bench" / "openings.csv")
+    assert len(openings) == 25
+    for name, fen in openings:
+        assert GameState(fen).getValidMoves(), name
+
+
+def test_benchmark_compares_heuristics_and_adds_them_up():
+    rows = benchmark.run_benchmark(benchmark.load_positions()[:3], ["alphabeta"], [2],
+                                   configs=(frozenset(), frozenset({"ordering"})))
+    totals = benchmark.total_rows(rows)
+    assert set(totals) == {("alphabeta", "none", 2), ("alphabeta", "ordering", 2)}
+    assert totals["alphabeta", "none", 2][0] == sum(r["nodes"] for r in rows if r["heuristics"] == "none")

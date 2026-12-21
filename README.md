@@ -57,7 +57,7 @@ python chess/vitaminchess/ui/ChessMain.py --white human --black minimax --depth 
 python chess/vitaminchess/ui/ChessMain.py --white alphabeta --black random --time-ms 1000
 ```
 
-Each side is `human`, `random`, `minimax` or `alphabeta`. `--depth` is in plies; `--time-ms` gives the engine a time limit per move and searches deeper until it runs out.
+Each side is `human`, `random`, `minimax` or `alphabeta`. `--depth` is in plies; `--time-ms` gives the engine a time limit per move and searches deeper until it runs out. `--heuristics` picks the heuristics: `all`, `none`, `default`, a list such as `ordering`, or `--heuristics=-ordering` to leave one out.
 
 ## Engine vs engine and benchmarks
 
@@ -67,6 +67,10 @@ python chess/vitaminchess/arena/match.py alphabeta random --games 4 --depth 2 --
 
 # every position in bench/positions.csv, at depths 1 to 3, to CSV
 python chess/vitaminchess/arena/benchmark.py --engines minimax,alphabeta --depths 1,2,3
+
+# the same engine with a heuristic on and off
+python chess/vitaminchess/arena/benchmark.py --engines alphabeta --depths 3 --heuristics none --heuristics ordering
+python chess/vitaminchess/arena/match.py alphabeta alphabeta --heuristics-a ordering --heuristics-b none --games 20 --depth 30 --time-ms 300 --positions bench/openings.csv --jobs 4
 ```
 
 The benchmark records the move, root value, depth reached, nodes, cutoffs and time for each search. Results go to `bench/results/`. Scores are in centipawns for the side to move.
@@ -88,23 +92,16 @@ Knights love the centre. Pawns dream of promotion. Kings get no bonus, they just
 
 ### v2.x.x (Latest)
 
-#### v2.1
+#### What's new in v2.2.1
 
-- One search interface for every engine: random, minimax and alpha-beta
-- No search globals; depth is configurable, with an optional time limit
-- One shared evaluator, scored in centipawns for the side to move
-- Engine selector in the app
-- Engine-vs-engine runner and a CSV benchmark on fixed positions
-- Tests check minimax and alpha-beta agree on every test position
+- Move ordering: captures by MVV-LVA, then killer moves, then history
+- Same answers, 17 times fewer nodes at depth 4 on the benchmark positions
+- Beat v2.1 82-10 with 8 draws at 300 ms per move
+- Every heuristic has an on/off switch (`--heuristics`)
+- All evaluation and ordering numbers now live in `weights.json`
+- Definitions and measurements are in [docs/heuristics.md](docs/heuristics.md)
 
-#### v2.0
-
-- Fixed all six Hall of Shame bugs
-- Added underpromotion and draws by repetition, fifty moves and insufficient material
-- Added a FEN loader
-- Move generation verified by perft
-- Added tests for every rule
-- Split the code into `core/`, `engines/`, `eval/` and `ui/`
+Older versions are in the [release notes](RELEASE_NOTES.md).
 
 ## Elo Ladder
 

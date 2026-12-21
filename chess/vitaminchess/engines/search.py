@@ -6,7 +6,9 @@ import time
 from dataclasses import dataclass
 from typing import Optional
 
+from vitaminchess.engines.ordering import MoveOrderer
 from vitaminchess.eval.evaluation import CHECKMATE, STALEMATE, evaluate
+from vitaminchess.heuristics import DEFAULT_HEURISTICS
 
 MAX_DEPTH = 64 #deepest iterative deepening will go when only a time limit is given
 INFINITY = CHECKMATE + 1 #outside every real score
@@ -18,6 +20,7 @@ class SearchLimits:
     depth: Optional[int] = 3 #plies to search; with time_ms it is the deepest depth to try (None = no cap)
     time_ms: Optional[int] = None #time limit; when set, iterative deepening runs depth 1, 2, ... until it runs out
     seed: Optional[int] = None #shuffles the root moves (or the random engine's pick) reproducibly; None = no shuffle
+    heuristics: frozenset = DEFAULT_HEURISTICS #names of the heuristics that are switched on
 
 
 @dataclass
@@ -41,6 +44,7 @@ class SearchStats:
     def __init__(self):
         self.nodes = 0
         self.cutoffs = 0
+        self.orderer = None #MoveOrderer when the ordering heuristic is on
         self.deadline = None #perf_counter() value after which the search gives up
 
     def visit(self):
@@ -91,6 +95,8 @@ class TreeSearchEngine(Engine):
         limits = limits or SearchLimits()
         start = time.perf_counter()
         stats = SearchStats()
+        if "ordering" in limits.heuristics:
+            stats.orderer = MoveOrderer()
         rootMoves = state.getValidMoves()
         if limits.seed is not None:
             random.Random(limits.seed).shuffle(rootMoves)
@@ -187,6 +193,8 @@ class AlphaBetaEngine(TreeSearchEngine):
         stats.visit()
         alpha = -INFINITY
         bestMove, bestScore = None, -INFINITY
+        if stats.orderer is not None:
+            moves = stats.orderer.order(moves, 0)
         for move in moves:
             state.makeMove(move)
             score = -self.alphaBeta(state, depth - 1, 1, -INFINITY, -alpha, stats)
@@ -207,7 +215,9 @@ class AlphaBetaEngine(TreeSearchEngine):
             return sideToMoveSign(state) * evaluate(state.board)
 
         best = -INFINITY
-        for move in moves: #no move ordering yet: that is a v2.2 heuristic
+        if stats.orderer is not None:
+            moves = stats.orderer.order(moves, ply)
+        for move in moves:
             state.makeMove(move)
             score = -self.alphaBeta(state, depth - 1, ply + 1, -beta, -alpha, stats)
             state.undoMove()
@@ -217,6 +227,8 @@ class AlphaBetaEngine(TreeSearchEngine):
                 alpha = best
             if alpha >= beta:
                 stats.cutoffs += 1
+                if stats.orderer is not None:
+                    stats.orderer.cutoff(move, depth, ply)
                 break
         return best
 
