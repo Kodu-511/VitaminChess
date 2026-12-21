@@ -110,3 +110,33 @@ Reproduce:
 ```bash
 python chess/vitaminchess/arena/match.py alphabeta alphabeta --heuristics-a ordering,quiescence,tapered --heuristics-b ordering,quiescence --games 200 --depth 30 --time-ms 300 --positions bench/openings.csv --jobs 10
 ```
+
+## Pawn structure (`pawns`, v2.2.4, off by default)
+
+Adds three terms to the evaluation. Each has a middlegame and an endgame value, mixed by the phase defined above.
+
+- **Doubled:** every pawn after the first on a file. -10 in the middlegame, -20 in the endgame.
+- **Isolated:** no own pawn on a neighbouring file. -12 and -15.
+- **Passed:** no enemy pawn ahead on its own or a neighbouring file. The bonus grows with each rank, up to 55 and
+  120 on the 7th rank.
+
+"Before" is ordering, quiescence and tapered tables.
+
+| Fixed depth | Nodes before | Nodes after | Time before | Time after |
+|---|---|---|---|---|
+| Depth 3 | 47,736 | 53,583 | 6.2 s | 6.7 s |
+| Depth 4 | 134,993 | 141,165 | 19.6 s | 20.7 s |
+
+| 200 games, on against off | Wins | Draws | Losses | Elo difference |
+|---|---|---|---|---|
+| 300 ms per move | 73 | 49 | 78 | -9 ± 42 |
+
+**This did not help.** The margin is much larger than the difference, so the match does not show whether it is slightly
+good or slightly bad. The default set holds only heuristics that won their match, so this one is off. The weights were
+written by hand and were not tuned.
+
+Reproduce:
+
+```bash
+python chess/vitaminchess/arena/match.py alphabeta alphabeta --heuristics-a ordering,quiescence,tapered,pawns --heuristics-b ordering,quiescence,tapered --games 200 --depth 30 --time-ms 300 --positions bench/openings.csv --jobs 10
+```

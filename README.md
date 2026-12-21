@@ -92,11 +92,11 @@ Knights love the centre. Pawns dream of promotion. Kings get no bonus, they just
 
 ### v2.x.x (Latest)
 
-#### What's new in v2.2.3
+#### What's new in v2.2.4
 
-- Tapered piece-square tables: separate middlegame and endgame tables, mixed by how many pieces are left
-- Kings now have tables too: hide in the middlegame, walk to the centre in the endgame
-- Beat v2.2.2 127-38 with 35 draws at 300 ms per move
+- Pawn structure: penalties for doubled and isolated pawns, bonuses for passed pawns
+- It did not help: 73 wins, 49 draws and 78 losses against v2.2.3 at 300 ms per move, which is too close to call
+- So it is off by default; turn it on with `--heuristics all`
 
 Older versions are in the [release notes](RELEASE_NOTES.md). What each heuristic does and what it gained is in [docs/heuristics.md](docs/heuristics.md).
 
