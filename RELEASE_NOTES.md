@@ -2,6 +2,13 @@
 
 Older v2.x.x versions, newest first. The latest version is in the [README](README.md#v2xx-latest).
 
+## v2.2.2
+
+- Quiescence search: keeps following captures and queen promotions, so the engine no longer stops halfway through a trade
+- Beat v2.2.1 87-3 with 10 draws at 300 ms per move
+- The cost: 3.5 times more nodes at depth 4
+- The benchmark counts quiescence nodes in their own `qnodes` column
+
 ## v2.2.1
 
 - Move ordering: captures by MVV-LVA, then killer moves, then history

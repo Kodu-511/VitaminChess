@@ -42,12 +42,13 @@ class SearchTimeout(Exception):
 Counters and clock for one call to choose_move
 '''
 class SearchStats:
-    def __init__(self):
+    def __init__(self, heuristics=DEFAULT_HEURISTICS):
         self.nodes = 0
         self.qnodes = 0
         self.cutoffs = 0
-        self.quiescence = False #True when the quiescence heuristic is on
-        self.orderer = None #MoveOrderer when the ordering heuristic is on
+        self.heuristics = heuristics #names of the heuristics that are on
+        self.quiescence = "quiescence" in heuristics
+        self.orderer = MoveOrderer() if "ordering" in heuristics else None
         self.deadline = None #perf_counter() value after which the search gives up
 
     def visit(self):
@@ -85,7 +86,7 @@ class RandomEngine(Engine):
         moves = state.getValidMoves()
         rng = random.Random(limits.seed) if limits.seed is not None else random
         move = rng.choice(moves) if moves else None
-        score = sideToMoveSign(state) * evaluate(state.board) #static score of the current position
+        score = sideToMoveSign(state) * evaluate(state.board, limits.heuristics) #static score of the current position
         return SearchResult(move, score, 0, 1, 0, (time.perf_counter() - start) * 1000)
 
 
@@ -97,10 +98,7 @@ class TreeSearchEngine(Engine):
     def choose_move(self, state, limits=None):
         limits = limits or SearchLimits()
         start = time.perf_counter()
-        stats = SearchStats()
-        if "ordering" in limits.heuristics:
-            stats.orderer = MoveOrderer()
-        stats.quiescence = "quiescence" in limits.heuristics
+        stats = SearchStats(limits.heuristics)
         rootMoves = state.getValidMoves()
         if limits.seed is not None:
             random.Random(limits.seed).shuffle(rootMoves)
@@ -171,7 +169,7 @@ class MinimaxEngine(TreeSearchEngine):
         if state.draw: #repetition, fifty-move rule or insufficient material
             return STALEMATE
         if depth == 0:
-            return evaluate(state.board)
+            return evaluate(state.board, stats.heuristics)
 
         if state.whiteToMove:
             best = -INFINITY
@@ -220,7 +218,7 @@ class AlphaBetaEngine(TreeSearchEngine):
         if depth == 0:
             if stats.quiescence:
                 return self.quiesce(state, moves, state.InCheck(), ply, alpha, beta, stats)
-            return sideToMoveSign(state) * evaluate(state.board)
+            return sideToMoveSign(state) * evaluate(state.board, stats.heuristics)
 
         best = -INFINITY
         if stats.orderer is not None:
@@ -248,7 +246,7 @@ class AlphaBetaEngine(TreeSearchEngine):
     def quiesce(self, state, moves, inCheck, ply, alpha, beta, stats):
         best = -INFINITY
         if not inCheck:
-            best = sideToMoveSign(state) * evaluate(state.board)
+            best = sideToMoveSign(state) * evaluate(state.board, stats.heuristics)
             if best >= beta:
                 stats.cutoffs += 1
                 return best

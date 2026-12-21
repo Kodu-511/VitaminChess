@@ -79,3 +79,34 @@ Reproduce:
 python chess/vitaminchess/arena/benchmark.py --engines alphabeta --depths 3,4 --heuristics ordering --heuristics ordering,quiescence
 python chess/vitaminchess/arena/match.py alphabeta alphabeta --heuristics-a ordering,quiescence --heuristics-b ordering --games 100 --depth 30 --time-ms 300 --positions bench/openings.csv --jobs 10
 ```
+
+## Tapered piece-square tables (`tapered`, v2.2.3)
+
+The v2.1 evaluator has one table per piece and none for the king. This heuristic replaces them with two tables per
+piece, king included: one for the middlegame and one for the endgame.
+
+- **Phase** measures how much is left on the board: knight 1, bishop 1, rook 2, queen 4. The starting position is 24.
+- **Score** = `(middlegame * phase + endgame * (24 - phase)) / 24`, rounded towards zero.
+- In the middlegame the king is safest in the corner and centre pawns are pushed first. In the endgame the king goes
+  to the centre and advanced pawns are worth more.
+
+The tables were written by hand. Material values did not change. "Before" is ordering plus quiescence.
+
+| Fixed depth | Nodes before | Nodes after | Time before | Time after |
+|---|---|---|---|---|
+| Depth 3 | 43,350 | 47,736 | 5.5 s | 6.1 s |
+| Depth 4 | 116,384 | 134,993 | 15.9 s | 19.5 s |
+
+| 200 games, on against off | Wins | Draws | Losses | Elo difference |
+|---|---|---|---|---|
+| 300 ms per move | 127 | 35 | 38 | +166 ± 48 |
+
+One evaluation takes 4.6 µs instead of 3.2 µs.
+
+From here on the matches use 200 games (each opening four times per colour), because the differences are smaller.
+
+Reproduce:
+
+```bash
+python chess/vitaminchess/arena/match.py alphabeta alphabeta --heuristics-a ordering,quiescence,tapered --heuristics-b ordering,quiescence --games 200 --depth 30 --time-ms 300 --positions bench/openings.csv --jobs 10
+```
