@@ -134,6 +134,8 @@ def findMoveMinmax(gs, validMoves, depth, whiteToMove):
             ply = DEPTH - depth
             return -(CHECKMATE - ply) if whiteToMove else CHECKMATE - ply
         return STALEMATE
+    if gs.draw and depth != DEPTH: #repetition, fifty-move rule or insufficient material
+        return STALEMATE
     if depth == 0:
         return  scoreMaterial(gs.board)
 
@@ -170,6 +172,8 @@ def findMoveNegaMax(gs, validMoves, depth, turnMultiplier):
     global nextMove
     if len(validMoves) == 0: #no legal moves: checkmate or stalemate
         return -(CHECKMATE - (DEPTH - depth)) if gs.InCheck() else STALEMATE #mates found sooner score higher
+    if gs.draw and depth != DEPTH: #repetition, fifty-move rule or insufficient material
+        return STALEMATE
     if depth == 0:
         return  turnMultiplier * scoreBoard(gs)
 
@@ -189,6 +193,8 @@ def findMoveNegaMaxAlphaBeta(gs, validMoves, depth,alpha ,beta, turnMultiplier):
     global nextMove
     if len(validMoves) == 0: #no legal moves: checkmate or stalemate
         return -(CHECKMATE - (DEPTH - depth)) if gs.InCheck() else STALEMATE #mates found sooner score higher
+    if gs.draw and depth != DEPTH: #repetition, fifty-move rule or insufficient material
+        return STALEMATE
     if depth == 0:
         return  turnMultiplier * scoreBoard(gs)
 
