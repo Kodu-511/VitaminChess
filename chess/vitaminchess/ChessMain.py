@@ -82,7 +82,9 @@ def main():
             #///////////////KEY HANDLERS//////////////////
             elif e.type == p.KEYDOWN:
                 if e.key == p.K_z: #undo when z is pressed
-                    gs.undoMove()
+                    undoTurn(gs, playerOne, playerTwo)
+                    sqSelected = ()
+                    playerClicks = []
                     moveMade = True #so that it regenerates the set of Valid Moves
                     animate = False
                     gameOver = False
@@ -127,6 +129,17 @@ def main():
 
         clock.tick(FPS)
         p.display.flip()
+
+'''
+Undo back to the last position where a human was to move, so the engine doesn't replay straight away
+'''
+def undoTurn(gs, playerOne, playerTwo):
+    if len(gs.moveLog) == 0:
+        return
+    gs.undoMove()
+    humanTurn = (gs.whiteToMove and playerOne) or (not gs.whiteToMove and playerTwo)
+    if not humanTurn and (playerOne or playerTwo) and len(gs.moveLog) > 0:
+        gs.undoMove() #take back the engine's move as well as the human's
 
 '''
 HIGHLIGHT SQUARES
