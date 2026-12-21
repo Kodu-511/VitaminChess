@@ -131,6 +131,9 @@ def main():
         elif gs.staleMate:
             gameOver = True
             drawEndGameText(screen, 'The Game is a DRAW by STALEMATE')
+        elif gs.draw:
+            gameOver = True
+            drawEndGameText(screen, 'DRAW by ' + gs.drawReason)
 
         clock.tick(FPS)
         p.display.flip()

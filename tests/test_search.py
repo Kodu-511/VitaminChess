@@ -53,3 +53,12 @@ def test_mate_scores_include_distance():
     score = VitaminChess.findMoveNegaMaxAlphaBeta(gs, gs.getValidMoves(), VitaminChess.DEPTH,
                                                   -VitaminChess.CHECKMATE, VitaminChess.CHECKMATE, 1)
     assert score == VitaminChess.CHECKMATE - 1
+
+
+def test_drawn_positions_score_zero_inside_search():
+    gs = GameState("4k3/8/8/8/8/8/8/2B1K3 w - - 0 1")  # a lone bishop cannot win
+    moves = gs.getValidMoves()
+    assert gs.draw
+    score = VitaminChess.findMoveNegaMaxAlphaBeta(gs, moves, 2, -VitaminChess.CHECKMATE,
+                                                  VitaminChess.CHECKMATE, 1)
+    assert score == 0

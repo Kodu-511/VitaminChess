@@ -34,10 +34,25 @@ class GameState():
         self.currentCastlingRight = CastleRights(True, True, True, True)
         self.castleRightsLog = [CastleRights(self.currentCastlingRight.wks, self.currentCastlingRight.bks,
                                              self.currentCastlingRight.wqs,self.currentCastlingRight.bqs)]
-        self.halfmoveClock = 0
+        self.halfmoveClock = 0 #half moves since the last capture or pawn move
         self.fullmoveNumber = 1
+        self.draw = False
+        self.drawReason = ""
         if fen is not None:
             self.loadFen(fen)
+        else:
+            self.resetHistory()
+
+    '''
+    Starts the draw counters from the current position
+    '''
+    def resetHistory(self):
+        self.halfmoveClockLog = []
+        key = self.positionKey()
+        self.positionKeyLog = [key]
+        self.positionCounts = {key: 1} #how often each position has been seen, for threefold repetition
+        self.draw = False
+        self.drawReason = ""
 
     '''
     Sets up the board from a FEN string
@@ -91,6 +106,7 @@ class GameState():
         self.moveLog = []
         self.checkMate = False
         self.staleMate = False
+        self.resetHistory()
 
     '''
     Returns the current position as a FEN string
@@ -165,6 +181,18 @@ class GameState():
                 self.board[move.endRow][move.endCol+1] = self.board[move.endRow][move.endCol - 2]#moves the rook
                 self.board[move.endRow][move.endCol - 2] = "--"#removes rook from prev position
 
+        #DRAW COUNTERS
+        self.halfmoveClockLog.append(self.halfmoveClock)
+        if move.pieceMoved[1] == 'p' or move.isCapture:
+            self.halfmoveClock = 0
+        else:
+            self.halfmoveClock += 1
+        if move.pieceMoved[0] == 'b':
+            self.fullmoveNumber += 1
+        key = self.positionKey()
+        self.positionKeyLog.append(key)
+        self.positionCounts[key] = self.positionCounts.get(key, 0) + 1
+
     '''
     undo the last move made
     '''
@@ -201,9 +229,20 @@ class GameState():
                 else: #kingside
                     self.board[move.endRow][move.endCol-2] = self.board[move.endRow][move.endCol+1]
                     self.board[move.endRow][move.endCol+1] = "--"
+            #UNDO DRAW COUNTERS
+            key = self.positionKeyLog.pop()
+            self.positionCounts[key] -= 1
+            if self.positionCounts[key] == 0:
+                del self.positionCounts[key]
+            self.halfmoveClock = self.halfmoveClockLog.pop()
+            if move.pieceMoved[0] == 'b':
+                self.fullmoveNumber -= 1
+
             #GAME END
             self.checkMate = False
             self.staleMate = False
+            self.draw = False
+            self.drawReason = ""
 
     """
     Castle Rights
@@ -258,6 +297,8 @@ class GameState():
                 moves.remove(moves[i])
             self.whiteToMove = not self.whiteToMove
             self.undoMove()
+        self.draw = False
+        self.drawReason = ""
         if len(moves) == 0:#either checkmate or stalemate
             if self.InCheck():
                 self.checkMate = True
@@ -266,10 +307,54 @@ class GameState():
         else:
             self.checkMate = False
             self.staleMate = False
+            self.drawReason = self.getDrawReason()
+            self.draw = self.drawReason != ""
 
         self.currentCastlingRight = tempCastleRights
         self.enPassantPossible = tempEnpassantPossible #returning the value back
         return moves
+
+    '''
+    Returns why the position is a draw (other than stalemate), or "" if it isn't
+    '''
+    def getDrawReason(self):
+        if self.halfmoveClock >= 100:
+            return "fifty-move rule"
+        if self.positionCounts.get(self.positionKeyLog[-1], 0) >= 3:
+            return "threefold repetition"
+        if self.insufficientMaterial():
+            return "insufficient material"
+        return ""
+
+    '''
+    True when neither side can possibly checkmate: K v K, K+minor v K, or only bishops on one colour
+    '''
+    def insufficientMaterial(self):
+        minors = []
+        for r in range(8):
+            for c in range(8):
+                piece = self.board[r][c][1]
+                if piece in 'pRQ':
+                    return False
+                if piece in 'BN':
+                    minors.append((piece, (r + c) % 2))
+        if len(minors) <= 1:
+            return True
+        return all(piece == 'B' for piece, _ in minors) and len(set(colour for _, colour in minors)) == 1
+
+    '''
+    Identifies a position for repetition: board, side to move, castling rights, and en passant if it can be taken
+    '''
+    def positionKey(self):
+        rights = self.currentCastlingRight
+        enPassant = ()
+        if self.enPassantPossible:
+            r, c = self.enPassantPossible
+            pawn, pawnRow = ('wp', r + 1) if self.whiteToMove else ('bp', r - 1)
+            if any(0 <= c + dc <= 7 and self.board[pawnRow][c + dc] == pawn for dc in (-1, 1)):
+                enPassant = self.enPassantPossible
+        return ("".join("".join(row) for row in self.board), self.whiteToMove,
+                rights.wks, rights.wqs, rights.bks, rights.bqs, enPassant)
 
     '''
     Determine if the current square is in check
