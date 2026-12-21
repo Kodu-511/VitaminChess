@@ -315,6 +315,22 @@ class GameState():
         return moves
 
     '''
+    Legal captures and promotions only. Faster than getValidMoves, but it leaves the mate and draw flags alone
+    '''
+    def getCaptureMoves(self):
+        moves = []
+        for move in self.getPossibleMoves():
+            if move.isCapture or move.isPawnPromote:
+                self.makeMove(move)
+                self.whiteToMove = not self.whiteToMove
+                legal = not self.InCheck()
+                self.whiteToMove = not self.whiteToMove
+                self.undoMove()
+                if legal:
+                    moves.append(move)
+        return moves
+
+    '''
     Returns why the position is a draw (other than stalemate), or "" if it isn't
     '''
     def getDrawReason(self):

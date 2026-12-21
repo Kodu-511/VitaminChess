@@ -6,6 +6,7 @@ import pytest
 from vitaminchess.core.ChessEngine import GameState
 from vitaminchess.engines import search
 from vitaminchess.engines.search import SearchLimits, choose_move, get_engine
+from vitaminchess.heuristics import DEFAULT_HEURISTICS
 
 POSITIONS_FILE = Path(__file__).resolve().parent.parent / "bench" / "positions.csv"
 with open(POSITIONS_FILE, newline="", encoding="utf-8") as f:
@@ -15,11 +16,15 @@ NAMES = [name for name, _ in POSITIONS]
 DEPTH_3 = {"start", "rook_endgame", "pawn_endgame", "promotion_race", "mate_in_1_white", "mate_in_1_black"}
 
 
+# quiescence searches past the depth limit, which minimax never does, so it is off when their values are compared
+SAME_DEPTH = DEFAULT_HEURISTICS - {"quiescence"}
+
+
 def search_both(fen, depth):
     results = {}
     for engine in ("minimax", "alphabeta"):
         gs = GameState(fen)
-        results[engine] = choose_move(gs, SearchLimits(depth=depth), engine)
+        results[engine] = choose_move(gs, SearchLimits(depth=depth, heuristics=SAME_DEPTH), engine)
     return results["minimax"], results["alphabeta"]
 
 
