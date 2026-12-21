@@ -146,7 +146,7 @@ class GameState():
 
         #updating enpassant variable
         if move.pieceMoved[1] == 'p' and abs(move.startRow - move.endRow) == 2: #diff btw values is 2 so the pawn moved two squares up
-            self.enPassantPossible = ((move.startRow + move.endRow // 2), (move.startCol))
+            self.enPassantPossible = ((move.startRow + move.endRow) // 2, move.startCol)
         else:
             self.enPassantPossible = ()
         self.enPassantPossibleLog.append(self.enPassantPossible)
