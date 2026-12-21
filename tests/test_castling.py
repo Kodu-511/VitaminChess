@@ -84,3 +84,36 @@ def test_no_castling_when_blocked():
 def test_queenside_allowed_when_only_b1_attacked():
     gs = GameState("4k3/8/8/8/8/8/1r6/R3K3 w Q - 0 1")
     assert find_move(gs, "e1c1") is not None
+
+
+# Hall of Shame #5: a pawn attacks the empty squares on its diagonals
+def test_no_castling_through_square_attacked_by_pawn():
+    gs = GameState("4k3/8/8/8/8/8/4p3/R3K2R w KQ - 0 1")  # e2 pawn hits d1 and f1
+    assert find_move(gs, "e1g1") is None
+    assert find_move(gs, "e1c1") is None
+
+
+def test_no_black_castling_through_square_attacked_by_pawn():
+    gs = GameState("r3k2r/4P3/8/8/8/8/8/4K3 b kq - 0 1")
+    assert find_move(gs, "e8g8") is None
+    assert find_move(gs, "e8c8") is None
+
+
+def test_square_under_attack_by_each_piece():
+    gs = GameState("4k3/8/8/8/8/8/8/4K3 w - - 0 1")
+    cases = {
+        "4k3/8/8/8/8/8/1p6/4K3 w - - 0 1": [(7, 0), (7, 2)],   # pawn b2: a1, c1
+        "4k3/8/8/8/8/2n5/8/4K3 w - - 0 1": [(7, 1), (7, 3)],   # knight c3: b1, d1
+        "4k3/8/8/8/8/8/8/b3K3 w - - 0 1": [(6, 1), (1, 6)],    # bishop a1: b2, g7
+        "4k3/8/8/8/8/8/8/r3K3 w - - 0 1": [(7, 3), (0, 0)],    # rook a1: d1, a8
+        "4k3/8/8/8/8/8/8/q3K3 w - - 0 1": [(6, 1), (7, 2)],    # queen a1
+        "8/8/8/8/8/8/k7/4K3 w - - 0 1": [(7, 0), (5, 1)],      # king a2
+    }
+    for fen, squares in cases.items():
+        gs = GameState(fen)
+        for r, c in squares:
+            assert gs.squareUnderAttack(r, c), (fen, r, c)
+    gs = GameState("4k3/8/8/8/8/8/1p6/4K3 w - - 0 1")
+    assert not gs.squareUnderAttack(7, 1)  # pawns do not attack straight ahead
+    gs = GameState("4k3/8/8/8/8/8/8/r1N1K3 w - - 0 1")
+    assert not gs.squareUnderAttack(7, 3)  # rook is blocked by the knight

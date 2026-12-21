@@ -285,12 +285,35 @@ class GameState():
     """
 
     def squareUnderAttack(self, r, c):
-        self.whiteToMove = not self.whiteToMove #switch to opp pov
-        oppMoves = self.getPossibleMoves()
-        self.whiteToMove = not self.whiteToMove
-        for move in oppMoves:
-            if move.endRow == r and move.endCol == c: #sq is under attack
+        #looks outwards from the square for enemy pieces, so empty squares count too
+        enemy = 'b' if self.whiteToMove else 'w'
+        board = self.board
+        #pawns attack diagonally forwards, so look one row back towards the enemy side
+        pawnRow = r - 1 if enemy == 'b' else r + 1
+        if 0 <= pawnRow <= 7:
+            for dc in (-1, 1):
+                if 0 <= c + dc <= 7 and board[pawnRow][c + dc] == enemy + 'p':
+                    return True
+        for dr, dc in ((-2, 1), (2, 1), (-2, -1), (2, -1), (1, -2), (1, 2), (-1, 2), (-1, -2)):
+            endRow, endCol = r + dr, c + dc
+            if 0 <= endRow <= 7 and 0 <= endCol <= 7 and board[endRow][endCol] == enemy + 'N':
                 return True
+        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)):
+            endRow, endCol = r + dr, c + dc
+            if 0 <= endRow <= 7 and 0 <= endCol <= 7 and board[endRow][endCol] == enemy + 'K':
+                return True
+        for directions, sliders in ((((1, 0), (-1, 0), (0, 1), (0, -1)), 'RQ'),
+                                    (((1, 1), (1, -1), (-1, 1), (-1, -1)), 'BQ')):
+            for dr, dc in directions:
+                endRow, endCol = r + dr, c + dc
+                while 0 <= endRow <= 7 and 0 <= endCol <= 7:
+                    square = board[endRow][endCol]
+                    if square != "--":
+                        if square[0] == enemy and square[1] in sliders:
+                            return True
+                        break
+                    endRow += dr
+                    endCol += dc
         return False
 
     '''
