@@ -2,6 +2,14 @@
 
 Older v2.x.x versions, newest first. The latest version is in the [README](README.md#v2xx-latest).
 
+## v2.3.1
+
+- A data pipeline for learning the evaluation weights from real games
+- 828,830 quiet positions from 84,523 Lichess games (CC0), split into train, validation and test by game
+- The rebuild is repeatable: same source file, same positions
+- The engine itself plays the same as v2.2.5
+- How the data was picked is in [docs/learning.md](docs/learning.md)
+
 ## v2.2.5
 
 - Mobility: a bonus for pieces that can move to more squares

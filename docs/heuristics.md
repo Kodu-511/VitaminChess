@@ -7,6 +7,9 @@ Turn them on and off with `--heuristics` in the app and the benchmark, and `--he
 the match runner. The value is `all`, `none`, `default`, or a list of names. To leave one out of the default set,
 write `--heuristics=-ordering` (the `=` is needed because of the minus sign).
 
+Since v2.3.2 there is also `tuned`, which swaps in weights learned from games ([learning.md](learning.md)). `all` includes
+it, so `all` no longer means the handwritten v2.2 set.
+
 ## How they are measured
 
 - **Fixed depth:** the 10 positions in `bench/positions.csv`, one run each, nodes and time added up.
