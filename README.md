@@ -92,11 +92,13 @@ Knights love the centre. Pawns dream of promotion. Kings get no bonus, they just
 
 ### v2.x.x (Latest)
 
-#### What's new in v2.2.4
+#### What's new in v2.2.5
 
-- Pawn structure: penalties for doubled and isolated pawns, bonuses for passed pawns
-- It did not help: 73 wins, 49 draws and 78 losses against v2.2.3 at 300 ms per move, which is too close to call
-- So it is off by default; turn it on with `--heuristics all`
+- Mobility: a bonus for pieces that can move to more squares
+- King safety: penalties for a broken pawn shield and for several pieces attacking the king
+- Neither one clearly helped over 200 games each, so both are off by default; turn them on with `--heuristics all`
+- The default engine plays the same as v2.2.3
+- The logs of all 1,300 test games are in [bench/logs/v2.2](bench/logs/v2.2)
 
 Older versions are in the [release notes](RELEASE_NOTES.md). What each heuristic does and what it gained is in [docs/heuristics.md](docs/heuristics.md).
 
