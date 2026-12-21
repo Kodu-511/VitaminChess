@@ -4,12 +4,16 @@ import pytest
 
 from vitaminchess.core.ChessEngine import GameState
 from vitaminchess.eval.evaluation import FULL_PHASE, PHASE, evaluate, taper
-from vitaminchess.eval.pawns import DOUBLED, ISOLATED, PASSED_ENDGAME, PASSED_MIDDLEGAME, pawnStructure
-from vitaminchess.eval.pieces import (ATTACK_MAX, ATTACKERS, MISSING_SHIELD, MOBILITY_ENDGAME, OPEN_FILE, TYPICAL,
-                                      attackScore, shieldScore)
-from vitaminchess.eval.weights import WEIGHTS
+from vitaminchess.eval.pawns import pawnStructure
+from vitaminchess.eval.pieces import attackScore, shieldScore
+from vitaminchess.eval.weights import HANDWRITTEN, TUNED_WEIGHTS, WEIGHTS
 from vitaminchess.heuristics import HEURISTICS
 
+DOUBLED, ISOLATED = HANDWRITTEN.doubled, HANDWRITTEN.isolated
+PASSED_MIDDLEGAME, PASSED_ENDGAME = HANDWRITTEN.passedMiddlegame, HANDWRITTEN.passedEndgame
+TYPICAL, MOBILITY_ENDGAME = HANDWRITTEN.typical, HANDWRITTEN.mobilityEndgame
+MISSING_SHIELD, OPEN_FILE = HANDWRITTEN.missingShield, HANDWRITTEN.openFile
+ATTACKERS, ATTACK_MAX = HANDWRITTEN.attackers, HANDWRITTEN.attackMax
 EVALUATION = [name for name in HEURISTICS if name not in ("ordering", "quiescence")]
 
 
@@ -61,10 +65,22 @@ def test_tapered_king_hides_in_the_middlegame_and_centralises_in_the_endgame():
 
 
 def test_every_table_is_complete():
-    for stage in ("middlegame", "endgame"):
-        tables = WEIGHTS["tapered"][stage]
-        assert set(tables) == set("pNBRQK")
-        assert all(len(table) == 8 and all(len(row) == 8 for row in table) for table in tables.values())
+    for weights in (WEIGHTS, TUNED_WEIGHTS):
+        for stage in ("middlegame", "endgame"):
+            tables = weights["tapered"][stage]
+            assert set(tables) == set("pNBRQK")
+            assert all(len(table) == 8 and all(len(row) == 8 for row in table) for table in tables.values())
+
+
+def test_tuned_switch_uses_the_tuned_weights():
+    board = GameState("4k3/8/8/8/4P3/8/8/4K3 w - - 0 1").board
+    table = TUNED_WEIGHTS["tapered"]["endgame"]
+    expected = TUNED_WEIGHTS["material"]["p"] + table["p"][4][4] + table["K"][7][4] - table["K"][7][4]
+    assert evaluate(board, frozenset({"tapered", "tuned"})) == expected
+    pawnTerms = TUNED_WEIGHTS["pawns"]
+    assert evaluate(board, frozenset({"tapered", "tuned", "pawns"})) == \
+        expected + pawnTerms["isolated"][1] + pawnTerms["passed_endgame"][3]
+    assert evaluate(board, frozenset({"tuned"})) == evaluate(board)  # the v2.1 tables have no tuned version
 
 
 def pawns(*names):

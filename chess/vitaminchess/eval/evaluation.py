@@ -1,9 +1,10 @@
-#Evaluation: the one shared evaluator (material + piece-square tables). Every number comes from weights.json.
+#Evaluation: the one shared evaluator (material + piece-square tables). The numbers come from weights.json,
+#or from weights_tuned.json when the "tuned" switch is on.
 #Scores are whole centipawns from WHITE's point of view (positive is good for white).
 #The engines turn this into "good for the side to move", so every reported score uses that one perspective.
 from vitaminchess.eval.pawns import pawnStructure
 from vitaminchess.eval.pieces import pieceActivity
-from vitaminchess.eval.weights import WEIGHTS
+from vitaminchess.eval.weights import HANDWRITTEN, TUNED, TUNED_WEIGHTS, WEIGHTS
 
 CHECKMATE = 100000 #bigger than any material score; being mated in n plies scores -(CHECKMATE - n)
 STALEMATE = 0 #every draw scores 0
@@ -27,6 +28,8 @@ def buildPieceValues(material, tables, flipped):
 BASELINE = buildPieceValues(WEIGHTS["material"], WEIGHTS["piece_square"], "p")
 MIDDLEGAME = buildPieceValues(WEIGHTS["material"], WEIGHTS["tapered"]["middlegame"], "pNBRQK")
 ENDGAME = buildPieceValues(WEIGHTS["material"], WEIGHTS["tapered"]["endgame"], "pNBRQK")
+TUNED_MIDDLEGAME = buildPieceValues(TUNED_WEIGHTS["material"], TUNED_WEIGHTS["tapered"]["middlegame"], "pNBRQK")
+TUNED_ENDGAME = buildPieceValues(TUNED_WEIGHTS["material"], TUNED_WEIGHTS["tapered"]["endgame"], "pNBRQK")
 PHASE = {colour + kind: value for kind, value in WEIGHTS["tapered"]["phase"].items() for colour in "wb"}
 EVALUATION_HEURISTICS = frozenset({"tapered", "pawns", "mobility", "king_safety"}) #the switches that change this score
 FULL_PHASE = 24 #phase of the starting position: every knight, bishop, rook and queen on the board
@@ -43,13 +46,19 @@ def taper(middlegame, endgame, phase):
 '''
 Score in centipawns from white's point of view: material plus piece-square bonus, plus the heuristics that are on.
 Mate, stalemate and the draw rules are scored by the search, not here.
+"tuned" swaps the weights of whichever terms are on. It has no weights for the v2.1 tables, which "tapered" replaces.
 '''
 def evaluate(board, heuristics=frozenset()):
     if heuristics.isdisjoint(EVALUATION_HEURISTICS):
         return baselineScore(board)
     tapered = "tapered" in heuristics
-    middlegameValues = MIDDLEGAME if tapered else BASELINE
-    endgameValues = ENDGAME if tapered else BASELINE
+    weights = TUNED if "tuned" in heuristics else HANDWRITTEN
+    if not tapered:
+        middlegameValues = endgameValues = BASELINE
+    elif weights is TUNED:
+        middlegameValues, endgameValues = TUNED_MIDDLEGAME, TUNED_ENDGAME
+    else:
+        middlegameValues, endgameValues = MIDDLEGAME, ENDGAME
     middlegame = endgame = phase = 0
     whitePawns, blackPawns, pieces = [], [], []
     kings = {}
@@ -69,13 +78,13 @@ def evaluate(board, heuristics=frozenset()):
                 else:
                     pieces.append((square, row, col))
     if "pawns" in heuristics:
-        pawnMiddlegame, pawnEndgame = pawnStructure(tuple(whitePawns), tuple(blackPawns))
+        pawnMiddlegame, pawnEndgame = pawnStructure(tuple(whitePawns), tuple(blackPawns), weights)
         middlegame += pawnMiddlegame
         endgame += pawnEndgame
     mobility, kingSafety = "mobility" in heuristics, "king_safety" in heuristics
     if mobility or kingSafety:
         activityMiddlegame, activityEndgame = pieceActivity(board, pieces, kings, whitePawns, blackPawns,
-                                                            mobility, kingSafety)
+                                                            mobility, kingSafety, weights)
         middlegame += activityMiddlegame
         endgame += activityEndgame
     return taper(middlegame, endgame, phase)

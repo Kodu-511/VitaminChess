@@ -1,0 +1,133 @@
+{
+  "train_positions": 662249,
+  "validation_positions": 84442,
+  "slope": 0.004812728318759681,
+  "lowest_validation_error": {
+    "strength": 1e-12
+  },
+  "chosen": {
+    "strength": 1e-08,
+    "terms": "tapered+pawns+mobility+king_safety"
+  },
+  "handwritten": {
+    "tapered": {
+      "cross_entropy": 0.5894895845111292,
+      "squared_error": 0.19130697246801778,
+      "slope": 0.004993950884880381
+    },
+    "tapered+pawns": {
+      "cross_entropy": 0.5886775950103496,
+      "squared_error": 0.19110817282841572,
+      "slope": 0.004816592962432058
+    },
+    "tapered+mobility": {
+      "cross_entropy": 0.5858647947115966,
+      "squared_error": 0.18974489691663746,
+      "slope": 0.004988517901409361
+    },
+    "tapered+king_safety": {
+      "cross_entropy": 0.5877566000934753,
+      "squared_error": 0.19055273301187342,
+      "slope": 0.0049977892631973275
+    },
+    "tapered+pawns+mobility+king_safety": {
+      "cross_entropy": 0.583580775645885,
+      "squared_error": 0.18888427501130634,
+      "slope": 0.004812728318759681
+    }
+  },
+  "runs": [
+    {
+      "terms": "tapered+pawns+mobility+king_safety",
+      "strength": 1e-12,
+      "seconds": 58.8,
+      "train_cross_entropy": 0.5674828213291799,
+      "validation_cross_entropy": 0.570320903171868,
+      "validation_squared_error": 0.18332829273927082
+    },
+    {
+      "terms": "tapered+pawns+mobility+king_safety",
+      "strength": 1e-11,
+      "seconds": 58.2,
+      "train_cross_entropy": 0.5675043991145856,
+      "validation_cross_entropy": 0.5703311213757782,
+      "validation_squared_error": 0.18334448309028747
+    },
+    {
+      "terms": "tapered+pawns+mobility+king_safety",
+      "strength": 1e-10,
+      "seconds": 72.6,
+      "train_cross_entropy": 0.5677645830122672,
+      "validation_cross_entropy": 0.5704869971490715,
+      "validation_squared_error": 0.18341504081234142
+    },
+    {
+      "terms": "tapered+pawns+mobility+king_safety",
+      "strength": 1e-09,
+      "seconds": 72.6,
+      "train_cross_entropy": 0.5687528930895975,
+      "validation_cross_entropy": 0.571033203712957,
+      "validation_squared_error": 0.18359656426282753
+    },
+    {
+      "terms": "tapered+pawns+mobility+king_safety",
+      "strength": 1e-08,
+      "seconds": 58.4,
+      "train_cross_entropy": 0.5702981140683261,
+      "validation_cross_entropy": 0.5717396771759585,
+      "validation_squared_error": 0.18385278545216588
+    },
+    {
+      "terms": "tapered+pawns+mobility+king_safety",
+      "strength": 1e-07,
+      "seconds": 58.8,
+      "train_cross_entropy": 0.5726738581156591,
+      "validation_cross_entropy": 0.5732891756739587,
+      "validation_squared_error": 0.1844885981251304
+    },
+    {
+      "terms": "tapered+pawns+mobility+king_safety",
+      "strength": 1e-06,
+      "seconds": 44.4,
+      "train_cross_entropy": 0.5757932604770784,
+      "validation_cross_entropy": 0.5760207914366823,
+      "validation_squared_error": 0.18565598111096618
+    },
+    {
+      "terms": "tapered",
+      "strength": 1e-08,
+      "seconds": 57.8,
+      "train_cross_entropy": 0.575097349163544,
+      "validation_cross_entropy": 0.5767465481572255,
+      "validation_squared_error": 0.18602839724402048
+    },
+    {
+      "terms": "tapered+pawns",
+      "strength": 1e-08,
+      "seconds": 58.1,
+      "train_cross_entropy": 0.5739400501829994,
+      "validation_cross_entropy": 0.5756767463343161,
+      "validation_squared_error": 0.18560324826123847
+    },
+    {
+      "terms": "tapered+mobility",
+      "strength": 1e-08,
+      "seconds": 57.9,
+      "train_cross_entropy": 0.5727418611068398,
+      "validation_cross_entropy": 0.5739092627039479,
+      "validation_squared_error": 0.18474285326503756
+    },
+    {
+      "terms": "tapered+king_safety",
+      "strength": 1e-08,
+      "seconds": 58.2,
+      "train_cross_entropy": 0.573353879196527,
+      "validation_cross_entropy": 0.5751784537932441,
+      "validation_squared_error": 0.18535339237214915
+    }
+  ],
+  "feature_seconds": 0.2,
+  "training_seconds": 702.2,
+  "python": "3.13.17",
+  "numpy": "2.5.5"
+}

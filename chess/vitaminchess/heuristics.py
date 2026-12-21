@@ -1,7 +1,8 @@
-#The on/off switches for the v2.2 heuristics. Definitions and measurements are in docs/heuristics.md
+#The on/off switches: the v2.2 heuristics (docs/heuristics.md) and "tuned", which makes the evaluation use the
+#weights learned from games instead of the handwritten ones (docs/learning.md)
 #A set of names goes in SearchLimits.heuristics; the command line tools take "all", "none", "default" or a list.
 
-HEURISTICS = ("ordering", "quiescence", "tapered", "pawns", "mobility", "king_safety")
+HEURISTICS = ("ordering", "quiescence", "tapered", "pawns", "mobility", "king_safety", "tuned")
 DEFAULT_HEURISTICS = frozenset({"ordering", "quiescence", "tapered"}) #only the ones that won their test match
 
 
