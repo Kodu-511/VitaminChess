@@ -1,6 +1,9 @@
-#Evaluation: scores a position from white's point of view (positive is good for white)
+#Evaluation: the one shared baseline evaluator (material + piece-square tables)
+#Scores are whole centipawns from WHITE's point of view (positive is good for white).
+#The engines turn this into "good for the side to move", so every reported score uses that one perspective.
 
-pieceScore = {"K": 0, "Q": 9, "R": 5, "B": 3, "N": 3, "p": 1}
+pieceScore = {"K": 0, "Q": 900, "R": 500, "B": 300, "N": 300, "p": 100} #centipawns
+PST_WEIGHT = 10 #one table point is worth a tenth of a pawn
 
 '''
 PIECE SCORES FOR AI
@@ -65,57 +68,28 @@ piecePositionScores = {"N": knightScores, "wp": whitepawnScores, "bp": blackpawn
                        "B": bishopScores, "R": rookScores, "Q": queenScores}
 
 
-CHECKMATE = 10000
-STALEMATE = 0
-
-
-def scoreBoard(gs):
-    if gs.checkMate:
-        if gs.whiteToMove:
-            return -CHECKMATE #black wins
-        else:
-            return  CHECKMATE # white wins
-    elif gs.staleMate:
-        return  STALEMATE
-
-
-    score = 0
-    for row in range(len(gs.board)):
-        for col in range(len(gs.board[row])):
-            square = gs.board[row][col]
-            if square != "--":
-                #score it positionally based on piece type
-                piecePositionScore = 0
-                if square[1] != "K":
-                    if square[1] == "p":#for pawns
-                        piecePositionScore = piecePositionScores[square][row][col]
-                    else: # for other pieces
-                        piecePositionScore = piecePositionScores[square[1]][row][col]
-
-
-                if square[0] == "w":
-                    score += pieceScore[square[1]] + piecePositionScore * .1
-                elif square[0] == "b":
-                    score -= pieceScore[square[1]] + piecePositionScore * .1
-    return score
-
-
-
-
-
-
-
+CHECKMATE = 100000 #bigger than any material score; being mated in n plies scores -(CHECKMATE - n)
+STALEMATE = 0 #every draw scores 0
 
 
 '''
-Score the board based on Material
+Material plus piece-square bonus, in centipawns, from white's point of view.
+Mate, stalemate and the draw rules are scored by the search, not here.
 '''
-def scoreMaterial(board):
+def evaluate(board):
     score = 0
-    for row in board:
-        for square in row:
-            if square[0] == "w":
-                score += pieceScore[square[1]]
-            elif square[0] == "b":
-                score -= pieceScore[square[1]]
+    for row in range(8):
+        for col in range(8):
+            square = board[row][col]
+            if square == "--":
+                continue
+            kind = square[1]
+            if kind == "K": #kings get no square bonus
+                positional = 0
+            elif kind == "p": #pawn tables differ by colour
+                positional = piecePositionScores[square][row][col]
+            else:
+                positional = piecePositionScores[kind][row][col]
+            value = pieceScore[kind] + positional * PST_WEIGHT
+            score += value if square[0] == "w" else -value
     return score

@@ -47,6 +47,29 @@ You're white. The engine is black and has no mercy (it has some bugs instead).
 | Click a piece, then a square | Move |
 | <kbd>Z</kbd> | Undo your last move (and the engine's reply) |
 | <kbd>R</kbd> | Start over |
+| <kbd>E</kbd> | Switch engine: random, minimax, alpha-beta (<kbd>Shift</kbd>+<kbd>E</kbd> for white when both sides are engines) |
+| <kbd>↑</kbd> / <kbd>↓</kbd> | Search deeper or shallower |
+
+Pick the players and the search from the command line:
+
+```bash
+python chess/vitaminchess/ui/ChessMain.py --white human --black minimax --depth 2
+python chess/vitaminchess/ui/ChessMain.py --white alphabeta --black random --time-ms 1000
+```
+
+Each side is `human`, `random`, `minimax` or `alphabeta`. `--depth` is in plies; `--time-ms` gives the engine a time limit per move and searches deeper until it runs out.
+
+## Engine vs engine and benchmarks
+
+```bash
+# 4 games, colours swapped every game, one CSV row per game
+python chess/vitaminchess/arena/match.py alphabeta random --games 4 --depth 2 --out bench/results/games.csv
+
+# every position in bench/positions.csv, at depths 1 to 3, to CSV
+python chess/vitaminchess/arena/benchmark.py --engines minimax,alphabeta --depths 1,2,3
+```
+
+The benchmark records the move, root value, depth reached, nodes, cutoffs and time for each search. Results go to `bench/results/`. Scores are in centipawns for the side to move.
 
 ## How It Works
 
@@ -64,6 +87,15 @@ Every turn, the bot plays out the game in its head before touching a piece.
 Knights love the centre. Pawns dream of promotion. Kings get no bonus, they just try not to die.
 
 ### v2.x.x (Latest)
+
+#### v2.1
+
+- One search interface for every engine: random, minimax and alpha-beta
+- No search globals; depth is configurable, with an optional time limit
+- One shared evaluator, scored in centipawns for the side to move
+- Engine selector in the app
+- Engine-vs-engine runner and a CSV benchmark on fixed positions
+- Tests check minimax and alpha-beta agree on every test position
 
 #### v2.0
 

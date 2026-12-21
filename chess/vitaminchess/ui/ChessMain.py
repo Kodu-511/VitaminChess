@@ -1,6 +1,8 @@
 #This program is responsible for handling User input and display image of current position
 
 
+import argparse
+import random
 import sys
 from pathlib import Path
 
@@ -8,11 +10,12 @@ import pygame as p
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2])) #the chess/ folder, so vitaminchess imports work
 from vitaminchess.core import ChessEngine
-from vitaminchess.engines import VitaminChess
+from vitaminchess.engines import search
 
 BOARD_WIDTH = BOARD_HEIGHT = 512
 MoveLogPanelWidth = 250
-MoveLogPanelHeight = BOARD_HEIGHT
+InfoPanelHeight = 110 #bottom of the side panel: engine settings and the last search
+MoveLogPanelHeight = BOARD_HEIGHT - InfoPanelHeight
 DIMENSION = 8 #because of chess board
 SQ_SIZE = BOARD_HEIGHT // DIMENSION
 FPS = 15
@@ -27,11 +30,41 @@ def load_images():
         IMAGES[piece] = p.transform.scale(p.image.load(str(Path(__file__).resolve().parent / "images" / (piece + ".png"))), (SQ_SIZE, SQ_SIZE))
     #we can access an image by saying 'IMAGES['wp']' for example
 
+PLAYER_CHOICES = ["human"] + list(search.ENGINES)
+ENGINE_NAMES = list(search.ENGINES)
+MAX_UI_DEPTH = 6
+
+'''
+Who plays each colour, and how hard the engine searches. Example: --white minimax --black alphabeta --depth 2
+'''
+def parseArgs(argv=None):
+    parser = argparse.ArgumentParser(description="Play VitaminChess.")
+    parser.add_argument("--white", choices=PLAYER_CHOICES, default="human", help="who plays white")
+    parser.add_argument("--black", choices=PLAYER_CHOICES, default="alphabeta", help="who plays black")
+    parser.add_argument("--depth", type=int, default=3, help="engine search depth in plies")
+    parser.add_argument("--time-ms", type=int, default=None,
+                        help="engine time per move; uses iterative deepening up to --depth")
+    return parser.parse_args(argv)
+
+'''
+E switches the engine to the next one. When both sides are engines, E changes black and Shift+E changes white.
+'''
+def nextEngine(players, shift):
+    engineSides = [side for side in ('b', 'w') if players[side] != "human"]
+    if not engineSides:
+        return
+    side = 'w' if shift and 'w' in engineSides else engineSides[0]
+    players[side] = ENGINE_NAMES[(ENGINE_NAMES.index(players[side]) + 1) % len(ENGINE_NAMES)]
+
 '''
 This is the main driver for handling user inputs and updating the graphics
 '''
 
 def main():
+    args = parseArgs()
+    players = {'w': args.white, 'b': args.black}
+    depth = max(1, min(MAX_UI_DEPTH, args.depth))
+    lastSearch = None #(engine name, SearchResult) of the engine's last move
     p.init()
     screen = p.display.set_mode((BOARD_WIDTH + MoveLogPanelWidth, BOARD_HEIGHT))
     clock = p.time.Clock()
@@ -46,10 +79,10 @@ def main():
     sqSelected = () #if no sq is selected, it keeps track of last sq(in form of a tuple: (row, col))
     playerClicks = [] #keep track of player clicks (two tuples:[(6,4),(4, 4)] this moves a pawn)
     gameOver = False
-    playerOne = True #if human is playing white then true, if AI then false
-    playerTwo = False #for black
 
     while running:
+        playerOne = players['w'] == "human" #if human is playing white then true, if AI then false
+        playerTwo = players['b'] == "human" #for black
         humanTurn = (gs.whiteToMove and playerOne) or (not gs.whiteToMove and playerTwo)
         for e in p.event.get():
             if e.type == p.QUIT:
@@ -102,12 +135,21 @@ def main():
                     moveMade = False
                     animate = False
                     gameOver = False
+                    lastSearch = None
+                if e.key == p.K_e: #switch engine
+                    nextEngine(players, bool(e.mod & p.KMOD_SHIFT))
+                if e.key == p.K_UP: #search deeper
+                    depth = min(MAX_UI_DEPTH, depth + 1)
+                if e.key == p.K_DOWN: #search shallower
+                    depth = max(1, depth - 1)
 
         #AI move finder
         if not gameOver and not humanTurn:
-            AImove = VitaminChess.findBestMove(gs, validMoves)
-            if AImove is None and len(validMoves) > 0:
-                AImove = VitaminChess.findRandomMove(validMoves)
+            engineName = players['w' if gs.whiteToMove else 'b']
+            limits = search.SearchLimits(depth=depth, time_ms=args.time_ms, seed=random.randrange(2**32))
+            result = search.choose_move(gs, limits, engineName)
+            lastSearch = (engineName, result)
+            AImove = result.move
             if AImove is not None:
                 gs.makeMove(AImove)
                 moveMade = True
@@ -122,6 +164,7 @@ def main():
             animate = False
 
         drawGameState(screen, gs, validMoves, sqSelected, moveLogFont)
+        drawEngineInfo(screen, players, depth, lastSearch, moveLogFont)
 
         if gs.checkMate:
             gameOver = True
@@ -258,6 +301,25 @@ def drawMoveLog(screen, gs, font):
         textY += textObject.get_height() + lineSpace
 
 
+
+"""
+Engine panel: who plays, the search depth, and what the engine's last search found
+"""
+def drawEngineInfo(screen, players, depth, lastSearch, font):
+    infoRect = p.Rect(BOARD_WIDTH, MoveLogPanelHeight, MoveLogPanelWidth, InfoPanelHeight)
+    p.draw.rect(screen, p.Color('gray22'), infoRect)
+    lines = ["White: %s   Black: %s" % (players['w'], players['b']),
+             "Depth: %d   (Up/Down to change)" % depth]
+    if lastSearch is not None:
+        name, result = lastSearch
+        lines.append("%s: score %+.2f, depth %d" % (name, result.score / 100, result.depth))
+        lines.append("%d nodes, %d cutoffs, %.0f ms" % (result.nodes, result.cutoffs, result.time_ms))
+    lines.append("E: switch engine   Z: undo   R: reset")
+    textY = infoRect.y + 5
+    for line in lines:
+        textObject = font.render(line, True, p.Color("white"))
+        screen.blit(textObject, (infoRect.x + 5, textY))
+        textY += textObject.get_height() + 2
 
 """
 Animating a move
