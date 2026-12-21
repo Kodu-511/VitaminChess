@@ -2,6 +2,14 @@
 
 Older v2.x.x versions, newest first. The latest version is in the [README](README.md#v2xx-latest).
 
+## v2.2.5
+
+- Mobility: a bonus for pieces that can move to more squares
+- King safety: penalties for a broken pawn shield and for several pieces attacking the king
+- Neither one clearly helped over 200 games each, so both are off by default; turn them on with `--heuristics all`
+- The default engine plays the same as v2.2.3
+- The logs of all 1,300 test games are in [bench/logs/v2.2](bench/logs/v2.2)
+
 ## v2.2.4
 
 - Pawn structure: penalties for doubled and isolated pawns, bonuses for passed pawns
