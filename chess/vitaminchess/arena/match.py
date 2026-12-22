@@ -1,5 +1,6 @@
 #Engine-vs-engine runner: plays games between two engines, swapping colours every game
 #Run: python chess/vitaminchess/arena/match.py alphabeta random --games 4 --depth 2
+#A player can also be Stockfish held to a rating: match.py alphabeta stockfish:1320 --games 4 --time-ms 300
 import argparse
 import csv
 import math
@@ -10,6 +11,7 @@ from pathlib import Path
 
 if __package__ in (None, ""): #run as a script: make the vitaminchess package importable
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from vitaminchess.arena.uci import STOCKFISH, StockfishPlayer
 from vitaminchess.core.ChessEngine import GameState
 from vitaminchess.engines.search import ENGINES, SearchLimits, get_engine
 from vitaminchess.heuristics import describe_heuristics, parse_heuristics
@@ -37,14 +39,43 @@ class GameRecord:
 
 
 '''
+The engine behind a player name: one of ours, or "stockfish:1320" for Stockfish held to that rating.
+'''
+def open_player(name, startFen):
+    if name.startswith(STOCKFISH):
+        return StockfishPlayer(int(name.removeprefix(STOCKFISH)), startFen)
+    return get_engine(name)
+
+
+def describe_player(name, limits):
+    return "" if name.startswith(STOCKFISH) else describe_heuristics(limits.heuristics)
+
+
+def player_name(text):
+    if text not in ENGINES and not (text.startswith(STOCKFISH) and text.removeprefix(STOCKFISH).isdigit()):
+        raise argparse.ArgumentTypeError("pick one of %s, or stockfish:RATING" % ", ".join(ENGINES))
+    return text
+
+
+'''
 Plays one game. maxPlies adjudicates a draw when the game runs too long.
 '''
 def play_game(white, black, whiteLimits, blackLimits, fen=None, maxPlies=200):
     gs = GameState(fen)
     record = GameRecord(white, black, gs.getFen(),
-                        whiteHeuristics=describe_heuristics(whiteLimits.heuristics),
-                        blackHeuristics=describe_heuristics(blackLimits.heuristics))
-    players = {True: (get_engine(white), whiteLimits), False: (get_engine(black), blackLimits)}
+                        whiteHeuristics=describe_player(white, whiteLimits),
+                        blackHeuristics=describe_player(black, blackLimits))
+    players = {True: (open_player(white, record.startFen), whiteLimits),
+               False: (open_player(black, record.startFen), blackLimits)}
+    try:
+        return play_moves(gs, record, players, maxPlies)
+    finally:
+        for engine, _ in players.values():
+            if isinstance(engine, StockfishPlayer):
+                engine.close()
+
+
+def play_moves(gs, record, players, maxPlies):
     while True:
         gs.getValidMoves()
         if gs.checkMate:
@@ -149,8 +180,8 @@ def write_games(records, path):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Play engine-vs-engine games.")
-    parser.add_argument("a", choices=list(ENGINES), help="first engine")
-    parser.add_argument("b", choices=list(ENGINES), help="second engine")
+    parser.add_argument("a", type=player_name, help="first engine: %s, or stockfish:RATING" % ", ".join(ENGINES))
+    parser.add_argument("b", type=player_name, help="second engine, same choices")
     parser.add_argument("--games", type=int, default=2, help="games to play; colours swap every game")
     parser.add_argument("--depth", type=int, default=2, help="search depth for both engines")
     parser.add_argument("--depth-a", type=int, default=None, help="depth for engine a only")
@@ -183,7 +214,7 @@ def main(argv=None):
                         None if args.seed == -1 else args.seed, progress, args.jobs)
     wins, draws, losses = score_for_a(records)
     print("%s (%s) vs %s (%s): +%d =%d -%d" % (
-        args.a, describe_heuristics(limitsA.heuristics), args.b, describe_heuristics(limitsB.heuristics),
+        args.a, describe_player(args.a, limitsA), args.b, describe_player(args.b, limitsB),
         wins, draws, losses))
     elo = elo_difference(wins, draws, losses)
     if elo is not None:

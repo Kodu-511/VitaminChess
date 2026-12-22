@@ -2,6 +2,14 @@
 
 Older v2.x.x versions, newest first. The latest version is in the [README](README.md#v2xx-latest).
 
+## v2.3.3
+
+- The learned weights were tested once on 8,458 Lichess games they had never seen
+- They predict results better than the handwritten weights: error 0.570 against 0.581
+- They do not play better: 163 wins, 66 draws and 171 losses over 400 games against the default engine
+- So the default engine stays the same as v2.2.5; try the learned weights with `--heuristics all`
+- The full results are in [docs/learning.md](docs/learning.md), and all 1,800 test games are in [bench/logs/v2.3](bench/logs/v2.3)
+
 ## v2.3.2
 
 - Texel tuning: 803 evaluation weights learned from 662,249 Lichess positions by logistic regression
