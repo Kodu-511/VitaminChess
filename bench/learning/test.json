@@ -1,0 +1,52 @@
+{
+  "positions": 82139,
+  "games": 8458,
+  "positions_sha256": "abbbcaf1e4fdf725ae5c0b8879b944a212407ba79088439ba9268fb01b61712b",
+  "weights_sha256": "6a2123ca0feb410b1727d4a306d5314edde50633cb3389d0546280baee80456d",
+  "results": {
+    "always the training average": {
+      "cross_entropy": 0.6923265027869353,
+      "squared_error": 0.23572603252114188
+    },
+    "v2.1 tables, handwritten": {
+      "slope": 0.004570235461385347,
+      "cross_entropy": 0.5954316254433478,
+      "squared_error": 0.19326870907917248,
+      "winner_picked": 0.62105588781192
+    },
+    "v2.2 default, handwritten": {
+      "slope": 0.00500162849692168,
+      "cross_entropy": 0.587093862101238,
+      "squared_error": 0.18949069818071632,
+      "winner_picked": 0.6672767580944524
+    },
+    "all terms, handwritten": {
+      "slope": 0.004819903151994666,
+      "cross_entropy": 0.5811005837762377,
+      "squared_error": 0.18707286721697144,
+      "winner_picked": 0.673953392452052
+    },
+    "all terms, tuned": {
+      "slope": 0.004913386050041663,
+      "cross_entropy": 0.56976999904315,
+      "squared_error": 0.18225489873536438,
+      "winner_picked": 0.6884151371416787
+    }
+  },
+  "cross_entropy_change": {
+    "from": "all terms, handwritten",
+    "to": "all terms, tuned",
+    "mean": -0.011330584733087753,
+    "range_95": [
+      -0.013535963329747863,
+      -0.00907942819789195
+    ]
+  },
+  "evaluation_microseconds": {
+    "v2.1 tables, handwritten": 3.668239999751677,
+    "v2.2 default, handwritten": 6.628530000307364,
+    "all terms, handwritten": 19.723620000149822,
+    "all terms, tuned": 19.519695000053616
+  },
+  "python": "3.13.17"
+}
