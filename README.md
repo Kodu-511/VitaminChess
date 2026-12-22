@@ -2,10 +2,10 @@
 
 <img src="assets/banner.svg" alt="VitaminChess" width="100%">
 
-![Python](https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![pygame](https://img.shields.io/badge/pygame-board-6AA84F?style=for-the-badge)
 ![Course](https://img.shields.io/badge/course-AI--211-A3E635?style=for-the-badge)
-![Status](https://img.shields.io/badge/status-cooking-orange?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-2.4.2-brightgreen?style=for-the-badge)
 
 </div>
 
@@ -13,7 +13,9 @@
 
 An AI-based chess engine that was originally a high school hobby project, now turned into a 3rd semester project for the course AI-211.
 
-The engine's original strength is around 400 Elo (estimated) at depth 3. The goal of this project is to get that up to 1000 Elo with reasonable compute time.
+The engine started at around 400 Elo (estimated) at depth 3. The goal was to get that up to 1000 Elo with reasonable compute time.
+
+It now measures about **1456 Elo** (95% range 1396 to 1517), from 150 games at 300 ms per move. That is on Stockfish 19's scale, not a chess.com rating. The [report](docs/report.md) has the details.
 
 <div align="center">
 <img src="assets/gameplay.png" alt="VitaminChess board with the move log" width="640">
@@ -21,7 +23,7 @@ The engine's original strength is around 400 Elo (estimated) at depth 3. The goa
 
 ## Requirements and setup
 
-- Python 3
+- Python 3.13 (the version it is tested on; pygame may not install on newer ones)
 - pygame
 
 ```bash
@@ -30,6 +32,8 @@ cd VitaminChess
 pip install pygame
 python chess/vitaminchess/ui/ChessMain.py
 ```
+
+On Windows with more than one Python installed, use `py -3.13` instead of `python`, and `py -3.13 -m pip` instead of `pip`. If you see `No module named pygame`, pygame was installed for a different Python version.
 
 To run the tests (rules, perft and the bug regressions):
 
@@ -121,7 +125,7 @@ VitaminChess vs the [chess.com](https://www.chess.com/play/computer) bots, climb
 
 ## 🪦 Hall of Shame
 
-Known bugs in v1.0 (Legacy). They get ticked off, with a comment, as they die.
+Known bugs in v1.0 (Legacy). All six are dead as of v2.0.
 
 - [x] **Stalemate looks like winning.** With a queen up, the engine happily stalemates you and throws the win away. *Fixed in v2.0: no legal moves now scores as mate only when in check, otherwise a draw.*
 - [x] **Crashes when it's doomed.** If every move leads to it getting mated, the game crashes instead of losing with dignity. *Fixed in v2.0: the search always returns a legal move, and prefers the slowest loss.*
