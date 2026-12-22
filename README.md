@@ -92,13 +92,14 @@ Knights love the centre. Pawns dream of promotion. Kings get no bonus, they just
 
 ### v2.x.x (Latest)
 
-#### What's new in v2.4.1
+#### What's new in v2.4.2
 
-- The plan for the final experiments, fixed before running them: [docs/experiments.md](docs/experiments.md)
-- One script runs every experiment and prints the tables
-- A tactics test that counts the puzzles each engine solves
-- The match runner can play against Stockfish held to a rating (`stockfish:1320`)
-- The engine itself plays the same as v2.3.3
+- The [experimental report](docs/report.md) is finished
+- Estimated rating of the default engine: 1456 (95% range 1396 to 1517), from 150 games against Stockfish 19 at 300 ms per move, on Stockfish's scale
+- It solves 281 of 500 Lichess puzzles at 300 ms per move
+- Without quiescence search it loses 91 of 100 games against itself
+- Known problem: with move ordering off and quiescence on, the engine can run far past its time limit
+- All games and measurements are in [bench/logs/v2.4](bench/logs/v2.4); the engine itself plays the same as v2.3.3
 
 Older versions are in the [release notes](RELEASE_NOTES.md). What each heuristic does and what it gained is in [docs/heuristics.md](docs/heuristics.md).
 

@@ -1,6 +1,7 @@
 #Tactics test: how many puzzles from a fixed set each engine solves
 #Run: python chess/vitaminchess/arena/tactics.py --heuristics none --heuristics default --time-ms 300 --jobs 10
-#The set, bench/tactics.csv, was picked once from the Lichess puzzle database (CC0) with --build.
+#The set, bench/tactics.csv, was picked once from the first 120,000,000 bytes of the Lichess puzzle
+#database (CC0) with --build.
 import argparse
 import csv
 import hashlib
@@ -47,11 +48,23 @@ def pick_puzzles(rows, perBand=PER_BAND):
     return [puzzle for band in BANDS for _, puzzle in sorted(bands[band], key=lambda pair: pair[0])[:perBand]]
 
 
+'''
+Leaves out the last row, which is cut off when the file is only the first part of the database
+'''
+def all_but_last(rows):
+    previous = None
+    for row in rows:
+        if previous is not None:
+            yield previous
+        previous = row
+
+
 def build_set(source, out):
     import zstandard #only needed to rebuild the set
     with open(source, "rb") as f:
-        text = io.TextIOWrapper(zstandard.ZstdDecompressor().stream_reader(f), encoding="utf-8", newline="")
-        puzzles = pick_puzzles(csv.DictReader(text))
+        text = io.TextIOWrapper(zstandard.ZstdDecompressor().stream_reader(f), encoding="utf-8", newline="",
+                                errors="ignore")
+        puzzles = pick_puzzles(all_but_last(csv.DictReader(text)))
     with open(out, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=PUZZLE_COLUMNS)
         writer.writeheader()

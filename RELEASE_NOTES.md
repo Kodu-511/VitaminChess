@@ -2,6 +2,14 @@
 
 Older v2.x.x versions, newest first. The latest version is in the [README](README.md#v2xx-latest).
 
+## v2.4.1
+
+- The plan for the final experiments, fixed before running them: [docs/experiments.md](docs/experiments.md)
+- One script runs every experiment and prints the tables
+- A tactics test that counts the puzzles each engine solves
+- The match runner can play against Stockfish held to a rating (`stockfish:1320`)
+- The engine itself plays the same as v2.3.3
+
 ## v2.3.3
 
 - The learned weights were tested once on 8,458 Lichess games they had never seen

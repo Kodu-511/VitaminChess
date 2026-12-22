@@ -47,30 +47,24 @@ def match_arguments(a, b, games, heuristicsA="default", heuristicsB="default", s
             "--positions", OPENINGS]
 
 
-def without(name):
-    return ",".join(other for other in HEURISTICS if other != name)
-
-
-#each step of the engine against the one before it, then everything with one part taken out
+#each step of the engine against the one before it, then the default engine without quiescence
+#the other ablations are the matches of v2.2 and v2.3 (docs/heuristics.md and docs/learning.md)
 MATCHES = [
     ("minimax-against-random", match_arguments("minimax", "random", 100, "none", "none")),
     ("baseline-against-minimax", match_arguments("alphabeta", "minimax", 200, "none", "none")),
     ("default-against-baseline", match_arguments("alphabeta", "alphabeta", 200, "default", "none")),
-    ("default-without-ordering", match_arguments("alphabeta", "alphabeta", 200, "-ordering", "default")),
-    ("default-without-quiescence", match_arguments("alphabeta", "alphabeta", 200, "-quiescence", "default")),
-    ("default-without-tapered", match_arguments("alphabeta", "alphabeta", 200, "-tapered", "default")),
-] + [("all-without-" + name, match_arguments("alphabeta", "alphabeta", 200, without(name), "all"))
-     for name in HEURISTICS]
+    ("default-without-quiescence", match_arguments("alphabeta", "alphabeta", 100, "-quiescence", "default")),
+]
 
-STOCKFISH_LEVELS = (1320, 1500, 1700, 1900)
-STOCKFISH = [("stockfish-%d" % elo, match_arguments("alphabeta", "%s%d" % (STOCKFISH, elo), 100))
+STOCKFISH_LEVELS = (1320, 1500, 1700)
+STOCKFISH = [("stockfish-%d" % elo, match_arguments("alphabeta", "%s%d" % (STOCKFISH, elo), 50))
              for elo in STOCKFISH_LEVELS]
 
 #tactics: (engine, heuristics), each at every limit
 TACTICS_PLAYERS = [("random", "none"), ("minimax", "none"), ("alphabeta", "none"), ("alphabeta", "ordering"),
                    ("alphabeta", "ordering,quiescence"), ("alphabeta", "default"), ("alphabeta", HANDWRITTEN),
                    ("alphabeta", "all")]
-TACTICS_TIMES = (100, 300, 1000)
+TACTICS_TIMES = (300, 100)
 
 
 def run_fixed_depth(jobs):

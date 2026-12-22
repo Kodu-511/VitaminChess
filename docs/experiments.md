@@ -1,7 +1,9 @@
 # The v2.4 experiments: plan
 
 This page was written and committed before any of these experiments were run. It fixes what is measured, how, and with
-which settings. The results go in the report.
+which settings. The results are in the [report](report.md).
+
+**Not all of it was run.** Section 5 of the report lists what was cut and why. The script holds the settings that were used.
 
 Everything is in one script, [`experiments.py`](../chess/vitaminchess/arena/experiments.py):
 
