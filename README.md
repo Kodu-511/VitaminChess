@@ -92,13 +92,13 @@ Knights love the centre. Pawns dream of promotion. Kings get no bonus, they just
 
 ### v2.x.x (Latest)
 
-#### What's new in v2.3.2
+#### What's new in v2.3.3
 
-- Texel tuning: 803 evaluation weights learned from 662,249 Lichess positions by logistic regression
-- The tuned weights predict results better than the handwritten ones: validation error 0.5717, down from 0.5836
-- That did not make the engine stronger: 81 wins, 46 draws and 73 losses against v2.2.5, too close to call
-- So they are off by default; turn them on with `--heuristics all`
-- Settings and measurements are in [docs/learning.md](docs/learning.md)
+- The learned weights were tested once on 8,458 Lichess games they had never seen
+- They predict results better than the handwritten weights: error 0.570 against 0.581
+- They do not play better: 163 wins, 66 draws and 171 losses over 400 games against the default engine
+- So the default engine stays the same as v2.2.5; try the learned weights with `--heuristics all`
+- The full results are in [docs/learning.md](docs/learning.md), and all 1,800 test games are in [bench/logs/v2.3](bench/logs/v2.3)
 
 Older versions are in the [release notes](RELEASE_NOTES.md). What each heuristic does and what it gained is in [docs/heuristics.md](docs/heuristics.md).
 

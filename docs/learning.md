@@ -128,3 +128,67 @@ python chess/vitaminchess/learning/tune.py --strength 1e-8
 ```
 
 Every error is saved in [`bench/learning/tuning.json`](../bench/learning/tuning.json).
+
+## The result (v2.3.3)
+
+The weights were frozen and committed in v2.3.2. Only then was the test split opened, once, with
+[`evaluate.py`](../chess/vitaminchess/learning/evaluate.py). It scores with the engine's own `evaluate()`. Each row uses
+the slope that fits it best on the training positions.
+
+### Prediction error
+
+82,139 positions from 8,458 games that were not used for training or for picking settings:
+
+| Weights | Cross-entropy | Squared error | Winner picked | One evaluation |
+|---|---|---|---|---|
+| Always the training average | 0.6923 | 0.2357 | – | – |
+| v2.1 tables, handwritten | 0.5954 | 0.1933 | 62.1% | 3.7 µs |
+| v2.2 default, handwritten | 0.5871 | 0.1895 | 66.7% | 6.6 µs |
+| All terms, handwritten | 0.5811 | 0.1871 | 67.4% | 19.7 µs |
+| **All terms, tuned** | **0.5698** | **0.1823** | **68.8%** | 19.5 µs |
+
+"Winner picked" is how often the side with the better score won, drawn games left out.
+
+With the same terms, tuning lowers the cross-entropy by 0.0113. The 95% range is 0.0091 to 0.0135, from resampling whole
+games, because positions from one game are not independent. **The tuned weights predict results better.**
+
+Training took 702 seconds for all eleven fits, or about a minute for one. The tuned weights cost no extra time in the engine.
+
+### Playing strength
+
+New games with seed 1001, 400 per match, at 300 ms per move:
+
+| Tuned weights, all terms, against | Wins | Draws | Losses | Elo difference |
+|---|---|---|---|---|
+| v2.2 default, handwritten | 163 | 66 | 171 | -7 ± 31 |
+| The same terms, handwritten | 146 | 86 | 168 | -19 ± 30 |
+
+| Fixed depth, 10 benchmark positions | Nodes, depth 3 | Time, depth 3 | Nodes, depth 4 | Time, depth 4 |
+|---|---|---|---|---|
+| v2.2 default, handwritten | 47,736 | 5.9 s | 134,993 | 19.0 s |
+| All terms, handwritten | 53,551 | 7.4 s | 141,186 | 21.7 s |
+| All terms, tuned | 51,179 | 7.1 s | 143,621 | 22.1 s |
+
+**The tuned weights do not play better.** Both margins include zero, so the matches do not show that they play worse
+either. `tuned` stays off by default, like every heuristic that did not win its match.
+
+So predicting who wins a game between people is not the same as choosing good moves. Two possible reasons, not tested:
+
+- The weights learned what decides games between 1600+ players. Material counts for less there in the middlegame, because
+  the games still turn around. The engine may then give up material too easily.
+- Every training position is quiet and comes from a real game. The search also scores many odd positions that people
+  never reach.
+
+Reproduce (the first command needs the data from above):
+
+```bash
+python chess/vitaminchess/learning/evaluate.py
+python chess/vitaminchess/arena/match.py alphabeta alphabeta --heuristics-a all --heuristics-b default --games 400 --depth 30 --time-ms 300 --seed 1001 --positions bench/openings.csv --jobs 10
+python chess/vitaminchess/arena/match.py alphabeta alphabeta --heuristics-a all --heuristics-b ordering,quiescence,tapered,pawns,mobility,king_safety --games 400 --depth 30 --time-ms 300 --seed 1001 --positions bench/openings.csv --jobs 10
+```
+
+The numbers are in [`bench/learning/test.json`](../bench/learning/test.json), and every game is in
+[`bench/logs/v2.3`](../bench/logs/v2.3).
+
+[`player_games.py`](../chess/vitaminchess/learning/player_games.py) can also test the weights on the public games of any
+chess.com player. Those games are never used for training and stay out of the repository.

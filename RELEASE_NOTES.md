@@ -2,6 +2,14 @@
 
 Older v2.x.x versions, newest first. The latest version is in the [README](README.md#v2xx-latest).
 
+## v2.3.2
+
+- Texel tuning: 803 evaluation weights learned from 662,249 Lichess positions by logistic regression
+- The tuned weights predict results better than the handwritten ones: validation error 0.5717, down from 0.5836
+- That did not make the engine stronger: 81 wins, 46 draws and 73 losses against v2.2.5, too close to call
+- So they are off by default; turn them on with `--heuristics all`
+- Settings and measurements are in [docs/learning.md](docs/learning.md)
+
 ## v2.3.1
 
 - A data pipeline for learning the evaluation weights from real games
