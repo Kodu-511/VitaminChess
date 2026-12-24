@@ -3,6 +3,7 @@ import random
 import pytest
 
 from vitaminchess.core.ChessEngine import GameState
+from vitaminchess.eval import evaluation
 from vitaminchess.eval.evaluation import FULL_PHASE, PHASE, evaluate, taper
 from vitaminchess.eval.pawns import pawnStructure
 from vitaminchess.eval.pieces import attackScore, shieldScore
@@ -147,3 +148,21 @@ def test_king_safety_prefers_an_intact_shield():
     fen = "r1bq1rk1/pppp1ppp/2n2n2/4p3/4P3/2N2N2/%s/R1BQ1RK1 w - - 0 1"
     whole, broken = (GameState(fen % rank).board for rank in ("PPPP1PPP", "PPPPP1P1"))
     assert evaluate(whole, safety) - evaluate(whole) > evaluate(broken, safety) - evaluate(broken)
+
+
+# the default evaluation has its own faster path, which must never disagree with the plain sum
+@pytest.mark.parametrize("name", ["handwritten", "tuned"])
+def test_packed_tables_match_the_plain_sum(name):
+    middlegame, endgame = {"handwritten": (evaluation.MIDDLEGAME, evaluation.ENDGAME),
+                           "tuned": (evaluation.TUNED_MIDDLEGAME, evaluation.TUNED_ENDGAME)}[name]
+    queens = GameState("QQQQQQQQ/QQQQQQQQ/8/k7/8/7K/8/8 w - - 0 1").board  # far from zero on both sides
+    for board in random_boards(150) + [queens, GameState("qqqqqqqq/qqqqqqqq/8/k7/8/7K/8/8 w - - 0 1").board]:
+        total = [0, 0, 0]
+        for row in range(8):
+            for col in range(8):
+                square = board[row][col]
+                if square != "--":
+                    total[0] += middlegame[square][row][col]
+                    total[1] += endgame[square][row][col]
+                    total[2] += PHASE[square]
+        assert evaluation.packedScore(board, evaluation.PACKED[name == "tuned"]) == evaluation.taper(*total)
