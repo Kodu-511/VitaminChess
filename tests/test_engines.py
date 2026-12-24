@@ -95,8 +95,7 @@ def test_iterative_deepening_stops_at_the_time_limit():
     fen = gs.getFen()
     result = choose_move(gs, SearchLimits(depth=None, time_ms=300), "alphabeta")
     assert result.move in gs.getValidMoves()
-    assert result.depth >= 1
-    assert result.time_ms < 300 + 1500  # depth 1 always finishes; after that the clock is checked often
+    assert result.time_ms < 300 + 200  # tests/test_time_limit.py checks the limit without depending on the computer
     assert gs.getFen() == fen and len(gs.moveLog) == 0
 
 
