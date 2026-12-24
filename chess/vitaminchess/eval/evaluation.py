@@ -32,7 +32,34 @@ TUNED_MIDDLEGAME = buildPieceValues(TUNED_WEIGHTS["material"], TUNED_WEIGHTS["ta
 TUNED_ENDGAME = buildPieceValues(TUNED_WEIGHTS["material"], TUNED_WEIGHTS["tapered"]["endgame"], "pNBRQK")
 PHASE = {colour + kind: value for kind, value in WEIGHTS["tapered"]["phase"].items() for colour in "wb"}
 EVALUATION_HEURISTICS = frozenset({"tapered", "pawns", "mobility", "king_safety"}) #the switches that change this score
+BOARD_TERMS = EVALUATION_HEURISTICS - {"tapered"} #the ones that need more than the tables
 FULL_PHASE = 24 #phase of the starting position: every knight, bishop, rook and queen on the board
+
+
+'''
+The tapered tables packed for speed: one number per square and piece holds the middlegame value, the endgame value and
+the phase, 24 bits each, so one sum adds up all three. An empty square is worth 0, so it needs no test.
+'''
+def packTables(middlegame, endgame):
+    return tuple(tuple({"--": 0, **{piece: middlegame[piece][row][col] + (endgame[piece][row][col] << 24)
+                                    + (PHASE[piece] << 48) for piece in PHASE}}
+                       for col in range(8)) for row in range(8))
+
+
+PACKED = (packTables(MIDDLEGAME, ENDGAME), packTables(TUNED_MIDDLEGAME, TUNED_ENDGAME))
+
+
+def packedScore(board, tables):
+    total = 0
+    for line, table in zip(board, tables):
+        a, b, c, d, e, f, g, h = line
+        ta, tb, tc, td, te, tf, tg, th = table
+        total += ta[a] + tb[b] + tc[c] + td[d] + te[e] + tf[f] + tg[g] + th[h]
+    #unpack from the bottom; the offset brings negative values back
+    middlegame = ((total + 0x800000) & 0xFFFFFF) - 0x800000
+    total = (total - middlegame) >> 24
+    endgame = ((total + 0x800000) & 0xFFFFFF) - 0x800000
+    return taper(middlegame, endgame, (total - endgame) >> 24)
 
 
 '''
@@ -52,6 +79,8 @@ def evaluate(board, heuristics=frozenset()):
     if heuristics.isdisjoint(EVALUATION_HEURISTICS):
         return baselineScore(board)
     tapered = "tapered" in heuristics
+    if tapered and heuristics.isdisjoint(BOARD_TERMS):
+        return packedScore(board, PACKED["tuned" in heuristics])
     weights = TUNED if "tuned" in heuristics else HANDWRITTEN
     if not tapered:
         middlegameValues = endgameValues = BASELINE
