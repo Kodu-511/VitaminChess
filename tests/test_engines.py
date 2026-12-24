@@ -36,7 +36,15 @@ def test_minimax_and_alphabeta_agree_on_root_value(name, fen, depth):
     minimax, alphabeta = search_both(fen, depth)
     assert minimax.score == alphabeta.score
     assert minimax.depth == alphabeta.depth == depth
-    assert alphabeta.nodes <= minimax.nodes
+
+
+# "pvs" and "table" may search a move twice, so the node counts are only compared without them
+@pytest.mark.parametrize("name,fen", POSITIONS, ids=NAMES)
+def test_plain_alphabeta_never_visits_more_nodes_than_minimax(name, fen):
+    for depth in (1, 2):
+        limits = SearchLimits(depth=depth, heuristics=SAME_DEPTH - {"pvs", "table"})
+        minimax, alphabeta = (choose_move(GameState(fen), limits, engine) for engine in ("minimax", "alphabeta"))
+        assert alphabeta.score == minimax.score and alphabeta.nodes <= minimax.nodes
 
 
 @pytest.mark.parametrize("name,fen", [p for p in POSITIONS if p[0] in DEPTH_3], ids=sorted(DEPTH_3, key=NAMES.index))
@@ -105,9 +113,10 @@ def test_iterative_deepening_stops_at_the_depth_cap():
 
 
 def test_iterative_deepening_matches_fixed_depth_value():
-    fixed = choose_move(GameState(), SearchLimits(depth=3), "alphabeta")
-    deepened = choose_move(GameState(), SearchLimits(depth=3, time_ms=60000), "alphabeta")
-    assert deepened.score == fixed.score and deepened.nodes > fixed.nodes
+    for heuristics in (DEFAULT_HEURISTICS, DEFAULT_HEURISTICS - {"table"}):
+        fixed = choose_move(GameState(), SearchLimits(depth=3, heuristics=heuristics), "alphabeta")
+        deepened = choose_move(GameState(), SearchLimits(depth=3, time_ms=60000, heuristics=heuristics), "alphabeta")
+        assert deepened.score == fixed.score and deepened.depth == fixed.depth == 3
 
 
 def test_seed_makes_the_random_engine_reproducible():

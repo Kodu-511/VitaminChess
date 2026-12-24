@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from typing import Optional
 
 from vitaminchess.engines.ordering import MoveOrderer
+from vitaminchess.engines.table import EXACT, LOWER, UPPER, PositionTable
 from vitaminchess.eval.evaluation import CHECKMATE, STALEMATE, evaluate
 from vitaminchess.heuristics import DEFAULT_HEURISTICS
 
@@ -48,6 +49,9 @@ class SearchStats:
         self.heuristics = heuristics #names of the heuristics that are on
         self.quiescence = "quiescence" in heuristics
         self.orderer = MoveOrderer() if "ordering" in heuristics else None
+        self.table = PositionTable() if "table" in heuristics else None
+        self.pvs = "pvs" in heuristics
+        self.rootBest = None #(move, score) of the best root move so far in the current iteration
         self.deadline = None #perf_counter() value after which the search gives up
 
     def visit(self):
@@ -55,6 +59,18 @@ class SearchStats:
         #a look at the clock costs far less than a node, so every node checks it
         if self.deadline is not None and time.perf_counter() > self.deadline:
             raise SearchTimeout
+
+    '''
+    The moves in the order to search them: the one the table remembers first, then as the orderer sorts them
+    '''
+    def arrange(self, moves, ply, first=None):
+        if self.orderer is not None:
+            moves = self.orderer.order(moves, ply)
+        if first is not None:
+            for i, move in enumerate(moves):
+                if move.moveId == first:
+                    return [move] + moves[:i] + moves[i + 1:]
+        return moves
 
 
 def sideToMoveSign(state):
@@ -119,11 +135,15 @@ class TreeSearchEngine(Engine):
             if best is not None and deadline is not None and time.perf_counter() > deadline:
                 break
             stats.deadline = deadline
+            stats.rootBest = None
             try:
                 move, score = self.searchRoot(state, rootMoves, depth, stats)
             except SearchTimeout:
                 while len(state.moveLog) > rootPly: #unwind the moves the aborted search had made
                     state.undoMove()
+                #the table puts the last iteration's best move first, so anything found after it is at least as good
+                if best is not None and stats.table is not None and stats.rootBest is not None:
+                    best = (*stats.rootBest, best[2])
                 break
             best = (move, score, depth)
             if abs(score) >= CHECKMATE - MAX_DEPTH: #a forced mate was found; deeper search cannot change it
@@ -214,38 +234,64 @@ class AlphaBetaEngine(TreeSearchEngine):
         stats.visit()
         alpha = -INFINITY
         bestMove, bestScore = None, -INFINITY
-        if stats.orderer is not None:
-            moves = stats.orderer.order(moves, 0)
+        key = state.positionKeyLog[-1]
+        moves = stats.arrange(moves, 0, stats.table.move(key) if stats.table is not None else None)
         for move in moves:
             state.makeMove(move)
-            score = -self.alphaBeta(state, depth - 1, 1, -INFINITY, -alpha, stats)
+            if stats.pvs and bestMove is not None:
+                score = -self.alphaBeta(state, depth - 1, 1, -alpha - 1, -alpha, stats)
+                if score > alpha:
+                    score = -self.alphaBeta(state, depth - 1, 1, -INFINITY, -alpha, stats)
+            else:
+                score = -self.alphaBeta(state, depth - 1, 1, -INFINITY, -alpha, stats)
             state.undoMove()
             if score > bestScore:
                 bestMove, bestScore = move, score
+                stats.rootBest = move, score
                 alpha = max(alpha, score)
+        if stats.table is not None:
+            stats.table.store(key, depth, 0, bestScore, EXACT, bestMove.moveId)
         return bestMove, bestScore
 
+    '''
+    With "pvs" (principal variation search) the first move gets the full window. The others only have to prove that they
+    are not better, which a window of one point does with far fewer nodes; a move that does better is searched again.
+    '''
     def alphaBeta(self, state, depth, ply, alpha, beta, stats):
         stats.visit()
+        table = stats.table
+        if table is not None:
+            key = state.positionKeyLog[-1]
+            remembered = table.probe(key, depth, ply, alpha, beta)
+            #a stored position has legal moves, so only the draw rules, which depend on the game so far, need a look
+            if remembered is not None:
+                return STALEMATE if state.getDrawReason() else remembered
         moves = state.getValidMoves()
         if not moves: #checkmate or stalemate
             return mateScore(ply) if state.checkMate else STALEMATE
         if state.draw: #repetition, fifty-move rule or insufficient material
             return STALEMATE
         if depth == 0:
-            if stats.quiescence:
-                return self.quiesce(state, moves, state.InCheck(), ply, alpha, beta, stats)
-            return sideToMoveSign(state) * evaluate(state.board, stats.heuristics)
+            if not stats.quiescence:
+                return sideToMoveSign(state) * evaluate(state.board, stats.heuristics)
+            score = self.quiesce(state, moves, state.InCheck(), ply, alpha, beta, stats)
+            if table is not None:
+                table.store(key, 0, ply, score, LOWER if score >= beta else EXACT if score > alpha else UPPER, None)
+            return score
 
-        best = -INFINITY
-        if stats.orderer is not None:
-            moves = stats.orderer.order(moves, ply)
+        best, bestMove, startAlpha = -INFINITY, None, alpha
+        moves = stats.arrange(moves, ply, table.move(key) if table is not None else None)
         for move in moves:
             state.makeMove(move)
-            score = -self.alphaBeta(state, depth - 1, ply + 1, -beta, -alpha, stats)
+            if stats.pvs and bestMove is not None:
+                score = -self.alphaBeta(state, depth - 1, ply + 1, -alpha - 1, -alpha, stats)
+                if alpha < score < beta:
+                    score = -self.alphaBeta(state, depth - 1, ply + 1, -beta, -alpha, stats)
+            else:
+                score = -self.alphaBeta(state, depth - 1, ply + 1, -beta, -alpha, stats)
             state.undoMove()
             if score > best:
-                best = score
+                best, bestMove = score, move
             if best > alpha:
                 alpha = best
             if alpha >= beta:
@@ -253,6 +299,9 @@ class AlphaBetaEngine(TreeSearchEngine):
                 if stats.orderer is not None:
                     stats.orderer.cutoff(move, depth, ply)
                 break
+        if table is not None:
+            bound = LOWER if best >= beta else EXACT if best > startAlpha else UPPER
+            table.store(key, depth, ply, best, bound, bestMove.moveId)
         return best
 
     '''
@@ -270,9 +319,7 @@ class AlphaBetaEngine(TreeSearchEngine):
             alpha = max(alpha, best)
             moves = [move for move in moves
                      if (move.promotionChoice == "Q" if move.isPawnPromote else move.isCapture)]
-        if stats.orderer is not None:
-            moves = stats.orderer.order(moves, ply)
-        for move in moves:
+        for move in stats.arrange(moves, ply):
             state.makeMove(move)
             score = -self.quiesceNode(state, ply + 1, -beta, -alpha, stats)
             state.undoMove()
