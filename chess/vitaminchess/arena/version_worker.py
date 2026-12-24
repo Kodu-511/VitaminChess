@@ -1,0 +1,22 @@
+#Runs inside the process of an older version (see versions.py). Reads one search per line and answers with one line.
+#Run: python version_worker.py <folder that holds that version's vitaminchess package>
+import json
+import sys
+
+sys.path[0] = sys.argv[1] #only that version's package can be found, not the one this file belongs to
+from vitaminchess.core.ChessEngine import GameState
+from vitaminchess.engines import search
+
+print(json.dumps({"search_file": search.__file__}), flush=True)
+for line in sys.stdin:
+    request = json.loads(line)
+    state = GameState(request["fen"])
+    for notation in request["moves"]:
+        state.makeMove(next(move for move in state.getValidMoves() if move.getChessNotation() == notation))
+    options = {name: request[name] for name in ("depth", "time_ms", "seed")}
+    if "heuristics" in request:
+        options["heuristics"] = frozenset(request["heuristics"])
+    result = search.choose_move(state, search.SearchLimits(**options))
+    print(json.dumps({"move": result.move.getChessNotation(), "score": result.score, "depth": result.depth,
+                      "nodes": result.nodes, "cutoffs": result.cutoffs, "time_ms": result.time_ms,
+                      "qnodes": getattr(result, "qnodes", 0)}), flush=True)

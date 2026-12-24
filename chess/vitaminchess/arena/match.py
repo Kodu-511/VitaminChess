@@ -1,6 +1,7 @@
 #Engine-vs-engine runner: plays games between two engines, swapping colours every game
 #Run: python chess/vitaminchess/arena/match.py alphabeta random --games 4 --depth 2
 #A player can also be Stockfish held to a rating: match.py alphabeta stockfish:1320 --games 4 --time-ms 300
+#or an older version of this engine: match.py alphabeta version:v2.3.3 --games 400 --time-ms 300 --sprt 0 30
 import argparse
 import csv
 import math
@@ -11,10 +12,12 @@ from pathlib import Path
 
 if __package__ in (None, ""): #run as a script: make the vitaminchess package importable
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from vitaminchess.arena.sprt import Sprt, pair_scores
 from vitaminchess.arena.uci import STOCKFISH, StockfishPlayer
+from vitaminchess.arena.versions import VERSION, VersionPlayer, checkout
 from vitaminchess.core.ChessEngine import GameState
 from vitaminchess.engines.search import ENGINES, SearchLimits, get_engine
-from vitaminchess.heuristics import describe_heuristics, parse_heuristics
+from vitaminchess.heuristics import DEFAULT_HEURISTICS, describe_heuristics, parse_heuristics
 
 START_FEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
 GAME_COLUMNS = ["game", "white", "black", "result", "reason", "plies", "white_avg_ms", "black_avg_ms",
@@ -39,21 +42,32 @@ class GameRecord:
 
 
 '''
-The engine behind a player name: one of ours, or "stockfish:1320" for Stockfish held to that rating.
+The engine behind a player name: one of ours, "stockfish:1320" for Stockfish held to that rating, or
+"version:v2.3.3" for an older version of ours.
 '''
 def open_player(name, startFen):
     if name.startswith(STOCKFISH):
         return StockfishPlayer(int(name.removeprefix(STOCKFISH)), startFen)
+    if name.startswith(VERSION):
+        return VersionPlayer(name.removeprefix(VERSION), startFen)
     return get_engine(name)
 
 
 def describe_player(name, limits):
+    if name.startswith(VERSION) and limits.heuristics == DEFAULT_HEURISTICS:
+        return "its own defaults"
     return "" if name.startswith(STOCKFISH) else describe_heuristics(limits.heuristics)
 
 
 def player_name(text):
+    if text.startswith(VERSION):
+        try:
+            checkout(text.removeprefix(VERSION)) #once, before the games start in parallel
+        except ValueError as error:
+            raise argparse.ArgumentTypeError(str(error))
+        return text
     if text not in ENGINES and not (text.startswith(STOCKFISH) and text.removeprefix(STOCKFISH).isdigit()):
-        raise argparse.ArgumentTypeError("pick one of %s, or stockfish:RATING" % ", ".join(ENGINES))
+        raise argparse.ArgumentTypeError("pick one of %s, stockfish:RATING or version:TAG" % ", ".join(ENGINES))
     return text
 
 
@@ -65,13 +79,14 @@ def play_game(white, black, whiteLimits, blackLimits, fen=None, maxPlies=200):
     record = GameRecord(white, black, gs.getFen(),
                         whiteHeuristics=describe_player(white, whiteLimits),
                         blackHeuristics=describe_player(black, blackLimits))
-    players = {True: (open_player(white, record.startFen), whiteLimits),
-               False: (open_player(black, record.startFen), blackLimits)}
+    players = {}
     try:
+        players[True] = open_player(white, record.startFen), whiteLimits
+        players[False] = open_player(black, record.startFen), blackLimits
         return play_moves(gs, record, players, maxPlies)
     finally:
         for engine, _ in players.values():
-            if isinstance(engine, StockfishPlayer):
+            if isinstance(engine, (StockfishPlayer, VersionPlayer)):
                 engine.close()
 
 
@@ -102,8 +117,10 @@ def play_moves(gs, record, players, maxPlies):
 Plays `games` games between engines a and b, a taking white in the even-numbered ones.
 Every start position is played with both colours. seed varies the games reproducibly; None repeats them.
 jobs is how many games run at the same time, each in its own process.
+stop(records) is asked after every pair of games whether the match can end early.
 '''
-def run_match(a, b, games, limitsA, limitsB, startFens=None, maxPlies=200, seed=1, progress=None, jobs=1):
+def run_match(a, b, games, limitsA, limitsB, startFens=None, maxPlies=200, seed=1, progress=None, jobs=1,
+              stop=None):
     startFens = startFens or [START_FEN]
     schedule = [] #play_game arguments for every game
     for game in range(games):
@@ -119,20 +136,22 @@ def run_match(a, b, games, limitsA, limitsB, startFens=None, maxPlies=200, seed=
             schedule.append((b, a, lb, la, fen, maxPlies))
     if jobs > 1:
         with multiprocessing.Pool(jobs) as pool:
-            return collect(pool.imap(playScheduled, schedule), progress)
-    return collect(map(playScheduled, schedule), progress)
+            return collect(pool.imap(playScheduled, schedule), progress, stop)
+    return collect(map(playScheduled, schedule), progress, stop)
 
 
 def playScheduled(arguments):
     return play_game(*arguments)
 
 
-def collect(games, progress):
+def collect(games, progress, stop=None):
     records = []
     for record in games:
         records.append(record)
         if progress:
             progress(len(records), record)
+        if stop and len(records) % 2 == 0 and stop(records):
+            break
     return records
 
 
@@ -180,7 +199,7 @@ def write_games(records, path):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Play engine-vs-engine games.")
-    parser.add_argument("a", type=player_name, help="first engine: %s, or stockfish:RATING" % ", ".join(ENGINES))
+    parser.add_argument("a", type=player_name, help="first engine: %s, stockfish:RATING or version:TAG" % ", ".join(ENGINES))
     parser.add_argument("b", type=player_name, help="second engine, same choices")
     parser.add_argument("--games", type=int, default=2, help="games to play; colours swap every game")
     parser.add_argument("--depth", type=int, default=2, help="search depth for both engines")
@@ -194,8 +213,13 @@ def main(argv=None):
     parser.add_argument("--heuristics-b", default="default", help="engine b: all, none, default or a list")
     parser.add_argument("--jobs", type=int, default=1, help="games to play at the same time")
     parser.add_argument("--positions", default=None, help="CSV with name and fen columns to use as openings")
+    parser.add_argument("--sprt", type=float, nargs=2, metavar=("ELO0", "ELO1"), default=None,
+                        help="stop as soon as it is clear whether a is ELO1 stronger or only ELO0; --games is the most")
     parser.add_argument("--out", default=None, help="write one CSV row per game here")
     args = parser.parse_args(argv)
+
+    if args.sprt and (args.games % 2 or args.sprt[0] >= args.sprt[1]):
+        parser.error("--sprt needs an even number of games, and ELO0 below ELO1")
 
     limitsA = SearchLimits(args.depth_a or args.depth, args.time_ms,
                            heuristics=parse_heuristics(args.heuristics_a))
@@ -206,12 +230,19 @@ def main(argv=None):
         from vitaminchess.arena.benchmark import load_positions
         startFens = [fen for _, fen in load_positions(args.positions)]
 
+    played = []
+
     def progress(n, record):
+        played.append(record)
+        if args.out: #written after every game, so a stopped match keeps its log
+            write_games(played, args.out)
         print("game %d: %s (white) vs %s (black)  %s  %s, %d plies" % (
             n, record.white, record.black, record.result, record.reason, len(record.moves)), flush=True)
 
+    test = Sprt(*args.sprt) if args.sprt else None
     records = run_match(args.a, args.b, args.games, limitsA, limitsB, startFens, args.max_plies,
-                        None if args.seed == -1 else args.seed, progress, args.jobs)
+                        None if args.seed == -1 else args.seed, progress, args.jobs,
+                        test and (lambda records: test.verdict(pair_scores(records)) is not None))
     wins, draws, losses = score_for_a(records)
     print("%s (%s) vs %s (%s): +%d =%d -%d" % (
         args.a, describe_player(args.a, limitsA), args.b, describe_player(args.b, limitsB),
@@ -219,6 +250,10 @@ def main(argv=None):
     elo = elo_difference(wins, draws, losses)
     if elo is not None:
         print("Elo difference: %+.0f +/- %.0f (95%%)" % elo)
+    if test:
+        scores = pair_scores(records)
+        print("Early stopping test, %+g against %+g Elo: %s after %d of at most %d games (log ratio %.2f, bound %.2f)" % (
+            *args.sprt, test.verdict(scores) or "no verdict", len(records), args.games, test.ratio(scores), test.bound))
     if args.out:
         print("wrote", write_games(records, args.out))
 
