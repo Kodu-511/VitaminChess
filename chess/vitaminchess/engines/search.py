@@ -12,7 +12,6 @@ from vitaminchess.heuristics import DEFAULT_HEURISTICS
 
 MAX_DEPTH = 64 #deepest iterative deepening will go when only a time limit is given
 INFINITY = CHECKMATE + 1 #outside every real score
-TIME_CHECK_INTERVAL = 256 #nodes between looks at the clock
 
 
 @dataclass(frozen=True)
@@ -27,7 +26,7 @@ class SearchLimits:
 class SearchResult:
     move: object #the chosen Move, or None when there are no legal moves
     score: int #centipawns for the side to move; mating in n plies scores CHECKMATE - n
-    depth: int #deepest depth that was searched completely
+    depth: int #deepest depth that was searched completely; 0 when the time ran out before depth 1 did
     nodes: int #positions visited, the root included
     cutoffs: int #alpha-beta cutoffs (always 0 for random and minimax)
     time_ms: float #wall-clock time of the whole call
@@ -53,8 +52,8 @@ class SearchStats:
 
     def visit(self):
         self.nodes += 1
-        if self.deadline is not None and self.nodes % TIME_CHECK_INTERVAL == 0 \
-                and time.perf_counter() > self.deadline:
+        #a look at the clock costs far less than a node, so every node checks it
+        if self.deadline is not None and time.perf_counter() > self.deadline:
             raise SearchTimeout
 
 
@@ -119,7 +118,7 @@ class TreeSearchEngine(Engine):
         for depth in depths:
             if best is not None and deadline is not None and time.perf_counter() > deadline:
                 break
-            stats.deadline = deadline if best is not None else None #depth 1 always finishes, so there is a move
+            stats.deadline = deadline
             try:
                 move, score = self.searchRoot(state, rootMoves, depth, stats)
             except SearchTimeout:
@@ -130,10 +129,28 @@ class TreeSearchEngine(Engine):
             if abs(score) >= CHECKMATE - MAX_DEPTH: #a forced mate was found; deeper search cannot change it
                 break
 
+        if best is None: #not even depth 1 finished
+            best = self.bestStaticMove(state, rootMoves, stats)
+
         state.getValidMoves() #restore the root's mate and draw flags, which undoMove clears
         move, score, depth = best
         return SearchResult(move, score, depth, stats.nodes, stats.cutoffs, (time.perf_counter() - start) * 1000,
                             stats.qnodes)
+
+    '''
+    Fallback when the time runs out during depth 1: the move with the best static score right after it.
+    Quiescence can make depth 1 very long, so it cannot be allowed to ignore the clock.
+    '''
+    def bestStaticMove(self, state, moves, stats):
+        sign = sideToMoveSign(state)
+        bestMove, bestScore = None, -INFINITY
+        for move in moves:
+            state.makeMove(move)
+            score = sign * evaluate(state.board, stats.heuristics)
+            state.undoMove()
+            if score > bestScore:
+                bestMove, bestScore = move, score
+        return bestMove, bestScore, 0
 
     def searchRoot(self, state, moves, depth, stats):
         raise NotImplementedError
