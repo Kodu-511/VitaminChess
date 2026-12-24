@@ -15,7 +15,7 @@ if __package__ in (None, ""): #run as a script: make the vitaminchess package im
 from vitaminchess.arena import benchmark, match, tactics
 from vitaminchess.arena.uci import STOCKFISH
 from vitaminchess.engines.search import SearchLimits
-from vitaminchess.heuristics import HEURISTICS, parse_heuristics
+from vitaminchess.heuristics import parse_heuristics
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 LOGS = REPO_ROOT / "bench" / "logs" / "v2.4"
@@ -25,15 +25,18 @@ SEED = 2001
 TIME_MS = 300
 RUNS = 3 #repeats of every timed search
 
-HANDWRITTEN = ",".join(name for name in HEURISTICS if name != "tuned")
+#the sets as they were in v2.4: "default" and "all" have gained search heuristics since
+DEFAULT = "ordering,quiescence,tapered"
+HANDWRITTEN = DEFAULT + ",pawns,mobility,king_safety"
+LEARNED = HANDWRITTEN + ",tuned"
 
 #fixed depth: (log name, engine, heuristics, depths). Minimax stops at 3 because depth 4 would take hours.
 FIXED_DEPTH = [
     ("minimax", "minimax", "none", "1,2,3"),
     ("baseline", "alphabeta", "none", "1,2,3,4"),
     ("ordering", "alphabeta", "ordering", "1,2,3,4"),
-    ("default", "alphabeta", "default", "1,2,3,4,5"),
-    ("learned", "alphabeta", "all", "1,2,3,4"),
+    ("default", "alphabeta", DEFAULT, "1,2,3,4,5"),
+    ("learned", "alphabeta", LEARNED, "1,2,3,4"),
 ]
 
 #equal time: the depth each engine finishes on the 25 openings
@@ -41,7 +44,7 @@ EQUAL_TIME = [(ms, name, engine, heuristics) for ms in (300, 1000)
               for name, engine, heuristics, _ in FIXED_DEPTH if name != "ordering"]
 
 
-def match_arguments(a, b, games, heuristicsA="default", heuristicsB="default", seed=SEED):
+def match_arguments(a, b, games, heuristicsA=DEFAULT, heuristicsB=DEFAULT, seed=SEED):
     return [a, b, "--heuristics-a=" + heuristicsA, "--heuristics-b=" + heuristicsB, "--games", str(games),
             "--depth", "30", "--time-ms", str(TIME_MS), "--max-plies", "200", "--seed", str(seed),
             "--positions", OPENINGS]
@@ -52,8 +55,8 @@ def match_arguments(a, b, games, heuristicsA="default", heuristicsB="default", s
 MATCHES = [
     ("minimax-against-random", match_arguments("minimax", "random", 100, "none", "none")),
     ("baseline-against-minimax", match_arguments("alphabeta", "minimax", 200, "none", "none")),
-    ("default-against-baseline", match_arguments("alphabeta", "alphabeta", 200, "default", "none")),
-    ("default-without-quiescence", match_arguments("alphabeta", "alphabeta", 100, "-quiescence", "default")),
+    ("default-against-baseline", match_arguments("alphabeta", "alphabeta", 200, DEFAULT, "none")),
+    ("default-without-quiescence", match_arguments("alphabeta", "alphabeta", 100, "ordering,tapered", DEFAULT)),
 ]
 
 STOCKFISH_LEVELS = (1320, 1500, 1700)
@@ -62,8 +65,8 @@ STOCKFISH = [("stockfish-%d" % elo, match_arguments("alphabeta", "%s%d" % (STOCK
 
 #tactics: (engine, heuristics), each at every limit
 TACTICS_PLAYERS = [("random", "none"), ("minimax", "none"), ("alphabeta", "none"), ("alphabeta", "ordering"),
-                   ("alphabeta", "ordering,quiescence"), ("alphabeta", "default"), ("alphabeta", HANDWRITTEN),
-                   ("alphabeta", "all")]
+                   ("alphabeta", "ordering,quiescence"), ("alphabeta", DEFAULT), ("alphabeta", HANDWRITTEN),
+                   ("alphabeta", LEARNED)]
 TACTICS_TIMES = (300, 100)
 
 
