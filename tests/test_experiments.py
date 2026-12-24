@@ -88,3 +88,18 @@ def test_rating_estimate_recovers_a_known_rating():
 def test_trials_split_a_match_into_whole_opening_rounds():
     rows = [{"result": "1-0" if i % 2 == 0 else "0-1"} for i in range(50)] + [{"result": "1/2-1/2"}] * 50
     assert experiments.trial_scores(rows) == [1.0, 0.5]
+
+
+def test_v2_5_plan_has_its_own_logs_and_settings(monkeypatch):
+    for name in ("LOGS", "FIXED_DEPTH", "EQUAL_TIME", "MATCHES", "STOCKFISH", "STOCKFISH_LEVELS", "TACTICS_PLAYERS"):
+        monkeypatch.setattr(experiments, name, getattr(experiments, name))  # put the v2.4 plan back afterwards
+    old = dict(experiments.STOCKFISH)
+    experiments.use_release("v2.5")
+    assert experiments.LOGS.name == "v2.5"
+    test_every_planned_match_is_valid()
+    assert "version:v2.4.2" in dict(experiments.MATCHES)["v2.5-against-v2.4"]
+    # same settings as v2.4 at the same levels, apart from the engine's own heuristics, so the ratings compare
+    new = dict(experiments.STOCKFISH)
+    for name, arguments in old.items():
+        assert [a for a in new[name] if "heuristics" not in a] == [a for a in arguments if "heuristics" not in a]
+    assert len(new) > len(old)
