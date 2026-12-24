@@ -3,8 +3,9 @@
 #A set of names goes in SearchLimits.heuristics; the command line tools take "all", "none", "default" or a list.
 
 HEURISTICS = ("ordering", "quiescence", "tapered", "pawns", "mobility", "king_safety", "tuned",
-              "table", "pvs")
-DEFAULT_HEURISTICS = frozenset({"ordering", "quiescence", "tapered", "table", "pvs"}) #only the ones that won their test match
+              "table", "pvs", "null_move", "late_moves", "leaf_pruning")
+DEFAULT_HEURISTICS = frozenset({"ordering", "quiescence", "tapered", "table", "pvs",
+                                "null_move", "late_moves", "leaf_pruning"}) #only the ones that won their test match
 
 
 '''

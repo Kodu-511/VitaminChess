@@ -7,12 +7,19 @@ from dataclasses import dataclass
 from typing import Optional
 
 from vitaminchess.engines.ordering import MoveOrderer
-from vitaminchess.engines.table import EXACT, LOWER, UPPER, PositionTable
+from vitaminchess.engines.table import EXACT, LOWER, MATE_RANGE, UPPER, PositionTable
 from vitaminchess.eval.evaluation import CHECKMATE, STALEMATE, evaluate
+from vitaminchess.eval.weights import WEIGHTS
 from vitaminchess.heuristics import DEFAULT_HEURISTICS
 
 MAX_DEPTH = 64 #deepest iterative deepening will go when only a time limit is given
 INFINITY = CHECKMATE + 1 #outside every real score
+MATERIAL = WEIGHTS["material"]
+NULL_MOVE_DEPTH = 3 #null move and late move reductions need at least this much depth left
+NULL_MOVE_REDUCTION = 2
+FULL_DEPTH_MOVES = 3 #moves searched at full depth before the reductions start
+LATE_MOVES = 10 #from here on moves are reduced by two instead of one
+LEAF_MARGIN = 150 #most that a capture's square bonuses are expected to add to the piece it wins
 
 
 @dataclass(frozen=True)
@@ -51,6 +58,9 @@ class SearchStats:
         self.orderer = MoveOrderer() if "ordering" in heuristics else None
         self.table = PositionTable() if "table" in heuristics else None
         self.pvs = "pvs" in heuristics
+        self.nullMove = "null_move" in heuristics
+        self.lateMoves = "late_moves" in heuristics
+        self.leafPruning = "leaf_pruning" in heuristics
         self.rootBest = None #(move, score) of the best root move so far in the current iteration
         self.deadline = None #perf_counter() value after which the search gives up
 
@@ -257,7 +267,7 @@ class AlphaBetaEngine(TreeSearchEngine):
     With "pvs" (principal variation search) the first move gets the full window. The others only have to prove that they
     are not better, which a window of one point does with far fewer nodes; a move that does better is searched again.
     '''
-    def alphaBeta(self, state, depth, ply, alpha, beta, stats):
+    def alphaBeta(self, state, depth, ply, alpha, beta, stats, nullAllowed=True):
         stats.visit()
         table = stats.table
         if table is not None:
@@ -266,6 +276,19 @@ class AlphaBetaEngine(TreeSearchEngine):
             #a stored position has legal moves, so only the draw rules, which depend on the game so far, need a look
             if remembered is not None:
                 return STALEMATE if state.getDrawReason() else remembered
+
+        inCheck = None #only looked up when something needs it
+        if depth == 0 and stats.leafPruning and stats.quiescence:
+            inCheck = state.InCheck()
+            if not inCheck: #skips the full move list, so a stalemate exactly here goes unseen
+                if state.getDrawReason():
+                    return STALEMATE
+                return self.quiesce(state, None, False, ply, alpha, beta, stats)
+        if stats.nullMove and nullAllowed and depth >= NULL_MOVE_DEPTH and -MATE_RANGE < beta < MATE_RANGE:
+            inCheck = state.InCheck()
+            if not inCheck and self.passingIsEnough(state, depth, ply, beta, stats):
+                stats.cutoffs += 1
+                return beta
         moves = state.getValidMoves()
         if not moves: #checkmate or stalemate
             return mateScore(ply) if state.checkMate else STALEMATE
@@ -281,13 +304,24 @@ class AlphaBetaEngine(TreeSearchEngine):
 
         best, bestMove, startAlpha = -INFINITY, None, alpha
         moves = stats.arrange(moves, ply, table.move(key) if table is not None else None)
-        for move in moves:
+        reduceLate = stats.lateMoves and depth >= NULL_MOVE_DEPTH and len(moves) > FULL_DEPTH_MOVES
+        if reduceLate:
+            reduceLate = not (state.InCheck() if inCheck is None else inCheck)
+        for i, move in enumerate(moves):
             state.makeMove(move)
-            if stats.pvs and bestMove is not None:
+            score = None
+            if reduceLate and i >= FULL_DEPTH_MOVES and not move.isCapture and not move.isPawnPromote \
+                    and alpha > -MATE_RANGE and not state.InCheck():
+                #a late quiet move is rarely the best one: look less deep, and only come back when it surprises
+                reduction = 2 if i >= LATE_MOVES and depth > NULL_MOVE_DEPTH else 1
+                score = -self.alphaBeta(state, depth - 1 - reduction, ply + 1, -alpha - 1, -alpha, stats)
+                if score > alpha:
+                    score = None
+            if score is None and stats.pvs and bestMove is not None:
                 score = -self.alphaBeta(state, depth - 1, ply + 1, -alpha - 1, -alpha, stats)
                 if alpha < score < beta:
-                    score = -self.alphaBeta(state, depth - 1, ply + 1, -beta, -alpha, stats)
-            else:
+                    score = None
+            if score is None:
                 score = -self.alphaBeta(state, depth - 1, ply + 1, -beta, -alpha, stats)
             state.undoMove()
             if score > best:
@@ -305,9 +339,24 @@ class AlphaBetaEngine(TreeSearchEngine):
         return best
 
     '''
+    Null move: when the side to move is already ahead of beta and stays there after giving the opponent a free move,
+    a real move will do at least as well. Not true with only king and pawns, where having to move can lose the game.
+    '''
+    def passingIsEnough(self, state, depth, ply, beta, stats):
+        if sideToMoveSign(state) * evaluate(state.board, stats.heuristics) < beta or not state.hasPieces() \
+                or state.getDrawReason():
+            return False
+        state.makeNullMove()
+        score = -self.alphaBeta(state, max(0, depth - 1 - NULL_MOVE_REDUCTION), ply + 1, -beta, -beta + 1, stats, False)
+        state.undoMove()
+        return score >= beta
+
+    '''
     Quiescence: at depth 0, keeps playing captures and queen promotions until the position is quiet.
     The side to move may stop at any point and take the static score, unless it is in check: then it tries every move.
-    moves are the legal moves when in check, otherwise any list that holds all legal captures and promotions.
+    moves are the legal moves when in check, otherwise any list that holds all legal captures and promotions, or None
+    to find them here, after the static score had its chance to end the search.
+    With "leaf_pruning", captures that cannot reach alpha even with a good square on top are skipped.
     '''
     def quiesce(self, state, moves, inCheck, ply, alpha, beta, stats):
         best = -INFINITY
@@ -316,10 +365,17 @@ class AlphaBetaEngine(TreeSearchEngine):
             if best >= beta:
                 stats.cutoffs += 1
                 return best
+            static = best
             alpha = max(alpha, best)
-            moves = [move for move in moves
+            moves = [move for move in (state.getCaptureMoves() if moves is None else moves)
                      if (move.promotionChoice == "Q" if move.isPawnPromote else move.isCapture)]
+        skipHopeless = stats.leafPruning and not inCheck and alpha > -MATE_RANGE
         for move in stats.arrange(moves, ply):
+            if skipHopeless and not move.isPawnPromote:
+                most = static + MATERIAL[move.pieceCaptured[1]] + LEAF_MARGIN
+                if most <= alpha:
+                    best = max(best, most)
+                    continue
             state.makeMove(move)
             score = -self.quiesceNode(state, ply + 1, -beta, -alpha, stats)
             state.undoMove()
@@ -343,7 +399,7 @@ class AlphaBetaEngine(TreeSearchEngine):
         elif state.insufficientMaterial():
             return STALEMATE
         else:
-            moves = state.getCaptureMoves() #a stalemate here goes unseen: checking for it costs too much
+            moves = None #a stalemate here goes unseen: checking for it costs too much
         return self.quiesce(state, moves, inCheck, ply, alpha, beta, stats)
 
 
