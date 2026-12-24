@@ -244,11 +244,45 @@ class GameState():
         self.positionCounts[key] = self.positionCounts.get(key, 0) + 1
 
     '''
+    Passes the turn without moving, which the rules do not allow. Only the search uses it, and never when in check.
+    '''
+    def makeNullMove(self):
+        key = self.positionKeyLog[-1] ^ BLACK_TO_MOVE_KEY ^ self.enPassantKey()
+        self.moveLog.append(None)
+        self.whiteToMove = not self.whiteToMove
+        self.enPassantPossible = ()
+        self.enPassantPossibleLog.append(())
+        self.castleRightsLog.append(self.currentCastlingRight)
+        self.halfmoveClockLog.append(self.halfmoveClock)
+        self.positionKeyLog.append(key)
+        self.positionCounts[key] = self.positionCounts.get(key, 0) + 1
+
+    def undoNullMove(self):
+        self.whiteToMove = not self.whiteToMove
+        self.enPassantPossibleLog.pop()
+        self.enPassantPossible = self.enPassantPossibleLog[-1]
+        self.castleRightsLog.pop()
+        self.halfmoveClock = self.halfmoveClockLog.pop()
+        self.forgetPosition()
+
+    '''
+    Takes the current position out of the repetition count
+    '''
+    def forgetPosition(self):
+        key = self.positionKeyLog.pop()
+        seen = self.positionCounts.pop(key)
+        if seen > 1:
+            self.positionCounts[key] = seen - 1
+
+    '''
     undo the last move made
     '''
     def undoMove(self):
         if len(self.moveLog) != 0:  #making sure there is a move to undo
             move = self.moveLog.pop()
+            if move is None:
+                self.undoNullMove()
+                return
             self.board[move.startRow][move.startCol] = move.pieceMoved
             self.board[move.endRow][move.endCol] = move.pieceCaptured
             self.whiteToMove = not self.whiteToMove
@@ -279,10 +313,7 @@ class GameState():
                     self.board[move.endRow][move.endCol-2] = self.board[move.endRow][move.endCol+1]
                     self.board[move.endRow][move.endCol+1] = "--"
             #UNDO DRAW COUNTERS
-            key = self.positionKeyLog.pop()
-            seen = self.positionCounts.pop(key)
-            if seen > 1:
-                self.positionCounts[key] = seen - 1
+            self.forgetPosition()
             self.halfmoveClock = self.halfmoveClockLog.pop()
             if move.pieceMoved[0] == 'b':
                 self.fullmoveNumber -= 1
@@ -439,6 +470,14 @@ class GameState():
         if self.insufficientMaterial():
             return "insufficient material"
         return ""
+
+    '''
+    True when the side to move has more than its king and pawns
+    '''
+    def hasPieces(self):
+        color = 'w' if self.whiteToMove else 'b'
+        pieces = (color + 'Q', color + 'R', color + 'B', color + 'N')
+        return any(piece in row for row in self.board for piece in pieces)
 
     '''
     True when neither side can possibly checkmate: K v K, K+minor v K, or only bishops on one colour

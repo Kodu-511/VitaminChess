@@ -16,8 +16,9 @@ NAMES = [name for name, _ in POSITIONS]
 DEPTH_3 = {"start", "rook_endgame", "pawn_endgame", "promotion_race", "mate_in_1_white", "mate_in_1_black"}
 
 
-# quiescence searches past the depth limit, which minimax never does, so it is off when their values are compared
-SAME_DEPTH = DEFAULT_HEURISTICS - {"quiescence"}
+# quiescence searches past the depth limit and the pruning ones skip moves, which minimax never does, so they are off
+# when the values are compared
+SAME_DEPTH = DEFAULT_HEURISTICS - {"quiescence", "null_move", "late_moves", "leaf_pruning"}
 
 
 def search_both(fen, depth):
