@@ -12,7 +12,7 @@ from vitaminchess.engines.search import CHECKMATE, SearchLimits, choose_move
 from vitaminchess.eval.evaluation import evaluate
 from vitaminchess.heuristics import DEFAULT_HEURISTICS
 
-EVALUATORS = [DEFAULT_HEURISTICS, DEFAULT_HEURISTICS | {"fitted"}, DEFAULT_HEURISTICS | {"shapes"}]
+EVALUATORS = [frozenset({"tapered", "pawns"}), frozenset({"tapered", "pawns", "fitted"}), DEFAULT_HEURISTICS]
 
 
 def fast_moves(board, side, start):
@@ -79,7 +79,7 @@ def test_keeps_its_limits_and_leaves_the_game_as_it_was(name, fen):
     assert result.time_ms <= 150 and result.move in gs.getValidMoves()
     assert gs.getFen() == before and not gs.moveLog
     result = choose_move(gs, SearchLimits(depth=None, nodes=2000), "fast")
-    assert result.nodes <= 2200
+    assert result.nodes <= 2000 + 256
 
 
 def test_a_node_limit_repeats_exactly():

@@ -305,6 +305,8 @@ class Search:
     '''
     def captures_only(self, alpha, beta, side, score, phase, shape):
         self.captureNodes += 1
+        if not self.captureNodes & 255: #wild positions can have thousands of these in a row
+            self.check_limits()
         packed = score + shape[0]
         middlegame = (packed + HALF & ALL) - HALF
         part = phase if phase < 24 else 24

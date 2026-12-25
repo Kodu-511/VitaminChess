@@ -1,7 +1,7 @@
 #The experiments of v2.4 (docs/experiments.md) and v2.5: every setting is here, so one command repeats any of them
 #Run: python chess/vitaminchess/arena/experiments.py fixed-depth equal-time matches tactics stockfish
 #     python chess/vitaminchess/arena/experiments.py summary
-#Add --release v2.5 for the v2.5 ones. Each release has its own folder in bench/logs.
+#Add --release v2.5 or v2.8 for those. Each release has its own folder in bench/logs.
 #Finished logs are skipped, so a stopped run carries on where it was.
 import argparse
 import csv
@@ -94,6 +94,19 @@ V2_5 = {
                   for elo in V2_5_STOCKFISH_LEVELS],
     "TACTICS_PLAYERS": [("alphabeta", DEFAULT), ("alphabeta", WITH_PRUNING)],
 }
+#v2.8: the fast engine with its default set, against the levels of v2.5 and v2.6 and two higher ones
+V2_8_STOCKFISH_LEVELS = V2_5_STOCKFISH_LEVELS + (2300, 2500)
+V2_8 = {
+    "LOGS": LOGS.with_name("v2.8"),
+    "FIXED_DEPTH": [],
+    "EQUAL_TIME": [(ms, name, engine, "default") for ms in (300, 1000)
+                   for name, engine in (("alphabeta", "alphabeta"), ("fast", "fast"))],
+    "MATCHES": [("fast-against-v2.6", match_arguments("fast", "version:v2.6.4", 100, "default", "default", seed=2801))],
+    "STOCKFISH_LEVELS": V2_8_STOCKFISH_LEVELS,
+    "STOCKFISH": [("stockfish-%d" % elo, match_arguments("fast", "%s%d" % (STOCKFISH_PREFIX, elo), 50, "default"))
+                  for elo in V2_8_STOCKFISH_LEVELS],
+    "TACTICS_PLAYERS": [("fast", "default")],
+}
 
 
 '''
@@ -102,6 +115,8 @@ Switches every step to the plan of that release. The settings above are the v2.4
 def use_release(release):
     if release == "v2.5":
         globals().update(V2_5)
+    elif release == "v2.8":
+        globals().update(V2_8)
 
 
 def run_fixed_depth(jobs):
@@ -309,7 +324,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Run the experiments of a release, or print their tables.")
     parser.add_argument("steps", nargs="+", choices=list(STEPS))
     parser.add_argument("--jobs", type=int, default=10, help="games or puzzles at the same time")
-    parser.add_argument("--release", choices=("v2.4", "v2.5"), default="v2.4")
+    parser.add_argument("--release", choices=("v2.4", "v2.5", "v2.8"), default="v2.4")
     args = parser.parse_args(argv)
     use_release(args.release)
     if hasattr(sys.stdout, "reconfigure"):
