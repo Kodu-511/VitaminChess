@@ -4,6 +4,7 @@ import pytest
 
 from helpers import play
 from test_engines import NAMES, POSITIONS
+from vitaminchess.arena.benchmark import load_positions
 from vitaminchess.core.ChessEngine import GameState
 from vitaminchess.engines.fast import Memory, Search, games
 from vitaminchess.engines.fastboard import FastBoard, fast_perft
@@ -117,3 +118,18 @@ def test_memory_belongs_to_one_side_of_one_game():
     play(gs, "e2e4")
     choose_move(gs, SearchLimits(depth=3), "fast")
     assert len(games[gs]) == 2 and GameState() not in games
+
+
+# the classic engine is frozen since v2.9: the same moves, scores and node counts on every computer (docs/benchmark.md)
+FROZEN_DEPTH_5 = {
+    "start": ("g1f3", 34, 6382), "italian_black": ("g8f6", -37, 7070), "kiwipete": ("e2a6", -72, 15545),
+    "promotion_tactics": ("c4c5", -470, 3175), "pinned_knight": ("d7c8q", 770, 1134), "rook_endgame": ("b4f4", 83, 1776),
+    "pawn_endgame": ("e1f2", 66, 1849), "promotion_race": ("a1b2", 1493, 856), "mate_in_1_white": ("c1c8", 99999, 76),
+    "mate_in_1_black": ("a8a1", 99999, 43),
+}
+
+
+def test_the_classic_engine_is_frozen():
+    for name, fen in load_positions():
+        result = choose_move(GameState(fen), SearchLimits(depth=5), "fast")
+        assert (result.move.getChessNotation(), result.score, result.nodes) == FROZEN_DEPTH_5[name], name
