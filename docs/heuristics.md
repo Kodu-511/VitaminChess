@@ -318,6 +318,55 @@ the engine ran at full speed throughout and used 279 to 285 ms per move at every
 Most of the difference is likely the full speed, not a better engine: pawn structure gained about 44 Elo in its own match. v2.5 was not
 rated again at full speed.
 
+## The fast engine (v2.8)
+
+`fast` uses the search ideas of `alphabeta` on a board laid out for speed. It is plain Python with one thread and no compiled
+parts. `alphabeta` stays as it was, for comparison.
+
+- **Board** ([`fastboard.py`](../chess/vitaminchess/engines/fastboard.py)): squares and moves are plain numbers, and every kind of
+  piece has a set of squares in one whole number, so one operation finds everything a rook attacks. Tests compare its moves with
+  the normal board, position by position.
+- **Evaluation** ([`fasteval.py`](../chess/vitaminchess/engines/fasteval.py)): a running sum that changes with each move. The
+  weights are the learned ones ([learning.md](learning.md#in-the-engine-v28)).
+- **Search** ([`fast.py`](../chess/vitaminchess/engines/fast.py)): also gives up on hopeless quiet moves near the leaves, looks one
+  move further when in check, and remembers positions from one move of a game to the next.
+- **Limits:** it always promotes to a queen, and does not look at checks in the quiescence search.
+- **Switches:** it only listens to the evaluation ones: `pawns`, `tuned`, `fitted` and `shapes`. The search parts were not tested one by one.
+
+| 25 openings, 3 runs | Mean depth at 300 ms | Mean depth at 1 s | Positions per second |
+|---|---|---|---|
+| `alphabeta` | 3.75 | 5.12 | about 25,000 |
+| `fast` | 6.49 | 8.28 | about 72,000 |
+
+| Match at 300 ms per move | Wins | Draws | Losses | Elo difference |
+|---|---|---|---|---|
+| v2.8 against v2.6.4 | 92 | 6 | 2 | +512 ± 129 |
+
+It solves 407 of the 500 Lichess puzzles at 300 ms per move and 354 at 100 ms.
+
+## Rating against Stockfish (v2.8)
+
+The same test as for v2.6: Stockfish 19 held to a rating, 50 games each, 300 ms per move, same openings and seed. Two higher levels
+were added, because the engine now beats the old ones. It used 276 to 284 ms per move on average.
+
+| Stockfish level | Wins | Draws | Losses |
+|---|---|---|---|
+| 1320 | 50 | 0 | 0 |
+| 1500 | 46 | 1 | 3 |
+| 1700 | 39 | 3 | 8 |
+| 1900 | 32 | 6 | 12 |
+| 2100 | 26 | 9 | 15 |
+| 2300 | 26 | 3 | 21 |
+| 2500 | 5 | 10 | 35 |
+
+**Rating that fits best: 2173 (95% range 2114 to 2231), from 350 games.** With only the five levels
+v2.6 was rated on, it is 2076 (2016 to 2145), so that is the number to compare with 1740. Both are above 2000. They differ because
+the engine did better against 2300 than its results at the lower levels suggest.
+
+```bash
+python chess/vitaminchess/arena/experiments.py --release v2.8 stockfish matches tactics equal-time summary
+```
+
 ## Matches that stop early and older versions (v2.5.3)
 
 `--sprt 0 30` stops a match as soon as the games show whether the first engine is 30 Elo stronger or not stronger at all, with
@@ -331,4 +380,5 @@ python chess/vitaminchess/arena/match.py alphabeta version:v2.4.2 --games 400 --
 ## Raw data
 
 Every game and benchmark run on this page is saved in [`bench/logs/v2.2`](../bench/logs/v2.2), for v2.5 in
-[`bench/logs/v2.5`](../bench/logs/v2.5), and for v2.6 in [`bench/logs/v2.6`](../bench/logs/v2.6).
+[`bench/logs/v2.5`](../bench/logs/v2.5), for v2.6 in [`bench/logs/v2.6`](../bench/logs/v2.6),
+and for v2.8 in [`bench/logs/v2.8`](../bench/logs/v2.8).

@@ -1,0 +1,501 @@
+puzzle,rating,engine,heuristics,depth_limit,time_limit_ms,seed,solved,first_move,moves_found,moves_needed,answer,nodes,time_ms,average_depth,python
+ErNBV,859,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,b3a4,46,173.9,0.0,3.13.17
+DxVLq,893,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,1,g1f1,78,170.3,0.0,3.13.17
+3rwkB,952,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,a7a3,33,179.9,0.0,3.13.17
+6r7Cr,945,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,g7g6,30,180.9,0.0,3.13.17
+7ik1M,956,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,1,f8f3,16,170.5,0.0,3.13.17
+0Xuss,952,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,1,g3e4,33,175.0,0.0,3.13.17
+LDGxn,904,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d5d6 f2g1,5550,270.6,4.5,3.13.17
+AlaFL,962,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,1,b7b6,19,171.5,0.0,3.13.17
+6r8c1,981,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,f1f3,36,177.8,0.0,3.13.17
+EDGPD,865,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d5e7 e7f5,5311,263.5,3.0,3.13.17
+Mg7Xn,981,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d4d8 d8e7,9901,200.6,6.0,3.13.17
+N8XtK,973,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,e5g4,5087,100.4,4.0,3.13.17
+APvcU,967,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,g3h2,142,4.6,1.0,3.13.17
+Fbaep,989,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d7g4 b2c1,807,26.2,2.0,3.13.17
+2LFDM,915,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,h4g5 h1h8,1263,30.9,2.0,3.13.17
+AZHQS,999,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f4g3 g3g2,691,17.8,2.0,3.13.17
+1LHzP,966,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b7b1 b1c1,11028,200.7,6.5,3.13.17
+9qpkP,908,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d5e7 e7f5,10565,200.9,6.5,3.13.17
+Fofeg,949,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e6e1 d7f5,9725,200.7,6.5,3.13.17
+NsX4e,676,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,h1e1,67,2.4,1.0,3.13.17
+KYvLx,971,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,a4a8 e6e7,11101,200.8,10.0,3.13.17
+GWZW7,824,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,d3a6 e2b5 b5b7,4172,88.1,3.0,3.13.17
+MZ8LN,991,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,c4e3 e3d1,8013,200.7,5.5,3.13.17
+F5HMU,914,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e7g5 g5f4,934,22.9,2.0,3.13.17
+KWACC,898,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f8c5 e8h8,10928,200.6,7.5,3.13.17
+JHlCC,952,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d3e3 e3g3,11440,200.4,7.0,3.13.17
+IpnTx,928,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,f6h8,55,2.1,1.0,3.13.17
+8lTnL,980,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,f1f7,4217,100.4,6.0,3.13.17
+1fn4L,835,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,d4f4,68,3.2,1.0,3.13.17
+FAqIl,982,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,a5e1 e1d1,555,21.8,2.0,3.13.17
+4xLqC,961,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d2g2 f5g3,943,20.9,2.0,3.13.17
+BWbD7,965,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,f1f8,221,6.9,1.0,3.13.17
+FQxNE,991,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,h5h7 h7c7,8785,200.9,4.5,3.13.17
+JlZS4,993,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d8d1 e8e4,10697,200.7,5.5,3.13.17
+Axlor,987,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e2c4 c4c3,11811,200.5,6.0,3.13.17
+3pYeM,994,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,4,4,c4c7 c7f7 e5g6 f7g6,18348,401.4,8.75,3.13.17
+IiBuO,916,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,g3g7,86,3.9,1.0,3.13.17
+5DqEd,930,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d3g6 g6g7,1203,41.0,2.0,3.13.17
+MsKQk,869,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,h6h7,97,4.9,1.0,3.13.17
+0xdlA,986,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e4g3 g3e2,11367,201.9,6.5,3.13.17
+7oFro,930,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,f3f7,152,6.3,1.0,3.13.17
+ICS15,901,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,a1d1,120,3.9,1.0,3.13.17
+71SJV,956,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,g7d4 e1f1,570,13.1,2.0,3.13.17
+LcBIF,685,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,f8f1,245,7.3,1.0,3.13.17
+8MzyZ,956,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e5h2 h2h1,920,39.2,2.0,3.13.17
+0att6,948,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e4f5 f1f5,8611,200.7,5.0,3.13.17
+IpLNI,916,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,a7f7 f7e8,708,19.7,2.0,3.13.17
+BnJE2,892,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,g2g7,103,4.0,1.0,3.13.17
+0urF2,924,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,a3f3,334,8.6,1.0,3.13.17
+HtPJh,921,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,d2c3,101,3.2,1.0,3.13.17
+Dd9YX,678,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,g5f7 f7d6,10649,200.7,6.5,3.13.17
+BEmmn,997,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f5f7 f7e7,9037,201.0,6.0,3.13.17
+GVKT0,999,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e8e1 f6g4 h5g4,16162,303.0,8.33,3.13.17
+96QRi,837,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d2e2 e2e7,12101,200.7,8.0,3.13.17
+JOaXn,976,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e2e5 e5f6,882,34.2,2.0,3.13.17
+0KHBN,998,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e5d3 d3b4,9939,200.7,6.5,3.13.17
+Fk4vl,972,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,h5e8 f1f8,897,33.6,2.0,3.13.17
+KIee3,954,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,b1a2,4496,100.7,5.0,3.13.17
+1Bfdz,989,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d6f4 h5f4,8694,200.8,6.5,3.13.17
+966fo,981,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d6b7 b1d1,12548,200.6,6.5,3.13.17
+1WkhM,958,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,d2e2,61,3.8,1.0,3.13.17
+4am3M,988,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,c2g6 g6f6 f6h8,15312,300.9,6.33,3.13.17
+FvBaL,981,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e7a3 a3b2,802,24.9,2.0,3.13.17
+7ri79,990,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e5e6 d6d7,9741,200.6,7.5,3.13.17
+E3Elh,967,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,h3h1,120,3.8,1.0,3.13.17
+Haxt0,968,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e3c2 c2d4 d4b3,17161,300.8,8.33,3.13.17
+HyXC2,950,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e3e2 d2d1q e1a5,19042,301.1,10.67,3.13.17
+FrkRo,872,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e1f2 e2h5,7747,201.6,6.0,3.13.17
+9T70y,972,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,e8e1,81,3.2,1.0,3.13.17
+3nyII,995,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e1e7 h4e7,8372,200.5,6.5,3.13.17
+MOyES,975,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b8g3 h8g7,8356,200.8,6.5,3.13.17
+NIhXD,985,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e7c5 c8c5,12191,200.5,6.5,3.13.17
+FbLZ1,947,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,h4g3,108,3.5,1.0,3.13.17
+BrK9I,963,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e5d4 d4c5,12291,200.7,6.0,3.13.17
+9gtil,969,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,h7h8 h8e8,2889,72.4,2.5,3.13.17
+G1Suj,838,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e4g3 g3e2,11401,200.8,9.5,3.13.17
+8pCgO,997,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f4e5 d4e5,8797,200.7,6.0,3.13.17
+69eCu,991,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d4f2 f2g2,859,20.1,2.0,3.13.17
+9tXnU,847,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,e7d6,87,3.4,1.0,3.13.17
+6w8Ia,989,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b1b6 b6e6,645,19.2,2.0,3.13.17
+3ZyTv,989,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,b4e1,108,2.9,1.0,3.13.17
+LiQ8j,778,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,a1b1 b1b6 g6g7,17552,301.2,9.0,3.13.17
+Ez3tw,953,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e3h6 f6f8,1250,26.0,2.0,3.13.17
+LxubZ,778,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d4e6 e6c5,10212,201.1,8.0,3.13.17
+JZ7iX,970,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,h3h6,4777,100.6,4.0,3.13.17
+F0WVQ,996,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,c2c1,138,4.2,1.0,3.13.17
+H5ClM,965,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b4a3 a3b2,1097,34.1,2.0,3.13.17
+5TEn5,992,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e6h3 e8e2,11281,200.9,7.0,3.13.17
+Mn4hA,992,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d5e3 e3d1,8858,201.8,6.0,3.13.17
+1AlO1,823,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e5f3 f8f3,8073,200.9,5.5,3.13.17
+L3JdI,914,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,c1g5 h5g6,8406,201.5,4.5,3.13.17
+6WRsN,970,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,e2b5,5341,100.4,5.0,3.13.17
+F2A1W,956,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e8e1 e1f1,617,14.7,2.0,3.13.17
+GfIHf,951,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b6b7 c6b7,11061,200.7,6.5,3.13.17
+KhYFG,937,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b4f8 f8f6,733,24.6,2.0,3.13.17
+76CIb,968,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e5e1 e1f1,646,16.4,2.0,3.13.17
+5XrMF,804,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,e7b4,145,5.8,1.0,3.13.17
+96tRm,936,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b7b8q b8b6,793,14.3,2.0,3.13.17
+AloQs,915,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,c6e7,173,8.9,1.0,3.13.17
+Ku2eG,975,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e6d6 b5d6,11093,200.6,6.0,3.13.17
+FjviI,1333,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,b7b8 e1h1 b8g3,15084,301.5,6.33,3.13.17
+9sPDq,1122,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,g4f2,123,4.8,1.0,3.13.17
+5eOSS,1121,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,h3h1 h4h3,871,22.1,2.0,3.13.17
+0iqc6,1203,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d6b5 b5d4,11388,200.6,10.0,3.13.17
+KMFsG,1074,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,g3h3 h3h5,784,24.5,2.0,3.13.17
+L7qfX,1348,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,f5g4,147,4.7,1.0,3.13.17
+4vFsI,1285,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,c1h6 h5e8,742,15.7,2.0,3.13.17
+B9hik,1383,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,c7g3 h2h1,747,20.5,2.0,3.13.17
+IySOd,1006,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e4f6 g2d5,9401,200.5,7.0,3.13.17
+JiMyR,1358,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,d8d6 d4f5 f5e7,15175,300.7,8.33,3.13.17
+18yBn,1307,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,a1f1 d3c2,11341,200.7,7.0,3.13.17
+GSSW1,1367,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b7c8 c8d8,1199,35.5,2.0,3.13.17
+7Ap76,1355,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e7e8 e8f8 h3g4,17638,301.1,8.33,3.13.17
+1x6A2,1257,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,4,4,h5f6 g5h6 h6g6 g6f5,22303,401.2,13.25,3.13.17
+D5QOa,1045,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f1f8 g7f8,844,22.9,2.0,3.13.17
+L1Dmn,1171,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,c8c1 f4f3,1746,41.9,2.0,3.13.17
+8MlGl,1297,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,c7e5,5004,100.4,6.0,3.13.17
+48STf,1129,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d6e6 f4d6,2283,58.5,2.0,3.13.17
+EpHTl,1359,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,h7h8,4911,100.2,6.0,3.13.17
+BwKeU,1387,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e6h6 h6f8,1099,40.7,2.0,3.13.17
+AsjJX,1157,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,h6g7,143,5.4,1.0,3.13.17
+852RE,1180,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,b4b3,91,3.3,1.0,3.13.17
+1Mg5n,1085,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,a6d3 d3h7,11542,200.4,7.5,3.13.17
+5qeeB,1370,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e4g3 e2h5,1108,36.8,2.0,3.13.17
+03mei,1182,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,b2b3,4144,100.2,4.0,3.13.17
+Ifuly,1191,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,a4a2 a5b6,9939,200.8,6.0,3.13.17
+IaJZy,1346,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,a6c4 d8d4,10805,201.1,5.5,3.13.17
+CO06W,1238,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d3d5 d5a8,10033,201.4,6.0,3.13.17
+GqA6n,1360,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e2g3 e6h6,4456,86.6,3.0,3.13.17
+1xDYQ,1316,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,a5a6 b5c5 c5d5,15905,301.0,9.33,3.13.17
+1ukq1,1193,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b5c4 d3c4,9759,200.6,6.5,3.13.17
+8Oo5i,1264,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f2e1 d2e1q,926,25.9,2.0,3.13.17
+2lDla,1307,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,c6e7 e7d5,12118,201.0,7.0,3.13.17
+0OvAb,1152,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,g7d7 e1c1,7230,201.3,5.5,3.13.17
+78L18,1388,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e4e1 c2e1,11150,200.9,7.5,3.13.17
+4yUaL,1297,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b6c7 c6a6,12299,200.6,5.5,3.13.17
+09ZOa,1372,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d8d2 d2c2,10036,200.8,5.5,3.13.17
+8Iw89,1334,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,a2g2 g2g3 g3e3,16807,301.2,8.33,3.13.17
+0cjOf,1307,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f6f2 f2e1,5975,202.3,4.5,3.13.17
+5oMMt,1101,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,h3d7 e1e8 d7e8,12855,301.1,6.67,3.13.17
+N0QTh,1016,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,c1f4 f4d6 b6d6,12553,302.2,6.33,3.13.17
+EcAw4,1285,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d6b4 b4c4,7709,201.3,4.5,3.13.17
+4RgTq,1278,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,g7g6 e8f6 g6g8,4099,103.4,2.67,3.13.17
+9VJHS,1388,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,h4g4 h3g3 g2g1q,13170,301.0,6.33,3.13.17
+6nYTa,1211,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,f6e4 d4e4 g7a1,15736,301.4,6.67,3.13.17
+8oY8l,1157,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f6g4 g4h6,9470,200.9,6.0,3.13.17
+NZDBM,1331,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,d7c5,5084,100.2,4.0,3.13.17
+7ny7A,1121,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,5,5,e8e6 d3e4 d4d3 d3d2 d2d1q,23495,501.6,7.6,3.13.17
+3jLaB,1276,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,g5f6 h4h8,966,31.7,2.0,3.13.17
+4ZHHX,1285,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,g3f2 f2a7,11296,200.7,7.5,3.13.17
+Mji0H,1253,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b1b2 d6c5,10903,201.0,6.5,3.13.17
+I8iGe,1328,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,f2d3,4586,100.2,6.0,3.13.17
+3yrWY,1304,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b7f3 d6h2,10582,200.5,5.0,3.13.17
+3zoXH,1320,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d4f3 f3h2,10061,200.6,6.0,3.13.17
+NGdTi,1127,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,f8f6 d8d6 d6e6,16989,300.9,7.0,3.13.17
+3Isjc,1392,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,a2a4,4279,100.2,4.0,3.13.17
+J10DB,1244,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e1e8 h5e8,10306,202.1,5.0,3.13.17
+IieWf,1210,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,4,c6c5,5050,100.2,5.0,3.13.17
+65iuL,1163,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d5f6 f1f6,10301,200.6,6.5,3.13.17
+0ArIk,1179,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,c2e1 e1d3,13833,200.4,8.0,3.13.17
+JiOX1,1070,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,c7b7 c8b7,9239,201.1,5.5,3.13.17
+AcBnV,1230,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,g7h6 h6d2,10010,202.5,7.5,3.13.17
+I4TJG,1085,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,c4d3 d3e4 e4f5,13223,301.8,5.33,3.13.17
+2oIkP,1135,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e7d8 c7d8q,692,14.1,2.0,3.13.17
+4z96f,1323,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,g8g7 g7c7,9524,200.7,7.5,3.13.17
+942h3,1337,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e3c5 c4f7 c3c5,16783,301.3,6.33,3.13.17
+H4tHl,1175,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d1b2 b2d3,8892,200.6,7.5,3.13.17
+7Mpbn,1327,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e7g7 g7g6 g6g5,13232,301.2,9.67,3.13.17
+5f4wW,1095,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,h4h7,190,6.3,1.0,3.13.17
+7fHOy,1384,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d8d6 c6e5,9716,201.5,6.0,3.13.17
+2OHdl,1384,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,b5b6,5697,100.3,4.0,3.13.17
+HHiOp,1285,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d1g1 f5f8,9743,200.7,6.5,3.13.17
+DAscH,1093,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d1d8 g5f6,10399,200.6,5.0,3.13.17
+5D2qE,1025,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,b5d6,438,12.1,1.0,3.13.17
+9bUVu,1059,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,g5f7 f7h6,10554,200.5,7.5,3.13.17
+9Wc7C,1163,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,h3h2 h2h1q,8250,200.6,5.0,3.13.17
+5rVnt,1317,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,h4h8,256,9.0,1.0,3.13.17
+LgR24,1371,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,g1f1,4779,100.4,4.0,3.13.17
+Bxtxe,1383,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b7c8 c8d7,8362,200.6,6.0,3.13.17
+EbuvB,1047,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d1d2 d2a5,8084,200.9,6.0,3.13.17
+CYzXQ,1107,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,h5h3 h3g2,772,26.5,2.0,3.13.17
+2gUqf,1150,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b6f2 f2g2,748,25.2,2.0,3.13.17
+7ZcPY,1314,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,g7g6 f5g6 c7d6,13800,301.5,7.0,3.13.17
+Bs9vX,1271,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,c5f2,2907,100.3,4.0,3.13.17
+KuVYg,1268,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,a7a5 g3f4 f4f5,16381,300.9,9.67,3.13.17
+2Wg6j,1185,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,f8f1 b5f1 d8d1,4970,103.9,2.67,3.13.17
+HUmJH,1172,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f2f8 c2c1q,9539,200.6,6.5,3.13.17
+3v9OW,1242,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e2e1 d3e2 b4f8,12563,304.5,6.67,3.13.17
+4Fz3i,1317,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,d4e5 d5c7 c7a8,13470,302.9,7.33,3.13.17
+Aec3N,1253,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f6f2 f2f3,857,21.6,2.0,3.13.17
+2kUr4,1187,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,h5g3 f3f5,929,31.1,2.0,3.13.17
+FV07h,1219,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,b6f2,156,4.4,1.0,3.13.17
+DBqXz,1358,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,c2d3,4895,100.3,5.0,3.13.17
+6WBXc,1363,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f7e6 f8d8,814,25.0,2.0,3.13.17
+7hhy1,1335,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,c8c1 d7a4,11236,200.6,6.0,3.13.17
+53ncs,1274,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,d3d2,5471,100.5,6.0,3.13.17
+93HT3,1256,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,c7c4 e4e3,2184,56.5,2.5,3.13.17
+CB7jZ,1130,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,d1e1,4757,100.5,5.0,3.13.17
+1awoN,1268,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,a2b2 c8a8 b2a2,13928,306.1,6.67,3.13.17
+BKuV7,1232,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,a8e8 e8e3,10260,200.4,5.5,3.13.17
+IiKLS,1616,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,4,e1e2,4642,100.6,2.0,3.13.17
+0db6n,1550,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,d6f8,107,4.2,1.0,3.13.17
+GqLUN,1652,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e1e2 e2g2,10780,200.4,6.5,3.13.17
+2Y8U7,1464,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,g6g4 h5f7,7998,201.4,5.5,3.13.17
+IPzWm,1672,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,2,d4c2 d3e3,9333,200.9,5.5,3.13.17
+5RHZe,1535,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,h2h4 b7h7,808,20.7,2.0,3.13.17
+FazPY,1702,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,c1f1 e6c4 c4a6,16763,301.3,8.33,3.13.17
+9CEUN,1620,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,e2f2,5091,100.5,4.0,3.13.17
+LZQSS,1531,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,h5d1 h8h1,984,27.3,2.0,3.13.17
+CGSb1,1647,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,c6b8 c8d6,10647,201.3,7.5,3.13.17
+Hmi1I,1484,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e4g3 h4h1,8438,200.7,6.0,3.13.17
+M7urd,1715,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,e5d4,4998,100.3,3.0,3.13.17
+GpHU4,1476,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,h3h7 h7h8 h1h7,3846,98.1,3.0,3.13.17
+0HayW,1633,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,c5e4 c8c1,6974,205.1,6.5,3.13.17
+EjKQT,1524,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,a1f1 c4f7,10180,200.5,6.5,3.13.17
+4S7NN,1542,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,c1b1,4273,100.4,3.0,3.13.17
+BuV0y,1426,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e8e2 e2e3 b6e3,8150,303.1,5.33,3.13.17
+0sKJl,1797,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b3g3 g3f4,9753,201.2,4.5,3.13.17
+HJ7BD,1451,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f3e2 e2d3,8585,205.5,5.0,3.13.17
+5kKL1,1521,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,5,f1f3,2796,101.0,5.0,3.13.17
+JMABq,1656,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,h8h2 a8f3,8880,200.5,6.0,3.13.17
+BDRmz,1435,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,d1a4 a4d4 f3d4,11006,301.0,6.33,3.13.17
+J7YTQ,1668,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,h4g4,5163,100.3,4.0,3.13.17
+CjQAU,1727,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b6c7 c7b6,10324,200.5,8.0,3.13.17
+FGKT9,1455,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,a1c1,3512,100.2,3.0,3.13.17
+5ilW0,1660,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,f6f2,3270,101.7,6.0,3.13.17
+IqpBW,1634,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f4f3 f5f3,8905,201.7,5.5,3.13.17
+BN7J6,1715,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f3e1 f2f3,1064,36.3,2.0,3.13.17
+IX9Du,1789,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,3,h1h8 g4c8,8653,201.6,5.5,3.13.17
+5a57L,1416,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,c2f2 g5h3 h3f4,13789,301.0,7.0,3.13.17
+197jj,1704,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,h6f4 f4d2,8203,200.8,8.5,3.13.17
+J0V4r,1409,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,f4h2,3267,100.8,3.0,3.13.17
+2A0W1,1495,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,4,f3f2,3867,100.5,4.0,3.13.17
+0jg3P,1659,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,2,f4h6 c3b1,6891,201.9,4.0,3.13.17
+0LdRN,1623,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f7e7 e7e6,6922,201.1,5.5,3.13.17
+5SZ8i,1629,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f3f4 e6e7,8710,200.4,4.0,3.13.17
+0pKiO,1686,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d6d5 e5c7,9979,200.8,7.5,3.13.17
+IS00h,1401,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f4e5 e5b2,6686,200.7,5.5,3.13.17
+3nkLT,1523,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,g3h3,3415,100.8,2.0,3.13.17
+8Z37N,1735,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,c5b3 c7c2,1236,52.9,2.0,3.13.17
+M6gqP,1450,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,c6c4 e3d2 d2c1,13841,301.1,7.33,3.13.17
+CPmtD,1751,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e2e3 e3f3 b8b1,12258,307.4,6.33,3.13.17
+Ne7uP,1673,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,h5c5 f4d6 d6c5,12758,301.0,6.67,3.13.17
+4Ppx2,1648,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,h7h6 c4f7 f2f7,15975,300.9,7.0,3.13.17
+FBxkH,1580,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,c6c7 g3f5 c7c8q,13029,301.6,6.67,3.13.17
+9aoas,1565,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,h3h1 h1h2,8110,200.7,6.5,3.13.17
+9Fr2h,1629,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,f6e8,2877,100.2,3.0,3.13.17
+6bsZ2,1414,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,g7d4 b6c6,8083,203.8,6.0,3.13.17
+F5r0b,1558,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,a3a2 a2f2 g4f5,14180,300.8,9.33,3.13.17
+HY4XW,1599,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f5e4 g4d1,9433,200.6,5.0,3.13.17
+0wdxc,1427,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b4c2 d8d1,1543,56.9,2.0,3.13.17
+Lh27O,1725,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e5d5 c6e7 e7d5,17013,301.8,6.67,3.13.17
+5OUiP,1772,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,b7d5,3262,100.6,3.0,3.13.17
+DYoS9,1517,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,d1d4 d4f4 h6f4,15562,300.8,6.33,3.13.17
+IINZx,1474,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,a1h1 a2a1q,9807,200.8,7.0,3.13.17
+1mkmA,1592,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f3e5 e5c6,9243,200.9,6.0,3.13.17
+BeWQz,1481,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d2e3 d1d7,7925,201.2,4.5,3.13.17
+Ja3r1,1514,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,c4b6 d6d7,10616,200.7,5.5,3.13.17
+1Qrjy,1722,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,c8h3 d8a8,9959,200.6,7.0,3.13.17
+ItBUg,1486,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,e6b6,5369,100.2,5.0,3.13.17
+7cKzV,1529,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f4f5 f5d5,10986,200.5,5.5,3.13.17
+5E4Y4,1760,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e7e5 b8a8,9719,201.1,5.0,3.13.17
+JxV8y,1590,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f5d5 d5e4,8312,205.1,4.5,3.13.17
+8rf2d,1580,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e7c5 c5f2,8896,200.6,6.0,3.13.17
+LUh9Z,1446,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,g3h3 h3h2,756,18.5,2.0,3.13.17
+1jm6u,1729,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,c6d5 a8a6 d5d4,14543,301.3,6.67,3.13.17
+Lq3vR,1550,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e5c6 c8d8 d8d4,17100,301.3,8.0,3.13.17
+39qip,1502,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e5d5 g6f7 f7e8,16284,302.0,8.67,3.13.17
+AQG00,1487,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d3c4 c4c5,9935,200.5,8.0,3.13.17
+MPDnx,1632,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e2c4 e5d7 c4b4,14679,301.5,5.0,3.13.17
+1y2wA,1450,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,4,b7d5,3785,100.5,5.0,3.13.17
+5s9s0,1627,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,d4b4 c3d5 e3e7,14746,301.8,6.33,3.13.17
+1IS2e,1600,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,c4b6 c6d7,4150,81.4,3.0,3.13.17
+KBDH9,1546,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f5h6 d2h6,8029,200.7,5.5,3.13.17
+0OaLr,1413,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,f3g4 g1h1 h1h2,3155,89.3,3.0,3.13.17
+9EKjm,1674,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,c4c3 b4a3,7727,202.1,6.5,3.13.17
+M0WtO,1761,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d2d3 f4d3,8247,200.6,6.0,3.13.17
+06bKN,1636,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,d3e2 h5e2 d8d7,14399,302.3,6.0,3.13.17
+KjYoL,1442,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d3c2 e4e1,1267,33.9,2.5,3.13.17
+0RHQx,1770,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,g4e5 e5d3,11250,201.0,6.0,3.13.17
+KqINe,1629,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,d7a4,4735,100.5,4.0,3.13.17
+6hDMx,1600,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,h3h4,2843,101.1,2.0,3.13.17
+MPvaR,1689,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d5c5 c5d4,7067,200.7,5.5,3.13.17
+L03Y2,1520,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,4,4,d6c5 g8g1 d3e3 c5e3,20313,401.9,9.25,3.13.17
+AruhN,1754,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,f2g2,3180,101.0,4.0,3.13.17
+3CSdn,1627,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,g7c3,4369,100.4,4.0,3.13.17
+5LwT5,1412,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d4c3 f6c3,933,35.8,2.0,3.13.17
+8YMuB,1425,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,d5c4 e5f3 c4f1,13387,306.7,6.67,3.13.17
+D9Jan,1594,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,h4d8,3411,100.5,5.0,3.13.17
+0rNIp,1621,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b7b5 b5g5,5941,200.7,3.5,3.13.17
+31Qdg,1452,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e4d5 d5a2,10323,201.3,6.5,3.13.17
+InQbG,1673,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,4,4,d3b5 b5c6 b1f1 f1f2,15167,402.3,7.5,3.13.17
+HysTF,1768,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,f4g3 d2d1 d1h1,13714,301.4,7.0,3.13.17
+4SI6s,1677,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d6b6 b6b2,9821,200.6,5.5,3.13.17
+CYNpP,1443,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,d4f3,4226,101.6,4.0,3.13.17
+CKqIw,1537,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,c3a1 a1d4 d4c4,13031,301.2,5.67,3.13.17
+GUet6,1609,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,c4c3 d1a1 f7b3,12434,301.0,8.33,3.13.17
+73AOv,1712,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,c1e3 e3b6,10910,201.4,6.5,3.13.17
+EKkLE,1501,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,c7c6 e6e5 c6c5,14104,301.3,7.67,3.13.17
+3GTJR,1459,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,h4h3 h3h2 f4f1,15630,301.0,7.67,3.13.17
+FJNnQ,2086,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,c6c5,5002,100.6,4.0,3.13.17
+99HTD,2048,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,g7d4 d3f2,6978,200.9,4.5,3.13.17
+IUwxt,2005,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,c6b4,5480,100.3,7.0,3.13.17
+8DzxN,1816,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e3b6 b3d2,12154,200.7,7.0,3.13.17
+My4ox,2030,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,c4c5,4417,101.6,3.0,3.13.17
+0gugF,1876,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,d1d2,4304,100.3,4.0,3.13.17
+03rAq,2064,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e3e4 f3e3,8612,201.0,7.0,3.13.17
+IAjpt,1920,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,h5g6 c7f4,10986,200.5,5.5,3.13.17
+EA2rz,1982,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,c4c3 a6a7,10142,200.7,7.0,3.13.17
+Ns9KS,1990,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e3e4 e4e5,11233,200.8,5.0,3.13.17
+7CPsX,1838,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,h5h6,4446,100.5,4.0,3.13.17
+45LUV,2046,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,c1c2 c3d5 c2c5,17767,301.1,6.67,3.13.17
+8N8b8,2134,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,d4b5 b5d4 d4b3,16083,300.9,6.0,3.13.17
+CVZvC,1940,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,4,4,h5h6 d1d4 g1h2 f6h6,14759,401.3,4.75,3.13.17
+BkIKn,1810,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,d5f6,3643,100.3,5.0,3.13.17
+G1YCu,2054,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,c7e7 e7e5 g5e5,14056,301.4,4.67,3.13.17
+6kwJw,1968,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f3f7 f1f3,8561,201.1,5.0,3.13.17
+NmCDK,1990,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,a1e1 g1g2 g2h2,13167,301.2,6.0,3.13.17
+AoQjm,1922,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,4,f3g5,3310,101.3,2.0,3.13.17
+IVpha,1829,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d5d3 d3b3,10038,200.8,6.0,3.13.17
+7LCmv,1846,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,g2h3 f3g3,7919,201.2,5.5,3.13.17
+A2gxW,1848,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,d6e6,4475,100.6,5.0,3.13.17
+3Ow64,1893,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,f5f6,4980,100.5,6.0,3.13.17
+IaNOe,1889,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f2f4 f4e5,8723,200.5,5.0,3.13.17
+Iad0t,1834,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f3h4 g7h7,9084,200.4,5.5,3.13.17
+9QKaL,1873,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d4f3 d8d1,8106,200.7,5.5,3.13.17
+IQ5r3,2118,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,4,4,g7c3 b8b1 f7f6 g8g7,16723,401.8,7.0,3.13.17
+CBOkZ,1864,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,f6e5 e5f4 f8f4,14159,301.0,6.33,3.13.17
+EZBbu,2044,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e1d2 f2e3,8904,200.5,4.5,3.13.17
+IrQcT,2061,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,4,g7h7,3401,100.9,5.0,3.13.17
+Ftfy3,1917,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,g6f4 f4h3 g2h3,12444,301.0,6.33,3.13.17
+5FV5M,1883,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,g6f7 f7d5,10608,200.7,6.0,3.13.17
+AaKVi,1893,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,c2g2 g6g4,8404,201.1,4.5,3.13.17
+K3mfS,2013,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,4,e5c4,3926,103.8,4.0,3.13.17
+4mE3B,1849,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,4,4,g4g3 h3g3 g3h4 h4h3,4740,132.4,3.5,3.13.17
+07AKC,2018,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,4,a4a3 a3a2,9916,200.5,9.0,3.13.17
+7wddY,1921,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,h5e5,2920,100.5,3.0,3.13.17
+HY6r6,1916,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,c1c8 c8g4 e3d4,11256,301.5,6.67,3.13.17
+7nZlA,1877,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f2d2 f3g5,8000,202.2,6.5,3.13.17
+8tpIr,1925,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d3c3 g4h5,9186,200.8,8.0,3.13.17
+LZWdp,2142,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,b8e8,3277,100.6,4.0,3.13.17
+3Zn2L,1886,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e5f4 f4g3 g7f6,16751,301.0,7.33,3.13.17
+BUnQN,2096,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b5c7 d1d4,7555,200.7,6.5,3.13.17
+Mhqh5,1895,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,2,g3g2 g5g4,10891,200.5,6.0,3.13.17
+BFmOK,2059,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,b5a4,4582,101.9,6.0,3.13.17
+G2uPC,1965,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,c3d5 c4d5 h5d5,12765,301.2,5.67,3.13.17
+Ae8Xj,1854,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b2b4 d3d4,8938,200.9,5.0,3.13.17
+1k37I,2035,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,b6b5,3133,101.8,2.0,3.13.17
+Ia923,1828,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e8e5 f6e5,8936,200.8,4.0,3.13.17
+4qTpG,2142,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,h5f5 d2f2 f5e4,13898,301.5,5.33,3.13.17
+KZ9Ni,2091,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,f5f6 e5f5 f5f6,17114,300.9,10.0,3.13.17
+I2juq,1888,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,d6e5 d5g2 d8d1,16477,301.0,5.33,3.13.17
+Jv50V,1882,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,3,c3d5 c1c7,11299,201.5,5.0,3.13.17
+2wMQd,1808,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f6f3 d8g5,9890,200.6,6.0,3.13.17
+5e7Sv,1943,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,c2h7 a1f1 f1f6,12014,301.7,7.33,3.13.17
+4NdX8,1803,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,g3h2,3813,101.0,4.0,3.13.17
+5hICU,2167,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,g6g4,3705,107.0,3.0,3.13.17
+ADyUa,2056,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,d6c5 a6a5 g5f4,14543,300.8,6.67,3.13.17
+MFYbN,1989,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,2,h4g5 b5b6,11277,200.8,7.0,3.13.17
+GQfi6,2152,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e4g2 c2c3,10351,200.7,6.5,3.13.17
+BDpHw,1971,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,g3g2 g7g2 e4f3,15175,301.3,7.0,3.13.17
+3GWg9,1925,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,d1c1,4239,100.2,3.0,3.13.17
+7wqeQ,1968,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,g4g5 f4g5 d4e4,16099,300.7,10.0,3.13.17
+GY5EH,1976,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,e2d3,5620,100.4,5.0,3.13.17
+6HKe2,2084,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,d8d1,4741,100.6,4.0,3.13.17
+FvaCX,1876,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,4,4,d1f1 f5e3 e3c2 c2a1,24884,401.6,9.25,3.13.17
+G1TMn,1884,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e3e2 e2d1 d1d2,15524,300.8,11.33,3.13.17
+NLsjN,1855,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e4e2 b1d3,10838,200.6,5.0,3.13.17
+K22xM,1807,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,f3e3 d1d8 d8f8,16217,300.8,8.33,3.13.17
+Gl36g,2081,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,a6d3 e5f4 d3g6,10587,302.1,4.67,3.13.17
+3iiBU,1917,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,h5h6 d3c2 h6h7,15080,301.0,6.67,3.13.17
+65MLk,1990,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e1f2 c3d5 d3c3,11756,304.4,5.33,3.13.17
+JT4Yc,1866,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,f1e1,3780,100.2,2.0,3.13.17
+MgBOq,2013,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,e8e5,5188,100.3,5.0,3.13.17
+NpdrE,1971,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,d5e7 e7g6 e6d8,15950,301.0,9.0,3.13.17
+Hmugq,1912,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e5f6 e4f5 f6f5,12128,301.5,9.0,3.13.17
+0bUa4,1982,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,d4d1 f2g3 g3h4,12642,300.9,5.67,3.13.17
+CJNGj,1822,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d6d7 g7g1,9844,200.9,7.0,3.13.17
+CzoZU,1820,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,d7c6 f6d8 a1a2,20760,301.0,7.0,3.13.17
+HOoYC,1867,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e2e5 b2e5 e5f6,17423,301.0,7.67,3.13.17
+1qakP,2166,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,d3f3,4170,100.7,4.0,3.13.17
+7ffqh,1912,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,5,h1h6,4792,101.0,4.0,3.13.17
+0ywds,1842,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,2,h6c6 h3h2,10069,200.6,8.5,3.13.17
+3ZpIw,1968,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,f1e2,3878,100.7,4.0,3.13.17
+HMdIg,2137,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,3,b4c3 c3d2,11305,201.2,7.0,3.13.17
+HfedC,1943,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,d3g6,5344,100.6,4.0,3.13.17
+2Bial,1868,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b3g3 g3g7,1895,39.8,2.0,3.13.17
+9gZvj,2057,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,e5e6,4316,100.5,3.0,3.13.17
+78F3j,2060,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,h4g4 f5c8,8920,201.7,6.0,3.13.17
+GxHsD,1854,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,4,h6e3,4237,100.3,3.0,3.13.17
+5rsOK,2172,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,g5f7 g3g7,6642,200.8,4.5,3.13.17
+DiRwE,1828,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,a4a3 a3b2,8211,201.5,6.5,3.13.17
+8Yada,2008,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,g5h4,4719,100.4,7.0,3.13.17
+BkZ0k,1803,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,a1e5,4263,102.0,3.0,3.13.17
+4b3vC,2125,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,4,g5f3,5033,100.2,4.0,3.13.17
+5ve7h,1918,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e3e8 e1e8 f3d5,12846,301.9,7.0,3.13.17
+04tyQ,1863,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,5,a7a6,2955,108.4,3.0,3.13.17
+4rEXu,1990,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,g5f6 c1a1 f6a1,12981,301.4,7.33,3.13.17
+NIcpA,2139,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,d6d8,5000,100.2,5.0,3.13.17
+3ofcj,1897,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,c6e8 c1c8 g1f2,11899,302.3,5.0,3.13.17
+1ebjC,2227,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,2,4,f6f8 b4f8 a1d1,10228,302.4,5.67,3.13.17
+EiaDa,2251,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,a4b3 e6f7,8276,200.6,8.0,3.13.17
+A7XDn,2332,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,4,4,h2h1 h8h2 f6h5 h2g2,5920,152.9,3.25,3.13.17
+7n18S,2314,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,c3c4,5055,100.4,4.0,3.13.17
+9PjSI,2320,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,5,e5g3,3656,100.3,4.0,3.13.17
+6gPUG,2378,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,4,4,c2c1q d3f1 g7g6 f1f8,16138,402.6,6.0,3.13.17
+KqBCq,2287,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,a5a4,4923,100.4,5.0,3.13.17
+J3eF0,2307,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,6,6,b5b4 b4b3 a5a4 a4a3 a3a2 a2a1q,25893,602.1,8.33,3.13.17
+2pZvy,2237,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,4,4,c4c3 c3c2 b3c5 c5b3,18922,401.4,7.0,3.13.17
+31Kuy,2284,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,4,e4f3,3811,100.4,3.0,3.13.17
+82lid,2342,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,f7g6,5192,100.5,5.0,3.13.17
+5sJzn,2200,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,4,c6c5 g4f2,6959,200.9,4.0,3.13.17
+9vQql,2432,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,h4h3 h3h2 h2h1q,14867,300.9,5.67,3.13.17
+8M9WS,2398,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,5,a7a4,3332,100.8,3.0,3.13.17
+AAjvQ,2281,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,2,3,g4e2 e2f1 g6g4,9955,301.3,6.33,3.13.17
+6mdyJ,2346,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,5,g1f1 a1c1,11138,200.7,6.5,3.13.17
+Ijbka,2216,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,c5d7 h4e4,7502,201.7,4.5,3.13.17
+JwLMT,2256,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,h3g2 f5f1,3534,82.2,3.0,3.13.17
+K7Xz0,2242,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,4,4,h6f4 c8a6 a6b5 d4d1,16932,401.8,7.0,3.13.17
+5eW0X,2357,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,4,d5d7,4260,100.4,4.0,3.13.17
+4mne6,2239,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,5,5,f2g2 g2g6 c6d5 d5e4 e4f3,10353,215.0,4.6,3.13.17
+LtjFi,2319,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,d6c4 b4c3 b3b2,15219,301.7,6.67,3.13.17
+Jaw4X,2410,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,b7f3,5006,100.4,4.0,3.13.17
+1DLYH,2218,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,h8e8,5277,100.7,4.0,3.13.17
+6WanY,2301,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d4a4 b1b6,9867,200.6,6.0,3.13.17
+DTEhT,2471,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,g3f3 b3c4,8224,200.7,5.0,3.13.17
+9EtAU,2300,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,a3b4 f6g7 g7h6,19460,301.1,6.67,3.13.17
+FPcnZ,2543,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,4,f2g3,4917,100.6,6.0,3.13.17
+MSRw9,2236,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,4,4,e3e5 e5e8 g3e5 e8h8,20059,404.6,9.25,3.13.17
+EDlRg,2361,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,3,f5e4 f6g5,9592,200.7,4.5,3.13.17
+CC2Hm,2331,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,e2e3,3828,100.3,5.0,3.13.17
+BLLYV,2203,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e1e2 e2e3,8559,200.5,6.5,3.13.17
+KXvuo,2341,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,h4h5,3964,100.2,4.0,3.13.17
+8Qa1J,2312,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,3,c1b2 a1c1,8448,201.2,6.0,3.13.17
+6xl98,2470,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e5d6 d6d7 f4e5,11923,303.1,5.33,3.13.17
+8fhcH,2220,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,d7e6 e6d5 e5f4,18065,300.7,7.33,3.13.17
+1QNZH,2211,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,2,h6g7 e3h6,9828,201.2,3.5,3.13.17
+DFxQN,2258,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e6f5 f5g4 g4f4,16575,300.7,9.33,3.13.17
+Lvi0D,2399,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,e1e5,4542,100.6,4.0,3.13.17
+JkkIv,2587,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,3,e3c4 c4b6,10987,201.6,6.5,3.13.17
+6XPoR,2225,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,f3h4,5387,100.3,9.0,3.13.17
+5ujkc,2521,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,f3f1 d5c4 c4c3,21824,301.1,5.33,3.13.17
+BOyZr,2212,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,b5c7 b1e4 c7e8,13272,301.2,6.0,3.13.17
+DRRsT,2208,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,f4c7,5403,100.4,6.0,3.13.17
+2oVAS,2220,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,5,c5c6,5779,101.5,7.0,3.13.17
+Jl0Iv,2297,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,4,c3c8 f2b2,7507,201.1,4.0,3.13.17
+5ZTsg,2280,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,d1d8 f1d1 g2h3,10813,304.6,6.33,3.13.17
+6PCJr,2259,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,b8g8,4390,100.2,6.0,3.13.17
+BmTjt,2276,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,4,g5h6 c3e2,8524,200.4,4.5,3.13.17
+6nN10,2397,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,5,5,f5f8 g4g6 g6d6 g3g7 f8d6,20113,503.4,5.0,3.13.17
+A79nu,2414,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,g3e5 e5b5,8286,200.8,4.5,3.13.17
+L4J5k,2413,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d5e6 a6a8,9445,200.5,7.0,3.13.17
+51nA9,2322,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,5,d8e7 b7b2,10109,200.9,4.5,3.13.17
+54FMQ,2245,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,5,d4c5,4079,100.2,6.0,3.13.17
+MT1g6,2227,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,4,4,e5e6 e4g4 e6e7 f2f8,16629,402.7,8.25,3.13.17
+JQLYD,2350,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,f7d7,3875,101.3,2.0,3.13.17
+AVDvV,2516,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,g4f5,3502,100.3,7.0,3.13.17
+He7C7,2306,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,5,5,c3b2 b6b8 f6f7 e6f7 b8d8,22395,503.1,9.0,3.13.17
+9liAR,2271,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,d6d7,4348,101.0,4.0,3.13.17
+5bXzY,2304,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,4,e8e2,4835,100.3,4.0,3.13.17
+MNBfS,2367,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f8b4 f3b7,7393,200.9,5.0,3.13.17
+0wbPe,2451,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,2,e3e7 h3g2,8181,200.7,5.5,3.13.17
+GfQX7,2266,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,f4h3 h6h4 h3g1,13225,301.1,6.67,3.13.17
+4R6cn,2269,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,h6f5,3782,100.3,4.0,3.13.17
+0Zy6z,2242,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,5,e2e6,3961,109.1,4.0,3.13.17
+8HoaG,2461,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,2,3,f3f4 f4f5 f5f4,11836,300.8,6.67,3.13.17
+LQ00Q,2207,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e4c5 b6c5,7745,207.0,4.5,3.13.17
+4KF1v,2243,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,c4d2 c7f4,7614,206.2,4.5,3.13.17
+4fLee,2236,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,e1e6,4611,100.4,5.0,3.13.17
+HWoWH,2264,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,b2b3,4942,100.5,7.0,3.13.17
+1izO0,2352,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,d3c2,3552,100.9,4.0,3.13.17
+39iDL,2263,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,3,h4f3 e7e6,8332,200.7,4.5,3.13.17
+9h1Cs,2349,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,4,4,d3h7 d2b4 b4f8 f8c8,15005,401.8,4.5,3.13.17
+Gmavb,2351,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,e7g5,4926,100.2,7.0,3.13.17
+AVlpU,2367,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,4,a6a7 a7a8q,11213,200.6,7.5,3.13.17
+LfdGz,2390,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,2,5,a6c4 d3d1 c4e4,15667,302.0,5.0,3.13.17
+DAfAS,2332,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,e6e8,4854,100.6,4.0,3.13.17
+Aa7Ox,2270,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,g6e5 d7d3 d8d3,13762,302.1,6.0,3.13.17
+C8cmn,2517,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,2,4,d7d6 e5d6 d6c5,15709,301.2,7.67,3.13.17
+MYjWW,2374,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e5c5 d6f4 d8d1,14473,302.4,4.33,3.13.17
+9Q4cn,2387,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,4,d1d3 f1d1,9393,200.6,7.0,3.13.17
+8iB4R,2258,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b4b5 f4g5,9318,200.5,6.0,3.13.17
+MbPvF,2250,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,3,f3f8 g3f2,6322,201.0,5.5,3.13.17
+HMIJi,2375,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,a3c2 e4d3,8992,201.4,6.5,3.13.17
+Bkb5x,2377,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,b3d3,4615,100.2,8.0,3.13.17
+6ChxG,2298,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,4,d1b2,4082,100.2,5.0,3.13.17
+4qwPy,2257,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,g8g6,4737,100.6,4.0,3.13.17
+AFxx5,2353,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,5,5,e4d5 d3d4 g2g4 c3c4 d4c4,29037,501.4,8.8,3.13.17
+3IZWi,2327,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,d2h6 h1h5 h5f5,13422,301.7,6.0,3.13.17
+49zPU,2261,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,b7b5,5057,100.5,8.0,3.13.17
+EEvNH,2241,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,4,4,g3h4 f4f6 e5f6 c3c6,20164,401.1,6.5,3.13.17
+AYnyp,2246,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,g4f5 d4d5,10119,200.6,7.5,3.13.17
+IRCA8,2220,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,c3g7,4022,100.6,4.0,3.13.17
+9nf2j,2379,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,f1c4 d2e2 c4e2,13710,301.0,5.33,3.13.17
+DllGN,2268,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,5,a2g8,5098,100.7,5.0,3.13.17
+JSjTe,2513,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,4,c7e8,3710,100.4,6.0,3.13.17
+0MtiM,2225,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,d7e5 f2g3 g8g3,14863,300.8,5.0,3.13.17
+6tHG3,2347,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e2h5 h5h7,11311,200.6,4.5,3.13.17
+8YkNS,2237,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,7,d6c5 e7f7,8259,200.4,8.0,3.13.17
+HHjxN,2333,fast,ordering+quiescence+tapered+pawns+shapes+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,b3a4,5286,100.3,7.0,3.13.17
