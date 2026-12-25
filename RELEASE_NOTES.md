@@ -2,6 +2,16 @@
 
 Older v2.x.x versions, newest first. The latest version is in the [README](README.md#v2xx-latest).
 
+## v2.8.1 to v2.8.4
+
+- A new engine, `fast`, now plays by default. It is still plain Python, and looks 6 to 7 half-moves ahead at 300 ms, where the old one reached about 4
+- Its evaluation weights were fitted to Stockfish's scores, with weights for pairs of pieces that include a pawn or a king
+- Beat v2.6 with 92 wins, 6 draws and 2 losses at 300 ms per move
+- Solves 407 of 500 Lichess puzzles at 300 ms per move, up from 343 in v2.5
+- New rating: 2173 on Stockfish's scale, measured again in v2.9 as 2120. On the same five levels v2.6 was rated on, it is 2076, up from 1740
+- Matches can be limited by positions instead of time (`--nodes`), so they do not depend on the speed of the computer
+- Measurements are in [docs/heuristics.md](docs/heuristics.md#the-fast-engine-v28), the models in [docs/learning.md](docs/learning.md#five-kinds-of-models-v27), and all games in [bench/logs/v2.8](bench/logs/v2.8)
+
 ## v2.7.1 to v2.7.5
 
 - Five kinds of models learned to predict Stockfish's scores from the same positions: logistic and linear regression, piece pairs, a random forest and boosted trees

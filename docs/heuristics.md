@@ -367,11 +367,17 @@ the engine did better against 2300 than its results at the lower levels suggest.
 python chess/vitaminchess/arena/experiments.py --release v2.8 stockfish matches tactics equal-time summary
 ```
 
+## Final rating against Stockfish (v2.9)
+
+The engine of v2.8 again, with 200 games per level and not 50. **All seven levels give 2120 (95% range 2088 to 2154), and the five
+levels of v2.6 give 2010 (1978 to 2041).** These numbers replace the ones above. The levels do not agree well with each other, so the
+real uncertainty is larger: see the [report](report.md#412-the-final-rating-v29). The settings are fixed in [benchmark.md](benchmark.md).
+
 ## Matches that stop early and older versions (v2.5.3)
 
 `--sprt 0 30` stops a match as soon as the games show whether the first engine is 30 Elo stronger or not stronger at all, with
 a 5% chance of a wrong verdict each way. It looks at the score of each pair of games with the same opening. `version:` plays an
-older version from the git history:
+older version from the git history, with `fast` since v2.8 and `alphabeta` before that:
 
 ```bash
 python chess/vitaminchess/arena/match.py alphabeta version:v2.4.2 --games 400 --depth 30 --time-ms 300 --positions bench/openings.csv --jobs 10 --sprt 0 30 --out bench/results/games.csv
@@ -381,4 +387,4 @@ python chess/vitaminchess/arena/match.py alphabeta version:v2.4.2 --games 400 --
 
 Every game and benchmark run on this page is saved in [`bench/logs/v2.2`](../bench/logs/v2.2), for v2.5 in
 [`bench/logs/v2.5`](../bench/logs/v2.5), for v2.6 in [`bench/logs/v2.6`](../bench/logs/v2.6),
-and for v2.8 in [`bench/logs/v2.8`](../bench/logs/v2.8).
+for v2.8 in [`bench/logs/v2.8`](../bench/logs/v2.8), and for v2.9 in [`bench/logs/v2.9`](../bench/logs/v2.9).

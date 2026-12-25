@@ -5,7 +5,7 @@
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![pygame](https://img.shields.io/badge/pygame-board-6AA84F?style=for-the-badge)
 ![Course](https://img.shields.io/badge/course-AI--211-A3E635?style=for-the-badge)
-![Version](https://img.shields.io/badge/version-2.8.4-brightgreen?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-2.9.3-brightgreen?style=for-the-badge)
 
 </div>
 
@@ -15,7 +15,7 @@ An AI-based chess engine that was originally a high school hobby project, now tu
 
 The engine started at around 400 Elo (estimated) at depth 3. The goal was to get that up to 1000 Elo with reasonable compute time.
 
-It now measures about **2173 Elo** (95% range 2114 to 2231), from 350 games at 300 ms per move. That is on Stockfish 19's scale, not a chess.com rating. [How it was measured](docs/heuristics.md#rating-against-stockfish-v28). The [report](docs/report.md) covers v2.4, which measured 1456.
+It now measures about **2120 Elo** (95% range 2088 to 2154), from 1,400 games at 300 ms per move. That is on Stockfish 19's scale, not a chess.com rating, and it depends on which Stockfish levels are played. The [report](docs/report.md) covers everything up to v2.9.
 
 <div align="center">
 <img src="assets/gameplay.png" alt="VitaminChess board with the move log" width="640">
@@ -98,16 +98,15 @@ Knights love the centre. Pawns dream of promotion. Kings get no bonus, they just
 
 ### v2.x.x (Latest)
 
-#### What's new in v2.8
+#### What's new in v2.9
 
-- A new engine, `fast`, now plays by default. It is still plain Python, and looks 6 to 7 half-moves ahead at 300 ms, where the old one reached about 4
-- Its evaluation weights were fitted to Stockfish's scores, with weights for pairs of pieces that include a pawn or a king
-- Beat v2.6 with 92 wins, 6 draws and 2 losses at 300 ms per move
-- Solves 407 of 500 Lichess puzzles at 300 ms per move, up from 343 in v2.5
-- New rating: 2173 on Stockfish's scale. On the same five levels v2.6 was rated on, it is 2076, up from 1740
-- v2.7 compared five kinds of models for the evaluation: logistic and linear regression, piece pairs, a random forest and boosted trees
-- Matches can be limited by positions instead of time (`--nodes`), so they do not depend on the speed of the computer
-- Measurements are in [docs/heuristics.md](docs/heuristics.md#the-fast-engine-v28), the models in [docs/learning.md](docs/learning.md#five-kinds-of-models-v27), and all games in [bench/logs/v2.8](bench/logs/v2.8)
+- The last version with classic search and machine learning. The engine plays exactly like v2.8 and is now frozen
+- Final rating: 2120 on Stockfish's scale, from 1,400 games. This replaces the 2173 of v2.8, which came from 350
+- On the five levels v2.6 was rated on, it is 2010, up from 1740
+- Solves 412 of 500 Lichess puzzles at 300 ms per move
+- The [report](docs/report.md) covers all of v2, and a [fixed benchmark](docs/benchmark.md) is there to compare later versions with
+- Fixed: `version:` opponents from v2.8 on played the older `alphabeta` engine, not `fast`
+- All games are in [bench/logs/v2.9](bench/logs/v2.9)
 
 Older versions are in the [release notes](RELEASE_NOTES.md). What each heuristic does and what it gained is in [docs/heuristics.md](docs/heuristics.md).
 
