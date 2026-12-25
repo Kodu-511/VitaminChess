@@ -8,6 +8,8 @@ from vitaminchess.core.ChessEngine import GameState
 from vitaminchess.engines import search
 
 print(json.dumps({"search_file": search.__file__}), flush=True)
+#its strongest engine, the one its app plays with: fast since v2.8, alphabeta before that
+engine = "fast" if "fast" in search.ENGINES else "alphabeta"
 state, startFen, played = None, None, []
 for line in sys.stdin:
     request = json.loads(line)
@@ -20,7 +22,7 @@ for line in sys.stdin:
     options = {name: request[name] for name in ("depth", "time_ms", "seed")}
     if "heuristics" in request:
         options["heuristics"] = frozenset(request["heuristics"])
-    result = search.choose_move(state, search.SearchLimits(**options))
+    result = search.choose_move(state, search.SearchLimits(**options), engine)
     print(json.dumps({"move": result.move.getChessNotation(), "score": result.score, "depth": result.depth,
                       "nodes": result.nodes, "cutoffs": result.cutoffs, "time_ms": result.time_ms,
                       "qnodes": getattr(result, "qnodes", 0)}), flush=True)
