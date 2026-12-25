@@ -8,11 +8,15 @@ from vitaminchess.core.ChessEngine import GameState
 from vitaminchess.engines import search
 
 print(json.dumps({"search_file": search.__file__}), flush=True)
+state, startFen, played = None, None, []
 for line in sys.stdin:
     request = json.loads(line)
-    state = GameState(request["fen"])
-    for notation in request["moves"]:
+    #the same GameState for the whole game: the fast engine remembers what it searched before as long as it exists
+    if state is None or request["fen"] != startFen or request["moves"][:len(played)] != played:
+        startFen, played, state = request["fen"], [], GameState(request["fen"])
+    for notation in request["moves"][len(played):]:
         state.makeMove(next(move for move in state.getValidMoves() if move.getChessNotation() == notation))
+    played = request["moves"]
     options = {name: request[name] for name in ("depth", "time_ms", "seed")}
     if "heuristics" in request:
         options["heuristics"] = frozenset(request["heuristics"])

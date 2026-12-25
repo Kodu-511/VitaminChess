@@ -6,6 +6,7 @@ import time
 from dataclasses import dataclass
 from typing import Optional
 
+from vitaminchess.engines.fast import think
 from vitaminchess.engines.ordering import MoveOrderer
 from vitaminchess.engines.table import EXACT, LOWER, MATE_RANGE, UPPER, PositionTable
 from vitaminchess.eval.evaluation import CHECKMATE, STALEMATE, chosen_weights, evaluate
@@ -413,7 +414,35 @@ class AlphaBetaEngine(TreeSearchEngine):
         return self.quiesce(state, moves, inCheck, ply, alpha, beta, stats)
 
 
-ENGINES = {engine.name: engine for engine in (RandomEngine(), MinimaxEngine(), AlphaBetaEngine())}
+'''
+The strongest engine: fast.py behind the same interface as the others
+'''
+class FastEngine(Engine):
+    name = "fast"
+
+    def choose_move(self, state, limits=None):
+        limits = limits or SearchLimits()
+        start = time.perf_counter()
+        moves = {}
+        for move in state.getValidMoves():
+            if move.promotionChoice == "Q": #it never picks another piece
+                moves[(move.startRow * 8 + move.startCol) << 6 | move.endRow * 8 + move.endCol] = move
+        if not moves: #checkmated or stalemated: nothing to search
+            score = mateScore(0) if state.checkMate else STALEMATE
+            return SearchResult(None, score, 0, 1, 0, (time.perf_counter() - start) * 1000)
+        order = list(moves)
+        if limits.seed is not None:
+            random.Random(limits.seed).shuffle(order)
+        limited = limits.time_ms is not None or limits.nodes is not None
+        found = think(state, order, limits.heuristics, limits.depth if limited else max(1, limits.depth or 1),
+                      None if limits.time_ms is None else start + limits.time_ms / 1000, limits.nodes)
+        best, score, depth, nodes, captureNodes, cutoffs = found
+        state.getValidMoves() #restore the mate and draw flags
+        return SearchResult(moves[best], score, depth, nodes + captureNodes, cutoffs, (time.perf_counter() - start) * 1000,
+                            captureNodes)
+
+
+ENGINES = {engine.name: engine for engine in (RandomEngine(), MinimaxEngine(), AlphaBetaEngine(), FastEngine())}
 
 
 def get_engine(name):
