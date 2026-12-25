@@ -1,4 +1,8 @@
-#Mobility and king safety. Both look at the squares each piece attacks, so they share one scan of the board.
+#Mobility and king safety: lookup tables and scores. Both look at the squares each piece attacks, so evaluation.py goes
+#through the pieces once for the two of them.
+from functools import lru_cache
+
+from vitaminchess.eval.pawns import squaresOf
 from vitaminchess.eval.weights import HANDWRITTEN
 
 STRAIGHT = ((1, 0), (-1, 0), (0, 1), (0, -1))
@@ -29,41 +33,42 @@ LINES = buildLines()
 
 
 '''
-(middlegame, endgame) score for white minus black.
-pieces holds (square, row, col) for every knight, bishop, rook and queen; kings maps "w" and "b" to their squares.
-Mobility counts the squares a piece can move to, compared with a typical number for that piece. Pins are ignored.
+The squares a rook or bishop on this square attacks, by which of the squares on its lines are taken. A set of squares is
+one whole number with a bit for each square: bit row * 8 + col. Every answer is worked out once and then remembered.
 '''
-def pieceActivity(board, pieces, kings, whitePawns, blackPawns, mobility, kingSafety, weights=HANDWRITTEN):
-    middlegame = endgame = 0
-    attackers = {"w": 0, "b": 0} #how many pieces of this colour reach the squares around the enemy king
-    attackWeight = {"w": 0, "b": 0}
-    for square, row, col in pieces:
-        colour, kind = square
-        kingRow, kingCol = kings["b" if colour == "w" else "w"]
-        reach = 0
-        nearKing = False
-        for ray in LINES[kind, row, col]:
-            for endRow, endCol in ray:
-                target = board[endRow][endCol]
-                if target[0] != colour:
-                    reach += 1
-                    if -1 <= endRow - kingRow <= 1 and -1 <= endCol - kingCol <= 1:
-                        nearKing = True
-                if target != "--":
+class LineAttacks(dict):
+    def __init__(self, kind, row, col):
+        self.lines = [[1 << (r * 8 + c) for r, c in ray] for ray in LINES[kind, row, col]]
+        self.mask = sum(bit for line in self.lines for bit in line[:-1]) #the last square of a line blocks nothing
+
+    def __missing__(self, taken):
+        attacks = 0
+        for line in self.lines:
+            for bit in line:
+                attacks |= bit
+                if taken & bit:
                     break
-        if mobility:
-            sign = 1 if colour == "w" else -1
-            extra = sign * (reach - weights.typical[kind])
-            middlegame += extra * weights.mobilityMiddlegame[kind]
-            endgame += extra * weights.mobilityEndgame[kind]
-        if nearKing:
-            attackers[colour] += 1
-            attackWeight[colour] += weights.attackers[kind]
-    if kingSafety: #only matters while there are pieces left to attack with, so it has no endgame part
-        middlegame += (attackScore(attackers["w"], attackWeight["w"], weights)
-                       - attackScore(attackers["b"], attackWeight["b"], weights))
-        middlegame += shieldScore(kings["w"], whitePawns, -1, weights) - shieldScore(kings["b"], blackPawns, 1, weights)
-    return middlegame, endgame
+        self[taken] = attacks
+        return attacks
+
+
+ROOK = [LineAttacks("R", square // 8, square % 8) for square in range(64)]
+BISHOP = [LineAttacks("B", square // 8, square % 8) for square in range(64)]
+KNIGHT_SQUARES = [sum(1 << (r * 8 + c) for ray in LINES["N", square // 8, square % 8] for r, c in ray)
+                  for square in range(64)]
+#the king's square and the ones around it
+KING_ZONE = [sum(1 << (r * 8 + c) for r in range(8) for c in range(8)
+                 if abs(r - square // 8) <= 1 and abs(c - square % 8) <= 1) for square in range(64)]
+
+
+'''
+(mask, attacks, mask, attacks): what a piece on this square attacks is the two attacks together, each looked up with
+the taken squares under its mask. A knight has no lines, so its mask is empty.
+'''
+def attackTables(kind, square):
+    straight = (ROOK[square].mask, ROOK[square]) if kind in "RQ" else (0, {0: 0})
+    diagonal = (BISHOP[square].mask, BISHOP[square]) if kind in "BQ" else (0, {0: 0})
+    return (0, {0: KNIGHT_SQUARES[square]}) + diagonal if kind == "N" else straight + diagonal
 
 
 '''
@@ -87,3 +92,11 @@ def shieldScore(king, pawns, forward, weights=HANDWRITTEN):
             if not ahead:
                 score += weights.openFile
     return score
+
+
+'''
+The same for pawns given as a set of squares. The king and its pawns rarely move, so the results are remembered.
+'''
+@lru_cache(maxsize=50000)
+def shieldOf(kingSquare, pawns, forward, weights):
+    return shieldScore((kingSquare // 8, kingSquare % 8), squaresOf(pawns), forward, weights)

@@ -6,15 +6,30 @@ from vitaminchess.eval.weights import HANDWRITTEN
 
 '''
 Score of white's pawns minus black's. Each argument is a tuple of (row, col) squares.
-Most moves leave the pawns alone, so the results are remembered.
 '''
-@lru_cache(maxsize=50000)
 def pawnStructure(whitePawns, blackPawns, weights=HANDWRITTEN):
     white = sidePawns(whitePawns, blackPawns, weights)
     #turning the board round makes black's pawns move up it, like white's
     black = sidePawns([(7 - row, col) for row, col in blackPawns], [(7 - row, col) for row, col in whitePawns],
                       weights)
     return white[0] - black[0], white[1] - black[1]
+
+
+'''
+The (row, col) squares of a set of squares, which is one number with bit row * 8 + col on for each of them
+'''
+def squaresOf(bits):
+    return tuple((square // 8, square % 8) for square in range(64) if bits >> square & 1)
+
+
+'''
+The score of a pawn position, packed like the tables in evaluation.py: the middlegame part plus the endgame part << 24.
+Most moves leave the pawns alone, so the results are remembered.
+'''
+@lru_cache(maxsize=50000)
+def packedPawns(whitePawns, blackPawns, weights):
+    middlegame, endgame = pawnStructure(squaresOf(whitePawns), squaresOf(blackPawns), weights)
+    return middlegame + (endgame << 24)
 
 
 '''

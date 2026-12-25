@@ -9,6 +9,7 @@ from pathlib import Path
 
 if __package__ in (None, ""): #run as a script: make the vitaminchess package importable
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from vitaminchess.arena.full_speed import keep_full_speed
 from vitaminchess.core.ChessEngine import GameState
 from vitaminchess.engines.search import ENGINES, SearchLimits, get_engine
 from vitaminchess.heuristics import DEFAULT_HEURISTICS, describe_heuristics, parse_heuristics
@@ -91,6 +92,7 @@ def main(argv=None):
     parser.add_argument("--out", default=None, help="output CSV (default: bench/results/benchmark-<time>.csv)")
     args = parser.parse_args(argv)
 
+    keep_full_speed()
     engines = [name.strip() for name in args.engines.split(",") if name.strip()]
     for name in engines:
         get_engine(name) #fail early on a typo

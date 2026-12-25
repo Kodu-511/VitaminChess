@@ -6,6 +6,7 @@ import subprocess
 import time
 from pathlib import Path
 
+from vitaminchess.arena.full_speed import keep_full_speed
 from vitaminchess.engines.search import Engine, SearchLimits, SearchResult
 
 STOCKFISH = "stockfish:" #player names look like stockfish:1320
@@ -34,6 +35,7 @@ class StockfishPlayer(Engine):
         self.options = {} #option name -> the line that describes it
         self.process = subprocess.Popen(command or find_stockfish(), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                         text=True, bufsize=1)
+        keep_full_speed(self.process)
         try:
             self.send("uci")
             for line in self.readUntil("uciok"):

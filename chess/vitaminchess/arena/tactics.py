@@ -13,6 +13,7 @@ from pathlib import Path
 
 if __package__ in (None, ""): #run as a script: make the vitaminchess package importable
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from vitaminchess.arena.full_speed import keep_full_speed
 from vitaminchess.core.ChessEngine import GameState
 from vitaminchess.engines.search import ENGINES, SearchLimits, get_engine
 from vitaminchess.heuristics import describe_heuristics, parse_heuristics
@@ -129,7 +130,7 @@ One row for every puzzle, for each (engine name, limits) pair
 def run_tactics(puzzles, players, jobs=1):
     schedule = [(puzzle, name, limits) for name, limits in players for puzzle in puzzles]
     if jobs > 1:
-        with multiprocessing.Pool(jobs) as pool:
+        with multiprocessing.Pool(jobs, keep_full_speed) as pool:
             return pool.map(solve_scheduled, schedule, chunksize=1)
     return list(map(solve_scheduled, schedule))
 
@@ -162,6 +163,7 @@ def main(argv=None):
         print("wrote", len(build_set(args.build, args.puzzles)), "puzzles to", args.puzzles)
         return
 
+    keep_full_speed()
     puzzles = load_puzzles(args.puzzles)
     seed = None if args.seed == -1 else args.seed
     players = [(args.engine, SearchLimits(args.depth, args.time_ms, seed, parse_heuristics(text)))
