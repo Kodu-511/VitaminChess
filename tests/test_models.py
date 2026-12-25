@@ -8,6 +8,7 @@ from vitaminchess.learning import linear, pairs
 from vitaminchess.learning.compare import Split, measure, mover_rows, search_pairs, to_centipawns
 from vitaminchess.learning.features import extract, to_vector
 from vitaminchess.learning.scored_positions import SLOPE
+from vitaminchess.learning.trees import Trees, columns, train_boosted, train_forest
 
 
 def turned(board):
@@ -86,5 +87,44 @@ def test_pair_fit_learns_what_single_pieces_cannot_say():
     target = np.array([0.6, 0.4, 0.4, 0.6] * 500)
     data = pairs.Pairs(fens)
     weights, _, history = pairs.fit(data, np.zeros(2000), target, 1e-10, lambda w: float(
-        ((linear.expected(data.score(w)) - target) ** 2).mean()), epochs=1000)
+        ((linear.expected(data.score(w)) - target) ** 2).mean()), epochs=100, step=10.0)
     assert history[-1] < 0.001 < ((target - target.mean()) ** 2).mean()
+
+
+def test_tree_columns_hold_the_material():
+    boards = random_boards(20)
+    x = columns(make_split(boards), np.arange(20))
+    for row, board in zip(x, boards):
+        pieces = [square for line in board for square in line]
+        assert [int(v) for v in row[-6:-1]] == [pieces.count("w" + kind) - pieces.count("b" + kind) for kind in "pNBRQ"]
+    assert (x[:, -1] == np.arange(20)).all()
+
+
+def test_tree_walk_by_hand():
+    #is column 2 at most 0.5? yes: 0.25; no: is column 0 at most 1? yes: 0.5, no: 1
+    trees = Trees.join([(np.array([2, -1, 0, -1, -1]), np.array([0.5, 0, 1, 0, 0]), np.array([1, 0, 3, 0, 0]),
+                         np.array([2, 0, 4, 0, 0]), np.array([0, 0.25, 0, 0.5, 1]))] * 2, 0.1)
+    x = np.array([[5, 0, 0], [1, 0, 1], [2, 0, 1]], np.float32)
+    assert trees.predict(x) == pytest.approx([0.6, 1.1, 2.1])
+
+
+@pytest.mark.parametrize("model", ["forest", "boosted"])
+def test_saved_trees_answer_like_scikit_learn(model, tmp_path, monkeypatch):
+    ensemble = pytest.importorskip("sklearn.ensemble")
+    name, train, settings = {
+        "forest": ("RandomForestRegressor", train_forest, {"n_estimators": 5, "min_samples_leaf": 3}),
+        "boosted": ("HistGradientBoostingRegressor", train_boosted, {"max_iter": 20, "max_leaf_nodes": 8})}[model]
+    fitted = []
+
+    class Kept(getattr(ensemble, name)):
+        def fit(self, *args, **kwargs):
+            fitted.append(super().fit(*args, **kwargs))
+            return fitted[-1]
+
+    monkeypatch.setattr(ensemble, name, Kept)
+    rng = np.random.default_rng(1)
+    x = rng.integers(-3, 4, (600, 6)).astype(np.float32)
+    target = 1 / (1 + np.exp(-x[:, 0] * x[:, 1] + x[:, 2]))
+    trees = train(x, target, settings, (x[:100], target[:100]))
+    trees.save(tmp_path / "trees.npz")
+    assert Trees.load(tmp_path / "trees.npz").predict(x) == pytest.approx(fitted[0].predict(x), abs=1e-6)
