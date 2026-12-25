@@ -2,6 +2,18 @@
 
 Older v2.x.x versions, newest first. The latest version is in the [README](README.md#v2xx-latest).
 
+## v2.5.1 to v2.5.6
+
+- Every search now stops on time. Before, a 300 ms move could take seconds
+- The search runs 4 to 5 times faster on its own, with the same moves and scores as before
+- The engine remembers positions it has already searched, and spends less time on weak moves
+- At 300 ms per move it finishes 3 to 4 half-moves instead of 2, and about 5 at one second
+- Beat v2.4.2 with 166 wins, 27 draws and 7 losses at 300 ms per move
+- Solves 343 of 500 Lichess puzzles at 300 ms per move, up from 281 in v2.4
+- Matches can stop early once the result is clear (`--sprt`), and older versions can play as opponents (`version:v2.3.3`)
+- Definitions and measurements are in [docs/heuristics.md](docs/heuristics.md#search-heuristics-v25), and all games are in [bench/logs/v2.5](bench/logs/v2.5)
+- Rating: 1553 on Stockfish's scale from 500 games, probably too low because Windows was slowing the engine down
+
 ## v2.4.2
 
 - The [experimental report](docs/report.md) is finished

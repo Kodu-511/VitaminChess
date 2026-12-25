@@ -192,3 +192,43 @@ The numbers are in [`bench/learning/test.json`](../bench/learning/test.json), an
 
 [`player_games.py`](../chess/vitaminchess/learning/player_games.py) can also test the weights on the public games of any
 chess.com player. Those games are never used for training and stay out of the repository.
+
+## Better training data (v2.6.3)
+
+The v2.3 data had two weak points: every position was quiet and came from a game, and its label was only who won in the end.
+The new data has positions the engine really scores, and each has a Stockfish score. Training on it belongs to v2.7.
+
+From each of the same 84,523 games, with the same split by game:
+
+- **2 positions from the game**, at random moves after the first 12 plies. They also keep the result of the game.
+- **4 positions from 2 searches.** The engine searches another random position of the game to depth 3, and 2 of the positions it
+  scores on the way are kept, each equally likely. They have no game result, because nobody played those lines.
+
+Stockfish 19 scores every position with 20,000 nodes, in centipawns for white. On 360 positions, that differed from 1,000,000 nodes
+by a median of 40 centipawns, or 0.019 in the expected result on average.
+
+| Split | Games | Positions | From games | From searches | Quiet | Forced mates |
+|---|---|---|---|---|---|---|
+| Train | 67,396 | 403,864 | 134,422 | 269,442 | 201,221 | 17,409 |
+| Validation | 8,669 | 51,914 | 17,251 | 34,663 | 25,827 | 2,274 |
+| Test | 8,458 | 50,646 | 16,832 | 33,814 | 25,320 | 2,162 |
+
+- No game and no board is in two splits. The test split has to be asked for with `final=True`.
+- `quiet` marks the positions where no capture or promotion changes the engine's own score. The others are kept, because the search
+  scores them too, but part of their value is in the next move, which an evaluation cannot see.
+- Against real results in the validation split, the usual slope of 0.0048 is too steep for Stockfish's scores: positions it scores
+  between +100 and +400 were worth 0.69 to white, not 0.73.
+- Before using it to compare with the v2.3 weights: 169 of its test boards were also in the v2.3 training file, from other games.
+
+A first linear fit on the quiet training positions, only to check that the data can be learned from, had a mean error of 194
+centipawns on the quiet validation positions. The handwritten weights had 221.
+
+[`scored_positions.py`](../chess/vitaminchess/learning/scored_positions.py) loads a split as arrays for any model: 406 features, the
+phase, whose move it is, the score, the expected result and the game result. Rebuild the data (about 2 hours, needs Stockfish):
+
+```bash
+python chess/vitaminchess/learning/scored_dataset.py
+```
+
+The files go to `data/v2.6`, which is not in git. Counts, settings and checksums are in
+[`bench/learning/scored_dataset.json`](../bench/learning/scored_dataset.json).
