@@ -4,7 +4,7 @@ np = pytest.importorskip("numpy")
 
 from test_evaluation import random_boards
 from vitaminchess.eval.weights import WEIGHTS
-from vitaminchess.learning import linear
+from vitaminchess.learning import linear, pairs
 from vitaminchess.learning.compare import Split, measure, mover_rows, search_pairs, to_centipawns
 from vitaminchess.learning.features import extract, to_vector
 from vitaminchess.learning.scored_positions import SLOPE
@@ -62,3 +62,29 @@ def test_fit_finds_the_weights_behind_the_scores(model):
     vector = linear.fit(data, linear.LOSSES[model], 1e-9)
     assert np.abs(linear.score(data, vector) - scores).mean() < before / 5
     assert vector[linear.TEMPO] == pytest.approx(25, abs=5)
+
+
+def test_piece_pairs_see_the_side_to_move():
+    white = pairs.pieces_of("4k3/8/8/3p4/8/5N2/8/4K3 w - - 0 1")
+    black = pairs.pieces_of("4k3/8/5n2/8/3P4/8/8/4K3 b - - 0 1") #the same with the colours swapped
+    assert white == black
+    assert white == [64 + 5 * 8 + 5, 5 * 64 + 7 * 8 + 4, 384 + 4 * 8 + 3, 384 + 5 * 64 + 7 * 8 + 4]
+
+
+def test_pair_score_is_the_sum_over_all_pairs():
+    fens = ["4k3/8/8/3p4/8/5N2/8/4K3 w - - 0 1", "8/8/8/8/8/8/8/K1k5 b - - 0 1"]
+    weights = np.random.default_rng(1).normal(size=pairs.WEIGHTS)
+    for fen, found in zip(fens, pairs.Pairs(fens).score(weights)):
+        places = pairs.pieces_of(fen)
+        assert found == pytest.approx(sum(weights[a * pairs.PLACES + b] for i, a in enumerate(places)
+                                          for b in places[i + 1:]))
+
+
+def test_pair_fit_learns_what_single_pieces_cannot_say():
+    """A knight and a bishop are good together and bad apart: no sum of single pieces can say that"""
+    fens = ["4k3/8/8/8/8/8/8/%sK3 w - - 0 1" % pieces for pieces in ("NB2", "N3", "1B2", "4")] * 500
+    target = np.array([0.6, 0.4, 0.4, 0.6] * 500)
+    data = pairs.Pairs(fens)
+    weights, _, history = pairs.fit(data, np.zeros(2000), target, 1e-10, lambda w: float(
+        ((linear.expected(data.score(w)) - target) ** 2).mean()), epochs=1000)
+    assert history[-1] < 0.001 < ((target - target.mean()) ** 2).mean()
