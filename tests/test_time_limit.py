@@ -51,3 +51,10 @@ def test_a_limit_too_short_for_depth_1_still_gives_a_sensible_move(clock):
     assert result.depth == 0 and abs(result.score) < CHECKMATE
     assert result.move in gs.getValidMoves()
     assert gs.getFen() == KIWIPETE and not gs.moveLog
+
+
+def test_a_node_limit_stops_the_search_at_the_same_place_every_time():
+    limits = SearchLimits(depth=None, nodes=500)
+    first, second = (choose_move(GameState(KIWIPETE), limits) for _ in range(2))
+    assert first.nodes == second.nodes == 501
+    assert (first.move, first.score, first.depth) == (second.move, second.score, second.depth)

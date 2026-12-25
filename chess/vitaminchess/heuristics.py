@@ -1,8 +1,9 @@
 #The on/off switches: the v2.2 heuristics, the v2.5 search heuristics (docs/heuristics.md) and "tuned", which makes the evaluation use the
-#weights learned from games instead of the handwritten ones (docs/learning.md)
+#weights learned from games instead of the handwritten ones (docs/learning.md). "fitted" uses the ones fitted to Stockfish's
+#scores, and wins over "tuned" when both are on.
 #A set of names goes in SearchLimits.heuristics; the command line tools take "all", "none", "default" or a list.
 
-HEURISTICS = ("ordering", "quiescence", "tapered", "pawns", "mobility", "king_safety", "tuned",
+HEURISTICS = ("ordering", "quiescence", "tapered", "pawns", "mobility", "king_safety", "tuned", "fitted",
               "table", "pvs", "null_move", "late_moves", "leaf_pruning")
 DEFAULT_HEURISTICS = frozenset({"ordering", "quiescence", "tapered", "pawns", "table", "pvs",
                                 "null_move", "late_moves", "leaf_pruning"}) #only the ones that won their test match

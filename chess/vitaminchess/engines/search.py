@@ -8,13 +8,12 @@ from typing import Optional
 
 from vitaminchess.engines.ordering import MoveOrderer
 from vitaminchess.engines.table import EXACT, LOWER, MATE_RANGE, UPPER, PositionTable
-from vitaminchess.eval.evaluation import CHECKMATE, STALEMATE, evaluate
-from vitaminchess.eval.weights import WEIGHTS
+from vitaminchess.eval.evaluation import CHECKMATE, STALEMATE, chosen_weights, evaluate
 from vitaminchess.heuristics import DEFAULT_HEURISTICS
 
 MAX_DEPTH = 64 #deepest iterative deepening will go when only a time limit is given
 INFINITY = CHECKMATE + 1 #outside every real score
-MATERIAL = WEIGHTS["material"]
+UNLIMITED = float("inf")
 NULL_MOVE_DEPTH = 3 #null move and late move reductions need at least this much depth left
 NULL_MOVE_REDUCTION = 2
 FULL_DEPTH_MOVES = 3 #moves searched at full depth before the reductions start
@@ -28,6 +27,7 @@ class SearchLimits:
     time_ms: Optional[int] = None #time limit; when set, iterative deepening runs depth 1, 2, ... until it runs out
     seed: Optional[int] = None #shuffles the root moves (or the random engine's pick) reproducibly; None = no shuffle
     heuristics: frozenset = DEFAULT_HEURISTICS #names of the heuristics that are switched on
+    nodes: Optional[int] = None #most positions to visit; like time_ms, but the same on every computer and at any speed
 
 
 @dataclass
@@ -49,7 +49,7 @@ class SearchTimeout(Exception):
 Counters and clock for one call to choose_move
 '''
 class SearchStats:
-    def __init__(self, heuristics=DEFAULT_HEURISTICS):
+    def __init__(self, heuristics=DEFAULT_HEURISTICS, nodes=None):
         self.nodes = 0
         self.qnodes = 0
         self.cutoffs = 0
@@ -63,12 +63,22 @@ class SearchStats:
         self.leafPruning = "leaf_pruning" in heuristics
         self.rootBest = None #(move, score) of the best root move so far in the current iteration
         self.deadline = None #perf_counter() value after which the search gives up
+        self.mostNodes = UNLIMITED if nodes is None else nodes #the same as a number of positions
+        weights = chosen_weights(heuristics)
+        self.material = weights.material
+        self.tempo = weights.tempo if "tapered" in heuristics else 0
 
     def visit(self):
         self.nodes += 1
         #a look at the clock costs far less than a node, so every node checks it
         if self.deadline is not None and time.perf_counter() > self.deadline:
             raise SearchTimeout
+        if self.nodes > self.mostNodes:
+            raise SearchTimeout
+
+    #the static score for the side to move
+    def staticScore(self, state):
+        return sideToMoveSign(state) * evaluate(state.board, self.heuristics) + self.tempo
 
     '''
     The moves in the order to search them: the one the table remembers first, then as the orderer sorts them
@@ -123,7 +133,7 @@ class TreeSearchEngine(Engine):
     def choose_move(self, state, limits=None):
         limits = limits or SearchLimits()
         start = time.perf_counter()
-        stats = SearchStats(limits.heuristics)
+        stats = SearchStats(limits.heuristics, limits.nodes)
         rootMoves = state.getValidMoves()
         if limits.seed is not None:
             random.Random(limits.seed).shuffle(rootMoves)
@@ -132,12 +142,12 @@ class TreeSearchEngine(Engine):
             score = mateScore(0) if state.checkMate else STALEMATE
             return SearchResult(None, score, 0, 1, 0, (time.perf_counter() - start) * 1000)
 
-        if limits.time_ms is None:
+        if limits.time_ms is None and limits.nodes is None:
             depths = [max(1, limits.depth or 1)]
             deadline = None
         else:
             depths = range(1, (limits.depth or MAX_DEPTH) + 1)
-            deadline = start + limits.time_ms / 1000
+            deadline = start + limits.time_ms / 1000 if limits.time_ms is not None else None
 
         best = None #(move, score, depth) of the deepest finished iteration
         rootPly = len(state.moveLog)
@@ -296,7 +306,7 @@ class AlphaBetaEngine(TreeSearchEngine):
             return STALEMATE
         if depth == 0:
             if not stats.quiescence:
-                return sideToMoveSign(state) * evaluate(state.board, stats.heuristics)
+                return stats.staticScore(state)
             score = self.quiesce(state, moves, state.InCheck(), ply, alpha, beta, stats)
             if table is not None:
                 table.store(key, 0, ply, score, LOWER if score >= beta else EXACT if score > alpha else UPPER, None)
@@ -343,7 +353,7 @@ class AlphaBetaEngine(TreeSearchEngine):
     a real move will do at least as well. Not true with only king and pawns, where having to move can lose the game.
     '''
     def passingIsEnough(self, state, depth, ply, beta, stats):
-        if sideToMoveSign(state) * evaluate(state.board, stats.heuristics) < beta or not state.hasPieces() \
+        if stats.staticScore(state) < beta or not state.hasPieces() \
                 or state.getDrawReason():
             return False
         state.makeNullMove()
@@ -361,7 +371,7 @@ class AlphaBetaEngine(TreeSearchEngine):
     def quiesce(self, state, moves, inCheck, ply, alpha, beta, stats):
         best = -INFINITY
         if not inCheck:
-            best = sideToMoveSign(state) * evaluate(state.board, stats.heuristics)
+            best = stats.staticScore(state)
             if best >= beta:
                 stats.cutoffs += 1
                 return best
@@ -372,7 +382,7 @@ class AlphaBetaEngine(TreeSearchEngine):
         skipHopeless = stats.leafPruning and not inCheck and alpha > -MATE_RANGE
         for move in stats.arrange(moves, ply):
             if skipHopeless and not move.isPawnPromote:
-                most = static + MATERIAL[move.pieceCaptured[1]] + LEAF_MARGIN
+                most = static + stats.material[move.pieceCaptured[1]] + LEAF_MARGIN
                 if most <= alpha:
                     best = max(best, most)
                     continue
