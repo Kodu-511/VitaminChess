@@ -1,0 +1,87 @@
+{
+  "logistic": {
+    "chosen": {
+      "strength": 1e-11
+    },
+    "slope": 0.0048,
+    "tempo": 36.3,
+    "seconds": 45.8,
+    "validation": {
+      "squared_error": 0.02011,
+      "squared_error_games": 0.02294,
+      "squared_error_searches": 0.01806,
+      "cross_entropy": 0.43407,
+      "centipawn_error": 186.54235,
+      "right_order": 0.87973,
+      "winner_picked": 0.67787
+    },
+    "runs": [
+      {
+        "strength": 1e-11,
+        "seconds": 45.8,
+        "train_squared_error": 0.0194,
+        "validation_squared_error": 0.02011
+      },
+      {
+        "strength": 1e-10,
+        "seconds": 45.6,
+        "train_squared_error": 0.01941,
+        "validation_squared_error": 0.02011
+      },
+      {
+        "strength": 1e-09,
+        "seconds": 65.9,
+        "train_squared_error": 0.01951,
+        "validation_squared_error": 0.02015
+      },
+      {
+        "strength": 1e-08,
+        "seconds": 37.3,
+        "train_squared_error": 0.02008,
+        "validation_squared_error": 0.02059
+      },
+      {
+        "strength": 1e-07,
+        "seconds": 65.7,
+        "train_squared_error": 0.02176,
+        "validation_squared_error": 0.02215
+      }
+    ]
+  },
+  "engine default": {
+    "slope": 0.00665449840725318,
+    "validation": {
+      "squared_error": 0.02629,
+      "squared_error_games": 0.02945,
+      "squared_error_searches": 0.02399,
+      "cross_entropy": 0.45022,
+      "centipawn_error": 206.61004,
+      "right_order": 0.86848,
+      "winner_picked": 0.6692
+    }
+  },
+  "handwritten": {
+    "slope": 0.006589582164958646,
+    "validation": {
+      "squared_error": 0.02518,
+      "squared_error_games": 0.02808,
+      "squared_error_searches": 0.02308,
+      "cross_entropy": 0.44698,
+      "centipawn_error": 203.3846,
+      "right_order": 0.87291,
+      "winner_picked": 0.67407
+    }
+  },
+  "tuned on game results": {
+    "slope": 0.006237689725354444,
+    "validation": {
+      "squared_error": 0.02318,
+      "squared_error_games": 0.02565,
+      "squared_error_searches": 0.02139,
+      "cross_entropy": 0.44178,
+      "centipawn_error": 199.96566,
+      "right_order": 0.87871,
+      "winner_picked": 0.68489
+    }
+  }
+}
