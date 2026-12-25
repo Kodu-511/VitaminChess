@@ -1,6 +1,6 @@
 # Release notes
 
-Older v2.x.x versions, newest first. The latest version is in the [README](README.md#v2xx-latest).
+Older v2.x.x versions, newest first. The latest version is in the [README](README.md#v2xx-latest). The whole series is summed up in the [2.x notes](V2_NOTES.md).
 
 ## v2.8.1 to v2.8.4
 
