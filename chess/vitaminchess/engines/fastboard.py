@@ -96,10 +96,10 @@ class FastBoard:
             square = row * 8 + col
             if PAWN_HITS[side ^ 8][square] & self.sets[side + 1]:
                 flags |= square << 4
-        shape = evaluator.shape(self.sets, self.kings)
+        shape = evaluator.shape(self.sets, self.kings, self.pieces)
         #everything about the position that push() hands on: key, score, phase, flags, half moves since a capture or pawn
         #move, and the shape. flags is the castling rights, plus the en passant square << 4 when a pawn can take there.
-        self.start = (self.key(side, flags), evaluator.total(self.pieces, shape),
+        self.start = (self.key(side, flags), evaluator.total(self.sets, self.pieces, shape),
                       sum(PHASE[piece] for piece in self.pieces), flags, state.halfmoveClock, shape)
         self.side = side
 
@@ -199,9 +199,9 @@ class FastBoard:
                 key ^= PIECE_KEYS[rook << 6 | rookFrom] ^ PIECE_KEYS[rook << 6 | rookTo]
                 score += table[rook << 6 | rookTo] - table[rook << 6 | rookFrom]
         if kind in self.evaluator.shaping or captured & 7 == 1:
-            newShape = self.evaluator.shape(sets, self.kings)
+            newShape = self.evaluator.shape(sets, self.kings, pieces, shape)
             if newShape[1] is not table: #other tables: everything counts differently
-                score = self.evaluator.total(pieces, newShape)
+                score = self.evaluator.total(sets, pieces, newShape)
             shape = newShape
         return captured, key, score, phase, newFlags, quietMoves, shape
 

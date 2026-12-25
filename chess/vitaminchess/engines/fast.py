@@ -2,7 +2,7 @@
 #deeper in the same time. It is still plain Python and one thread.
 #Differences from alphabeta: it gives up on hopeless quiet moves near the leaves, looks one move further when in check, does
 #not follow checks in the quiescence search, always promotes to a queen, and remembers positions from one move of a game to
-#the next. Of the switches, it only listens to the ones for the evaluation: pawns, tuned and fitted.
+#the next. Of the switches, it only listens to the ones for the evaluation: pawns, tuned, fitted and shapes.
 import math
 import random
 import time
@@ -10,7 +10,7 @@ import weakref
 
 from vitaminchess.engines.fastboard import (KING_TAKEN, LAST_ROWS, PASSANT, PASSANT_KEYS, PHASE, QUEEN_REACH, TURN_KEY,
                                             FastBoard)
-from vitaminchess.engines.fasteval import evaluator_for
+from vitaminchess.engines.fasteval import ALL, HALF, MIXED, SHIFT, evaluator_for
 
 CHECKMATE = 100000
 INFINITY = CHECKMATE + 1
@@ -155,10 +155,10 @@ class Search:
         skipQuiet = False
         if narrow and not inCheck and -MATE_RANGE < alpha and beta < MATE_RANGE:
             packed = score + shape[0]
-            middlegame = (packed + 0x8000 & 0xFFFF) - 0x8000
+            middlegame = (packed + HALF & ALL) - HALF
             part = phase if phase < 24 else 24
-            static = middlegame * part + (packed - middlegame >> 16) * (24 - part)
-            static = (-static if side else static) // 24 + self.evaluator.tempo
+            static = middlegame * part + (packed - middlegame >> SHIFT) * (24 - part)
+            static = (-static if side else static) // MIXED + self.evaluator.tempo
             hasPieces = sets[side] != sets[side | 1] | sets[side | 6]
             if depth < 6 and static - GIVE_UP_ABOVE[depth] >= beta and hasPieces:
                 return static
@@ -306,10 +306,10 @@ class Search:
     def captures_only(self, alpha, beta, side, score, phase, shape):
         self.captureNodes += 1
         packed = score + shape[0]
-        middlegame = (packed + 0x8000 & 0xFFFF) - 0x8000
+        middlegame = (packed + HALF & ALL) - HALF
         part = phase if phase < 24 else 24
-        static = middlegame * part + (packed - middlegame >> 16) * (24 - part)
-        static = (-static if side else static) // 24 + self.evaluator.tempo
+        static = middlegame * part + (packed - middlegame >> SHIFT) * (24 - part)
+        static = (-static if side else static) // MIXED + self.evaluator.tempo
         if static >= beta:
             return static
         board = self.board
