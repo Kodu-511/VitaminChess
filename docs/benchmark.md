@@ -1,7 +1,7 @@
 # The fixed benchmark
 
 v2.9 is the last version with classic search and machine learning. This page fixes the test it was rated with, so that later
-versions can be compared with it. It was written and committed before the v2.9 matches were played.
+versions can be compared with it. The settings were committed before the v2.9 matches were played, and the results were added after.
 
 ## What is frozen
 
@@ -33,6 +33,21 @@ versions can be compared with it. It was written and committed before the v2.9 m
 
 These are the v2.8 settings with 200 games per level and not 50.
 
+## The numbers to compare with
+
+| Test | v2.9 |
+|---|---|
+| **Rating, all seven levels** | **2120 (2088 to 2154)** |
+| Rating, levels 1320 to 2100 | 2010 (1978 to 2041) |
+| Score against 1320, 1500, 1700, 1900, 2100, 2300, 2500 | 96.0, 92.0, 77.5, 64.0, 52.0, 42.0, 31.8% |
+| Against the frozen engine | 68 wins, 65 draws, 67 losses: +2 ± 40 |
+| Puzzles | 412 at 300 ms, 360 at 100 ms |
+| Mean depth | 6.49 at 300 ms, 8.40 at 1000 ms |
+| Positions per second | 77,272 at 300 ms, 76,197 at 1000 ms |
+
+The levels do not agree well with each other ([report](report.md#412-the-final-rating-v29)), so compare the scores at each level too,
+and not only the rating.
+
 ## Rules for comparing
 
 1. **Compare the same levels only.** The rating changes with the levels that are used. v2.8 measured 2173 on all seven levels and
@@ -44,7 +59,7 @@ These are the v2.8 settings with 200 games per level and not 50.
 4. **Check the time used.** Both players should average 270 to 305 ms per move. If not, the run does not count.
 5. **Do not stop early,** and do not add games after seeing the result.
 
-The match of v2.9 against the frozen engine is the same engine on both sides. It should end near 50%, which tests the match runner itself.
+The match of v2.9 against the frozen engine is the same engine on both sides. It ended at 50.2%, which shows that the match runner treats both sides alike.
 
 ## Run it
 
