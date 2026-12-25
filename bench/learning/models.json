@@ -267,5 +267,56 @@
         ]
       }
     ]
+  },
+  "forest": {
+    "chosen": {
+      "min_samples_leaf": 3,
+      "max_features": 0.5,
+      "n_estimators": 100,
+      "trees": 100,
+      "nodes": 7012788
+    },
+    "seconds": 156.2,
+    "validation": {
+      "squared_error": 0.0215,
+      "squared_error_games": 0.02449,
+      "squared_error_searches": 0.01933,
+      "cross_entropy": 0.43482,
+      "centipawn_error": 170.21522,
+      "right_order": 0.85179,
+      "winner_picked": 0.67173
+    },
+    "runs": [
+      {
+        "min_samples_leaf": 10,
+        "max_features": 0.5,
+        "n_estimators": 100,
+        "trees": 100,
+        "nodes": 1914134,
+        "seconds": 145.9,
+        "train_squared_error": 0.01627,
+        "validation_squared_error": 0.0221
+      },
+      {
+        "min_samples_leaf": 3,
+        "max_features": 0.5,
+        "n_estimators": 100,
+        "trees": 100,
+        "nodes": 7012788,
+        "seconds": 156.2,
+        "train_squared_error": 0.0081,
+        "validation_squared_error": 0.0215
+      },
+      {
+        "min_samples_leaf": 3,
+        "max_features": 1.0,
+        "n_estimators": 100,
+        "trees": 100,
+        "nodes": 7063162,
+        "seconds": 303.3,
+        "train_squared_error": 0.00748,
+        "validation_squared_error": 0.02191
+      }
+    ]
   }
 }

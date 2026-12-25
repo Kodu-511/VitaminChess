@@ -84,7 +84,7 @@ Minimises  cross-entropy + strength / 2 * (weights squared)  with Adam: small st
 of its own for every weight. `base` is the score of the logistic model, which stays as it is. After each round over the
 positions, check(weights) gives the validation error, and the weights of the best round are returned.
 '''
-def fit(pairs, base, target, strength, check, epochs=EPOCHS, seed=1):
+def fit(pairs, base, target, strength, check, epochs=EPOCHS, step=STEP, seed=1):
     rng = np.random.default_rng(seed)
     weights = np.zeros(WEIGHTS, np.float32)
     mean, square = np.zeros(WEIGHTS, np.float32), np.zeros(WEIGHTS, np.float32)
@@ -103,7 +103,7 @@ def fit(pairs, base, target, strength, check, epochs=EPOCHS, seed=1):
             steps += 1
             mean += 0.1 * (gradient - mean)
             square += 0.001 * (gradient * gradient - square)
-            size = STEP * (1 - steps / (total + 1)) #slower towards the end
+            size = step * (1 - steps / (total + 1)) #slower towards the end
             weights -= size * (mean / (1 - 0.9 ** steps)) / (np.sqrt(square / (1 - 0.999 ** steps)) + 1e-9)
         errors.append(check(weights))
         if errors[-1] < best[0]:

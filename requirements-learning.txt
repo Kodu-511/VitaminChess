@@ -1,3 +1,5 @@
 # Only for the learning tools in chess/vitaminchess/learning. The game itself needs just pygame.
 numpy==2.5.5
 zstandard==0.26.0
+# only for training the forest and the boosted trees (learning/trees.py)
+scikit-learn==1.9.1
