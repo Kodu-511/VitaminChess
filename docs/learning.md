@@ -235,8 +235,8 @@ The files go to `data/v2.6`, which is not in git. Counts, settings and checksums
 
 ## Five kinds of models (v2.7)
 
-v2.7 trains five kinds of models on the same positions and compares them. **None of them is in the engine yet**: v2.8 puts
-the best candidates in and tests them in matches.
+v2.7 trains five kinds of models on the same positions and compares them. v2.8 put the
+best candidates in the engine and tested them in matches: see [below](#in-the-engine-v28).
 
 ### The rules
 
@@ -335,3 +335,51 @@ python chess/vitaminchess/learning/final.py --speed
 Settings and validation errors are in [`models.json`](../bench/learning/models.json), test errors in
 [`models_test.json`](../bench/learning/models_test.json) and times in [`models_speed.json`](../bench/learning/models_speed.json).
 The trained models go to `data/v2.7`, which is not in git.
+
+## In the engine (v2.8)
+
+Both candidates went into the new `fast` engine ([heuristics.md](heuristics.md#the-fast-engine-v28)) and both won their matches,
+so this is the first learned evaluation that plays better than the handwritten one.
+
+### The fitted weights (`fitted`, v2.8.1)
+
+The logistic model with fast terms, rounded to whole centipawns, in
+[`weights_fitted.json`](../chess/vitaminchess/eval/weights_fitted.json). Having the move is worth 37 centipawns.
+
+### Pairs with a pawn or a king (`shapes`, v2.8.3)
+
+The v2.7 model has a weight for every pair of pieces. This one only keeps the pairs with a pawn or a king in them. While the
+pawns and kings stay where they are, such a pair is only a number in the table of the other piece. The engine works out one table
+for each arrangement of pawns and kings, remembers it, and updates the score as pieces move.
+
+Two more changes from v2.7: a pair counts the same for both sides, and every pair has a middlegame and an endgame weight.
+
+| Model | Squared error on the validation positions |
+|---|---|
+| Logistic, fast terms | 0.0213 |
+| All pairs, fast terms (v2.7) | 0.0180 |
+| **Pairs with a pawn or a king** | **0.0177** |
+
+It was not measured on the test positions: v2.7 already opened them.
+
+### Matches
+
+300 ms per move, the `fast` engine on both sides. The first two stopped early, which tends to overstate the difference. The last
+one was played in full.
+
+| Match | Wins | Draws | Losses | Elo difference |
+|---|---|---|---|---|
+| `fitted` against the handwritten weights | 45 | 13 | 18 | +129 ± 75 |
+| `shapes` against `fitted` | 67 | 37 | 42 | +60 ± 49 |
+| `shapes` against the handwritten weights | 125 | 30 | 45 | +147 ± 48 |
+
+### Reproduce
+
+```bash
+python chess/vitaminchess/learning/export.py "data/v2.7/logistic, fast terms.npz" chess/vitaminchess/eval/weights_fitted.json
+python chess/vitaminchess/learning/shapes.py --strengths 3e-9 2e-8 --epochs 8 --jobs 2 --out data/v2.8/shapes.npz --engine-file chess/vitaminchess/eval/weights_shapes.bin
+```
+
+Settings and errors are in [`shapes.json`](../bench/learning/shapes.json).
+[`more_positions.py`](../chess/vitaminchess/learning/more_positions.py) can score about 634,000 more training positions with
+Stockfish. It has not been run yet, so no model uses them.

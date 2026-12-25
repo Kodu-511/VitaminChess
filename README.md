@@ -5,7 +5,7 @@
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![pygame](https://img.shields.io/badge/pygame-board-6AA84F?style=for-the-badge)
 ![Course](https://img.shields.io/badge/course-AI--211-A3E635?style=for-the-badge)
-![Version](https://img.shields.io/badge/version-2.6.4-brightgreen?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-2.8.4-brightgreen?style=for-the-badge)
 
 </div>
 
@@ -15,7 +15,7 @@ An AI-based chess engine that was originally a high school hobby project, now tu
 
 The engine started at around 400 Elo (estimated) at depth 3. The goal was to get that up to 1000 Elo with reasonable compute time.
 
-It now measures about **1740 Elo** (95% range 1685 to 1794), from 250 games at 300 ms per move. That is on Stockfish 19's scale, not a chess.com rating. [How it was measured](docs/heuristics.md#rating-against-stockfish-v26). The [report](docs/report.md) covers v2.4, which measured 1456.
+It now measures about **2173 Elo** (95% range 2114 to 2231), from 350 games at 300 ms per move. That is on Stockfish 19's scale, not a chess.com rating. [How it was measured](docs/heuristics.md#rating-against-stockfish-v28). The [report](docs/report.md) covers v2.4, which measured 1456.
 
 <div align="center">
 <img src="assets/gameplay.png" alt="VitaminChess board with the move log" width="640">
@@ -51,7 +51,7 @@ You're white. The engine is black and has no mercy (it has some bugs instead).
 | Click a piece, then a square | Move |
 | <kbd>Z</kbd> | Undo your last move (and the engine's reply) |
 | <kbd>R</kbd> | Start over |
-| <kbd>E</kbd> | Switch engine: random, minimax, alpha-beta (<kbd>Shift</kbd>+<kbd>E</kbd> for white when both sides are engines) |
+| <kbd>E</kbd> | Switch engine: random, minimax, alphabeta, fast (<kbd>Shift</kbd>+<kbd>E</kbd> for white when both sides are engines) |
 | <kbd>↑</kbd> / <kbd>↓</kbd> | Search deeper or shallower |
 
 Pick the players and the search from the command line:
@@ -59,9 +59,11 @@ Pick the players and the search from the command line:
 ```bash
 python chess/vitaminchess/ui/ChessMain.py --white human --black minimax --depth 2
 python chess/vitaminchess/ui/ChessMain.py --white alphabeta --black random --time-ms 1000
+# the engine at the strength it was rated at
+python chess/vitaminchess/ui/ChessMain.py --time-ms 300 --depth 40
 ```
 
-Each side is `human`, `random`, `minimax` or `alphabeta`. `--depth` is in plies; `--time-ms` gives the engine a time limit per move and searches deeper until it runs out. `--heuristics` picks the heuristics: `all`, `none`, `default`, a list such as `ordering`, or `--heuristics=-ordering` to leave one out.
+Each side is `human`, `random`, `minimax`, `alphabeta` or `fast` (the strongest, and the default for black). `--depth` is in plies; `--time-ms` gives the engine a time limit per move and searches deeper until it runs out, but never beyond `--depth`, which is 3 unless you change it. `--heuristics` picks the heuristics: `all`, `none`, `default`, a list such as `ordering`, or `--heuristics=-ordering` to leave one out.
 
 ## Engine vs engine and benchmarks
 
@@ -96,15 +98,16 @@ Knights love the centre. Pawns dream of promotion. Kings get no bonus, they just
 
 ### v2.x.x (Latest)
 
-#### What's new in v2.6
+#### What's new in v2.8
 
-- Pawn structure is on by default: it won two matches, the second with 190 wins, 70 draws and 140 losses over 400 games
-- Mobility, king safety and the learned weights were tested again with the deeper search, and still do not help
-- Pawn structure, mobility and king safety are scored much faster, with the same scores as before
-- The test tools run at full speed on Windows, which used to slow them down to about a quarter after a few seconds
-- New training data: 506,424 positions scored by Stockfish, most of them positions the engine reaches while thinking
-- New rating at full speed: 1740 on Stockfish's scale
-- Measurements are in [docs/heuristics.md](docs/heuristics.md#the-switched-off-heuristics-again-v26), the data is described in [docs/learning.md](docs/learning.md#better-training-data-v263), and all games are in [bench/logs/v2.6](bench/logs/v2.6)
+- A new engine, `fast`, now plays by default. It is still plain Python, and looks 6 to 7 half-moves ahead at 300 ms, where the old one reached about 4
+- Its evaluation weights were fitted to Stockfish's scores, with weights for pairs of pieces that include a pawn or a king
+- Beat v2.6 with 92 wins, 6 draws and 2 losses at 300 ms per move
+- Solves 407 of 500 Lichess puzzles at 300 ms per move, up from 343 in v2.5
+- New rating: 2173 on Stockfish's scale. On the same five levels v2.6 was rated on, it is 2076, up from 1740
+- v2.7 compared five kinds of models for the evaluation: logistic and linear regression, piece pairs, a random forest and boosted trees
+- Matches can be limited by positions instead of time (`--nodes`), so they do not depend on the speed of the computer
+- Measurements are in [docs/heuristics.md](docs/heuristics.md#the-fast-engine-v28), the models in [docs/learning.md](docs/learning.md#five-kinds-of-models-v27), and all games in [bench/logs/v2.8](bench/logs/v2.8)
 
 Older versions are in the [release notes](RELEASE_NOTES.md). What each heuristic does and what it gained is in [docs/heuristics.md](docs/heuristics.md).
 

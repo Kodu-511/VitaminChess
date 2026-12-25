@@ -6,7 +6,7 @@
 HEURISTICS = ("ordering", "quiescence", "tapered", "pawns", "mobility", "king_safety", "tuned", "fitted", "shapes",
               "table", "pvs", "null_move", "late_moves", "leaf_pruning")
 DEFAULT_HEURISTICS = frozenset({"ordering", "quiescence", "tapered", "pawns", "table", "pvs",
-                                "null_move", "late_moves", "leaf_pruning"}) #only the ones that won their test match
+                                "null_move", "late_moves", "leaf_pruning", "shapes"}) #only the ones that won their test match
 
 
 '''

@@ -2,6 +2,23 @@
 
 Older v2.x.x versions, newest first. The latest version is in the [README](README.md#v2xx-latest).
 
+## v2.7.1 to v2.7.5
+
+- Five kinds of models learned to predict Stockfish's scores from the same positions: logistic and linear regression, piece pairs, a random forest and boosted trees
+- Piece pairs and boosted trees predicted best; the trees are at least 17 times too slow for the engine
+- The engine itself plays the same as v2.6.4
+- The comparison is in [docs/learning.md](docs/learning.md#five-kinds-of-models-v27)
+
+## v2.6.1 to v2.6.4
+
+- Pawn structure is on by default: it won two matches, the second with 190 wins, 70 draws and 140 losses over 400 games
+- Mobility, king safety and the learned weights were tested again with the deeper search, and still do not help
+- Pawn structure, mobility and king safety are scored much faster, with the same scores as before
+- The test tools run at full speed on Windows, which used to slow them down to about a quarter after a few seconds
+- New training data: 506,424 positions scored by Stockfish, most of them positions the engine reaches while thinking
+- New rating at full speed: 1740 on Stockfish's scale
+- Measurements are in [docs/heuristics.md](docs/heuristics.md#the-switched-off-heuristics-again-v26), the data is described in [docs/learning.md](docs/learning.md#better-training-data-v263), and all games are in [bench/logs/v2.6](bench/logs/v2.6)
+
 ## v2.5.1 to v2.5.6
 
 - Every search now stops on time. Before, a 300 ms move could take seconds

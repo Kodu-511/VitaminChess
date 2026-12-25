@@ -41,7 +41,7 @@ Who plays each colour, and how hard the engine searches. Example: --white minima
 def parseArgs(argv=None):
     parser = argparse.ArgumentParser(description="Play VitaminChess.")
     parser.add_argument("--white", choices=PLAYER_CHOICES, default="human", help="who plays white")
-    parser.add_argument("--black", choices=PLAYER_CHOICES, default="alphabeta", help="who plays black")
+    parser.add_argument("--black", choices=PLAYER_CHOICES, default="fast", help="who plays black")
     parser.add_argument("--depth", type=int, default=3, help="engine search depth in plies")
     parser.add_argument("--time-ms", type=int, default=None,
                         help="engine time per move; uses iterative deepening up to --depth")

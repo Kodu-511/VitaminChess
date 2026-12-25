@@ -13,7 +13,7 @@ from vitaminchess.ui import ChessMain  # noqa: E402
 def test_players_and_depth_come_from_the_command_line():
     args = ChessMain.parseArgs(["--white", "minimax", "--black", "random", "--depth", "2", "--time-ms", "500"])
     assert (args.white, args.black, args.depth, args.time_ms) == ("minimax", "random", 2, 500)
-    assert ChessMain.parseArgs([]).black == "alphabeta"
+    assert ChessMain.parseArgs([]).black == "fast"
 
 
 def test_e_cycles_the_engine_side_only():

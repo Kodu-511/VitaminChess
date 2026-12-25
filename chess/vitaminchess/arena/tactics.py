@@ -147,7 +147,7 @@ def write_results(rows, path):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Count the tactics puzzles each engine solves.")
-    parser.add_argument("--engine", default="alphabeta", choices=list(ENGINES))
+    parser.add_argument("--engine", default="fast", choices=list(ENGINES))
     parser.add_argument("--heuristics", action="append", default=None,
                         help="all, none, default or a list; repeat the option to compare sets")
     parser.add_argument("--depth", type=int, default=30, help="search depth, or the deepest one with a time limit")
