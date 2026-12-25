@@ -1,7 +1,7 @@
 #The experiments of v2.4 (docs/experiments.md) and v2.5: every setting is here, so one command repeats any of them
 #Run: python chess/vitaminchess/arena/experiments.py fixed-depth equal-time matches tactics stockfish
 #     python chess/vitaminchess/arena/experiments.py summary
-#Add --release v2.5 or v2.8 for those. Each release has its own folder in bench/logs.
+#Add --release v2.5, v2.8 or v2.9 for those. v2.9 is the fixed benchmark (docs/benchmark.md). Each release has its own folder in bench/logs.
 #Finished logs are skipped, so a stopped run carries on where it was.
 import argparse
 import csv
@@ -107,6 +107,19 @@ V2_8 = {
                   for elo in V2_8_STOCKFISH_LEVELS],
     "TACTICS_PLAYERS": [("fast", "default")],
 }
+#v2.9: the fixed benchmark. The settings are v2.8's with four times the games. Do not change them: later versions are
+#compared with these numbers. FROZEN is the last classic engine, by commit, so the name can never point at other code.
+FROZEN = "version:73f84bd7df11bde7f3adc207d46ba8c6c0f200f5"
+V2_9 = {
+    "LOGS": LOGS.with_name("v2.9"),
+    "FIXED_DEPTH": [],
+    "EQUAL_TIME": [(ms, "fast", "fast", "default") for ms in (300, 1000)],
+    "MATCHES": [("against-frozen", match_arguments("fast", FROZEN, 200, "default", "default", seed=2901))],
+    "STOCKFISH_LEVELS": V2_8_STOCKFISH_LEVELS,
+    "STOCKFISH": [("stockfish-%d" % elo, match_arguments("fast", "%s%d" % (STOCKFISH_PREFIX, elo), 200, "default"))
+                  for elo in V2_8_STOCKFISH_LEVELS],
+    "TACTICS_PLAYERS": [("fast", "default")],
+}
 
 
 '''
@@ -117,6 +130,8 @@ def use_release(release):
         globals().update(V2_5)
     elif release == "v2.8":
         globals().update(V2_8)
+    elif release == "v2.9":
+        globals().update(V2_9)
 
 
 def run_fixed_depth(jobs):
@@ -268,13 +283,29 @@ def summarise_matches():
 
 def summarise_stockfish():
     results = []
+    print("\n### Rating on Stockfish's scale\n")
+    print("| Level | Games | Score | Expected at the rating below | Our ms per move | Stockfish's |\n|---|---|---|---|---|---|")
+    levels = []
     for (name, _), elo in zip(STOCKFISH, STOCKFISH_LEVELS):
         path = LOGS / ("games-%s.csv" % name)
         if path.exists():
-            results += [(elo, points(i, row)) for i, row in enumerate(read_rows(path))]
-    if results:
-        print("\nrating on Stockfish's scale from %d games: %.0f (95%% range %.0f to %.0f)" % (
-            len(results), *estimate_rating(results)))
+            rows = read_rows(path)
+            levels.append((elo, rows))
+            results += [(elo, points(i, row)) for i, row in enumerate(rows)]
+    if not results:
+        return
+    rating, low, high = estimate_rating(results)
+    for elo, rows in levels:
+        ours = statistics.mean(float(row["black_avg_ms" if i % 2 else "white_avg_ms"]) for i, row in enumerate(rows))
+        theirs = statistics.mean(float(row["white_avg_ms" if i % 2 else "black_avg_ms"]) for i, row in enumerate(rows))
+        print("| %d | %d | %.1f%% | %.1f%% | %.0f | %.0f |" % (
+            elo, len(rows), 100 * sum(points(i, row) for i, row in enumerate(rows)) / len(rows),
+            100 * expected_score(rating, elo), ours, theirs))
+    print("\nall %d games: %.0f (95%% range %.0f to %.0f)" % (len(results), rating, low, high))
+    shared = [(elo, score) for elo, score in results if elo in V2_5_STOCKFISH_LEVELS]
+    if 0 < len(shared) < len(results): #v2.5 and v2.6 only played these levels
+        print("only the levels of v2.5 and v2.6, %d games: %.0f (95%% range %.0f to %.0f)" % (
+            len(shared), *estimate_rating(shared)))
 
 
 '''
@@ -324,7 +355,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Run the experiments of a release, or print their tables.")
     parser.add_argument("steps", nargs="+", choices=list(STEPS))
     parser.add_argument("--jobs", type=int, default=10, help="games or puzzles at the same time")
-    parser.add_argument("--release", choices=("v2.4", "v2.5", "v2.8"), default="v2.4")
+    parser.add_argument("--release", choices=("v2.4", "v2.5", "v2.8", "v2.9"), default="v2.4")
     args = parser.parse_args(argv)
     use_release(args.release)
     if hasattr(sys.stdout, "reconfigure"):

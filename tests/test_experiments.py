@@ -103,3 +103,20 @@ def test_v2_5_plan_has_its_own_logs_and_settings(monkeypatch):
     for name, arguments in old.items():
         assert [a for a in new[name] if "heuristics" not in a] == [a for a in arguments if "heuristics" not in a]
     assert len(new) > len(old)
+
+
+def test_benchmark_keeps_the_settings_of_v2_8(monkeypatch):
+    for name in ("LOGS", "FIXED_DEPTH", "EQUAL_TIME", "MATCHES", "STOCKFISH", "STOCKFISH_LEVELS", "TACTICS_PLAYERS"):
+        monkeypatch.setattr(experiments, name, getattr(experiments, name))
+    experiments.use_release("v2.8")
+    old, puzzles = dict(experiments.STOCKFISH), experiments.TACTICS_PLAYERS
+    experiments.use_release("v2.9")
+    assert experiments.LOGS.name == "v2.9" and experiments.TACTICS_PLAYERS == puzzles
+    test_every_planned_match_is_valid()
+    # the rating match differs from v2.8 in the number of games and nothing else
+    new = dict(experiments.STOCKFISH)
+    assert new.keys() == old.keys()
+    for name, arguments in old.items():
+        changed = list(arguments)
+        changed[changed.index("--games") + 1] = "200"
+        assert new[name] == changed
