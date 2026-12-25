@@ -114,7 +114,7 @@ Reproduce:
 python chess/vitaminchess/arena/match.py alphabeta alphabeta --heuristics-a ordering,quiescence,tapered --heuristics-b ordering,quiescence --games 200 --depth 30 --time-ms 300 --positions bench/openings.csv --jobs 10
 ```
 
-## Pawn structure (`pawns`, v2.2.4, off by default)
+## Pawn structure (`pawns`, v2.2.4, on by default since v2.6.2)
 
 Adds three terms to the evaluation. Each has a middlegame and an endgame value, mixed by the phase defined above.
 
@@ -134,9 +134,9 @@ Adds three terms to the evaluation. Each has a middlegame and an endgame value, 
 |---|---|---|---|---|
 | 300 ms per move | 73 | 49 | 78 | -9 ± 42 |
 
-**This did not help.** The margin is much larger than the difference, so the match does not show whether it is slightly
-good or slightly bad. The default set holds only heuristics that won their match, so this one is off. The weights were
-written by hand and were not tuned.
+**This did not help in v2.2.** The margin is much larger than the difference, so the match does not show whether it was
+slightly good or slightly bad. The default set holds only heuristics that won their match, so it stayed off until it won two
+matches [with the v2.6 engine](#the-switched-off-heuristics-again-v26). The weights were written by hand and were not tuned.
 
 Reproduce:
 
@@ -270,6 +270,54 @@ Results are wins-draws-losses, and ranges are 95%. **Both v2.5 rounds together g
 - The gain is much smaller than the +377 from playing v2.4.2 directly. Matches between versions of the same engine usually
   exaggerate the difference.
 
+## The switched-off heuristics again (v2.6)
+
+**Faster code first (v2.6.1).** One evaluation with pawn structure, mobility and king safety now takes about 7 µs, against about
+4 µs for the piece tables alone. It used to take several times as long as the tables. The squares a piece attacks come from
+lookup tables, and rows and pawn positions that were seen before are remembered. The scores are the same as in v2.5.6 on 2,000
+positions with all 32 combinations of switches.
+
+**Then the matches (v2.6.2).** Each row adds switches to the v2.6.1 default and plays against that default, at 300 ms per move.
+
+| Added | Games | Wins | Draws | Losses | Elo difference |
+|---|---|---|---|---|---|
+| `pawns` | 184, stopped early | 88 | 44 | 52 | +69 ± 44 |
+| `mobility` | 400 | 159 | 82 | 159 | 0 ± 30 |
+| `king_safety` | 292, stopped early | 109 | 56 | 127 | -21 ± 36 |
+| `tuned` | 138, stopped early | 53 | 7 | 78 | -64 ± 57 |
+| `pawns`, `mobility`, `king_safety` | 400 | 165 | 81 | 154 | +10 ± 30 |
+| all four | 384, stopped early | 160 | 49 | 175 | -14 ± 32 |
+| **`pawns` again, new seed** | 400 | 190 | 70 | 140 | **+44 ± 31** |
+
+**Pawn structure is now on by default.** With six tries, one lucky win is likely enough that it had to win a second match. The
+others stay off. `tuned` alone uses only the learned piece tables. Their weights were learned together with the other three terms, so
+the row with all four is the fairer test of the learned weights.
+
+## Full speed on Windows (v2.6.1)
+
+Windows moves a program without a window in front to a power saving mode after a few seconds. The benchmark positions at depth 4
+then took 5.5 s instead of 1.5 s. The match runner, the benchmark and the tactics test now ask Windows to leave them at full speed,
+for their own processes only. With 10 games at once the speed stayed level for as long as it was measured.
+
+This is probably also why the laptop was slow in the v2.5 runs, so their rating may be too low.
+
+## Rating against Stockfish (v2.6)
+
+The same test as for v2.5: Stockfish 19 held to five ratings, 50 games each, 300 ms per move, same openings and seed. This time
+the engine ran at full speed throughout and used 279 to 285 ms per move at every level.
+
+| Stockfish level | Wins | Draws | Losses |
+|---|---|---|---|
+| 1320 | 45 | 4 | 1 |
+| 1500 | 34 | 1 | 15 |
+| 1700 | 23 | 6 | 21 |
+| 1900 | 12 | 9 | 29 |
+| 2100 | 7 | 5 | 38 |
+
+**Rating that fits best: 1740 (95% range 1685 to 1794), from 250 games.** v2.5 measured 1553, but probably in the power saving mode.
+Most of the difference is likely the full speed, not a better engine: pawn structure gained about 44 Elo in its own match. v2.5 was not
+rated again at full speed.
+
 ## Matches that stop early and older versions (v2.5.3)
 
 `--sprt 0 30` stops a match as soon as the games show whether the first engine is 30 Elo stronger or not stronger at all, with
@@ -282,5 +330,5 @@ python chess/vitaminchess/arena/match.py alphabeta version:v2.4.2 --games 400 --
 
 ## Raw data
 
-Every game and benchmark run on this page is saved in [`bench/logs/v2.2`](../bench/logs/v2.2), and for v2.5 in
-[`bench/logs/v2.5`](../bench/logs/v2.5).
+Every game and benchmark run on this page is saved in [`bench/logs/v2.2`](../bench/logs/v2.2), for v2.5 in
+[`bench/logs/v2.5`](../bench/logs/v2.5), and for v2.6 in [`bench/logs/v2.6`](../bench/logs/v2.6).
