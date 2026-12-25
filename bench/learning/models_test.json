@@ -1,0 +1,176 @@
+{
+  "positions": 25320,
+  "games": 8296,
+  "compared_with": "logistic",
+  "models": {
+    "engine default": {
+      "squared_error": 0.02639,
+      "squared_error_games": 0.02772,
+      "squared_error_searches": 0.02543,
+      "cross_entropy": 0.44714,
+      "centipawn_error": 207.43195,
+      "right_order": 0.87513,
+      "winner_picked": 0.67115,
+      "squared_error_change": {
+        "mean": 0.00643,
+        "range_95": [
+          0.00598,
+          0.00688
+        ]
+      }
+    },
+    "handwritten": {
+      "squared_error": 0.02514,
+      "squared_error_games": 0.0262,
+      "squared_error_searches": 0.02438,
+      "cross_entropy": 0.44335,
+      "centipawn_error": 203.5768,
+      "right_order": 0.88661,
+      "winner_picked": 0.6827,
+      "squared_error_change": {
+        "mean": 0.00518,
+        "range_95": [
+          0.00478,
+          0.00556
+        ]
+      }
+    },
+    "tuned on game results": {
+      "squared_error": 0.02319,
+      "squared_error_games": 0.02413,
+      "squared_error_searches": 0.02251,
+      "cross_entropy": 0.43815,
+      "centipawn_error": 199.49274,
+      "right_order": 0.88313,
+      "winner_picked": 0.68793,
+      "squared_error_change": {
+        "mean": 0.00324,
+        "range_95": [
+          0.00295,
+          0.00353
+        ]
+      }
+    },
+    "logistic": {
+      "squared_error": 0.01995,
+      "squared_error_games": 0.02124,
+      "squared_error_searches": 0.01903,
+      "cross_entropy": 0.42962,
+      "centipawn_error": 185.27065,
+      "right_order": 0.89113,
+      "winner_picked": 0.68542
+    },
+    "logistic, fast terms": {
+      "squared_error": 0.02123,
+      "squared_error_games": 0.02264,
+      "squared_error_searches": 0.02021,
+      "cross_entropy": 0.43304,
+      "centipawn_error": 188.8791,
+      "right_order": 0.88209,
+      "winner_picked": 0.6808,
+      "squared_error_change": {
+        "mean": 0.00127,
+        "range_95": [
+          0.00109,
+          0.00147
+        ]
+      }
+    },
+    "linear": {
+      "squared_error": 0.02226,
+      "squared_error_games": 0.02397,
+      "squared_error_searches": 0.02103,
+      "cross_entropy": 0.43438,
+      "centipawn_error": 185.14972,
+      "right_order": 0.8887,
+      "winner_picked": 0.6827,
+      "squared_error_change": {
+        "mean": 0.0023,
+        "range_95": [
+          0.00206,
+          0.00255
+        ]
+      }
+    },
+    "pairs": {
+      "squared_error": 0.01752,
+      "squared_error_games": 0.01791,
+      "squared_error_searches": 0.01723,
+      "cross_entropy": 0.42331,
+      "centipawn_error": 177.06092,
+      "right_order": 0.89287,
+      "winner_picked": 0.69697,
+      "squared_error_change": {
+        "mean": -0.00244,
+        "range_95": [
+          -0.00268,
+          -0.00218
+        ]
+      }
+    },
+    "pairs, fast terms": {
+      "squared_error": 0.01788,
+      "squared_error_games": 0.01813,
+      "squared_error_searches": 0.0177,
+      "cross_entropy": 0.42425,
+      "centipawn_error": 177.92683,
+      "right_order": 0.888,
+      "winner_picked": 0.69576,
+      "squared_error_change": {
+        "mean": -0.00208,
+        "range_95": [
+          -0.00234,
+          -0.00181
+        ]
+      }
+    },
+    "forest": {
+      "squared_error": 0.02138,
+      "squared_error_games": 0.02286,
+      "squared_error_searches": 0.02032,
+      "cross_entropy": 0.43126,
+      "centipawn_error": 171.64022,
+      "right_order": 0.86435,
+      "winner_picked": 0.68049,
+      "squared_error_change": {
+        "mean": 0.00143,
+        "range_95": [
+          0.001,
+          0.00185
+        ]
+      }
+    },
+    "boosted": {
+      "squared_error": 0.01885,
+      "squared_error_games": 0.01967,
+      "squared_error_searches": 0.01826,
+      "cross_entropy": 0.43757,
+      "centipawn_error": 203.13821,
+      "right_order": 0.84417,
+      "winner_picked": 0.68702,
+      "squared_error_change": {
+        "mean": -0.0011,
+        "range_95": [
+          -0.00147,
+          -0.00073
+        ]
+      }
+    },
+    "boosted, from logistic": {
+      "squared_error": 0.0171,
+      "squared_error_games": 0.01811,
+      "squared_error_searches": 0.01637,
+      "cross_entropy": 0.42426,
+      "centipawn_error": 172.48087,
+      "right_order": 0.86226,
+      "winner_picked": 0.69054,
+      "squared_error_change": {
+        "mean": -0.00286,
+        "range_95": [
+          -0.00312,
+          -0.00258
+        ]
+      }
+    }
+  }
+}

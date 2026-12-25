@@ -1,0 +1,27 @@
+{
+  "measured": "25 December 2026 on mains power, before the boosted trees got their final size: the boosted rows are for the smaller versions (927 and 956 trees with up to 63 leaves), so the final ones take longer",
+  "microseconds": {
+    "engine default": 4.4,
+    "handwritten": 9.1,
+    "tuned on game results": 9.1,
+    "logistic": 9.1,
+    "logistic, fast terms": 4.4,
+    "linear": 9.1,
+    "pairs": 23.5,
+    "pairs, fast terms": 18.8,
+    "forest": {
+      "with features": 525.8,
+      "without features": 462.3
+    },
+    "boosted": {
+      "with features": 847.7,
+      "without features": 784.2
+    },
+    "boosted, from logistic": {
+      "with features": 673.7,
+      "without features": 610.2
+    }
+  },
+  "search_microseconds_for_each_evaluation": 28.8,
+  "python": "3.13.17"
+}
