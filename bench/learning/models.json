@@ -83,5 +83,54 @@
       "right_order": 0.87871,
       "winner_picked": 0.68489
     }
+  },
+  "linear": {
+    "chosen": {
+      "strength": 1e-08
+    },
+    "slope": 0.005281561300397685,
+    "tempo": 42.9,
+    "seconds": 30.5,
+    "validation": {
+      "squared_error": 0.0227,
+      "squared_error_games": 0.02617,
+      "squared_error_searches": 0.02018,
+      "cross_entropy": 0.43924,
+      "centipawn_error": 186.11371,
+      "right_order": 0.88177,
+      "winner_picked": 0.67388
+    },
+    "runs": [
+      {
+        "strength": 1e-11,
+        "seconds": 113.1,
+        "train_squared_error": 0.02206,
+        "validation_squared_error": 0.02291
+      },
+      {
+        "strength": 1e-10,
+        "seconds": 178.0,
+        "train_squared_error": 0.02202,
+        "validation_squared_error": 0.02288
+      },
+      {
+        "strength": 1e-09,
+        "seconds": 36.3,
+        "train_squared_error": 0.02191,
+        "validation_squared_error": 0.02275
+      },
+      {
+        "strength": 1e-08,
+        "seconds": 30.5,
+        "train_squared_error": 0.02195,
+        "validation_squared_error": 0.0227
+      },
+      {
+        "strength": 1e-07,
+        "seconds": 26.0,
+        "train_squared_error": 0.02223,
+        "validation_squared_error": 0.02282
+      }
+    ]
   }
 }

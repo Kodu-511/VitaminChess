@@ -1,5 +1,6 @@
-#The two models that are a sum of weights, like the engine's own evaluation: logistic regression on the expected result
-#Run: python chess/vitaminchess/learning/linear.py logistic
+#The two models that are a sum of weights, like the engine's own evaluation: logistic regression on the expected result,
+#and linear regression on Stockfish's centipawns
+#Run: python chess/vitaminchess/learning/linear.py logistic   (or linear)
 #Fits on the training positions and picks the strength on the validation positions. It never opens the test split.
 import argparse
 import json
@@ -24,7 +25,7 @@ from vitaminchess.learning.tune import ALL_TERMS, active_columns, fit_slope
 TEMPO = SIZE #the last weight: what it is worth to have the move
 CHUNK = 20000
 #how strongly each weight is held near its handwritten value
-STRENGTHS = {"logistic": (1e-11, 1e-10, 1e-9, 1e-8, 1e-7)}
+STRENGTHS = {"logistic": (1e-11, 1e-10, 1e-9, 1e-8, 1e-7), "linear": (1e-11, 1e-10, 1e-9, 1e-8, 1e-7)}
 
 
 '''
@@ -57,7 +58,16 @@ def logistic_loss(centipawns, data, part):
     return np.logaddexp(0, z) - data.target[part] * z, SLOPE * (p - data.target[part]), SLOPE ** 2 * p * (1 - p)
 
 
-LOSSES = {"logistic": logistic_loss}
+'''
+Half the squared centipawn error, scaled so that near 0 it bends like the logistic loss and the strengths mean the same
+'''
+def linear_loss(centipawns, data, part):
+    scale = SLOPE ** 2 / 4
+    difference = centipawns - data.scores[part]
+    return scale / 2 * difference ** 2, scale * difference, np.full(len(difference), scale)
+
+
+LOSSES = {"logistic": logistic_loss, "linear": linear_loss}
 
 
 '''
