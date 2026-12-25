@@ -8,6 +8,7 @@ import sys
 import tarfile
 from pathlib import Path
 
+from vitaminchess.arena.full_speed import keep_full_speed
 from vitaminchess.engines.search import Engine, SearchLimits, SearchResult
 from vitaminchess.heuristics import DEFAULT_HEURISTICS
 
@@ -47,6 +48,7 @@ class VersionPlayer(Engine):
         self.folder = checkout(revision)
         self.process = subprocess.Popen([sys.executable, str(WORKER), str(self.folder / "chess")],
                                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1)
+        keep_full_speed(self.process)
         self.search_file = self.read()["search_file"]
 
     def read(self):

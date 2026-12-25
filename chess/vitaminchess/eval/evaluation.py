@@ -2,8 +2,8 @@
 #or from weights_tuned.json when the "tuned" switch is on.
 #Scores are whole centipawns from WHITE's point of view (positive is good for white).
 #The engines turn this into "good for the side to move", so every reported score uses that one perspective.
-from vitaminchess.eval.pawns import pawnStructure
-from vitaminchess.eval.pieces import pieceActivity
+from vitaminchess.eval.pawns import packedPawns
+from vitaminchess.eval.pieces import KING_ZONE, attackScore, attackTables, shieldOf
 from vitaminchess.eval.weights import HANDWRITTEN, TUNED, TUNED_WEIGHTS, WEIGHTS
 
 CHECKMATE = 100000 #bigger than any material score; being mated in n plies scores -(CHECKMATE - n)
@@ -55,11 +55,68 @@ def packedScore(board, tables):
         a, b, c, d, e, f, g, h = line
         ta, tb, tc, td, te, tf, tg, th = table
         total += ta[a] + tb[b] + tc[c] + td[d] + te[e] + tf[f] + tg[g] + th[h]
-    #unpack from the bottom; the offset brings negative values back
+    return unpack(total)
+
+
+'''
+Splits a packed sum from the bottom and mixes its parts; the offset brings negative values back
+'''
+def unpack(total):
     middlegame = ((total + 0x800000) & 0xFFFFFF) - 0x800000
     total = (total - middlegame) >> 24
     endgame = ((total + 0x800000) & 0xFFFFFF) - 0x800000
     return taper(middlegame, endgame, (total - endgame) >> 24)
+
+
+'''
+Everything the pawn, mobility and king safety terms need to know about a row of the board, remembered by its contents:
+the packed tables, the sets of squares (white, black, white pawns, black pawns, 64 bits each), the squares of the kings
+and a tuple for each knight, bishop, rook and queen. The same rows come back all the time during a search.
+'''
+class RowReader:
+    MOST_ROWS = 20000 #remembered for each of the 8 rows, then it starts again
+
+    def __init__(self, middlegame, endgame, weights):
+        self.tables = packTables(middlegame, endgame)
+        self.weights = weights
+        self.rows = [{} for _ in range(8)]
+        #packed score of a piece by how many squares it reaches
+        self.reach = {kind: [(count - typical) * weights.mobilityMiddlegame[kind]
+                             + ((count - typical) * weights.mobilityEndgame[kind] << 24) for count in range(28)]
+                      for kind, typical in weights.typical.items()}
+
+    def read(self, row, line):
+        total = squares = 0
+        whiteKing = blackKing = 0
+        pieces = []
+        for col, piece in enumerate(line):
+            if piece == "--":
+                continue
+            colour, kind = piece
+            total += self.tables[row][col][piece]
+            square = row * 8 + col
+            squares |= 1 << (square if colour == "w" else square + 64)
+            if kind == "p":
+                squares |= 1 << (square + (128 if colour == "w" else 192))
+            elif kind == "K":
+                if colour == "w":
+                    whiteKing = square
+                else:
+                    blackKing = square
+            else:
+                pieces.append((colour == "w", *attackTables(kind, square), self.reach[kind],
+                               self.weights.attackers[kind]))
+        if len(self.rows[row]) >= self.MOST_ROWS:
+            self.rows[row].clear()
+        found = self.rows[row][line] = total, squares, whiteKing, blackKing, pieces
+        return found
+
+
+ALL_SQUARES = (1 << 64) - 1
+#by (tapered, tuned): the v2.1 tables have no tuned version, but the other terms do
+READERS = {(False, False): RowReader(BASELINE, BASELINE, HANDWRITTEN), (False, True): RowReader(BASELINE, BASELINE, TUNED),
+           (True, False): RowReader(MIDDLEGAME, ENDGAME, HANDWRITTEN),
+           (True, True): RowReader(TUNED_MIDDLEGAME, TUNED_ENDGAME, TUNED)}
 
 
 '''
@@ -78,45 +135,51 @@ Mate, stalemate and the draw rules are scored by the search, not here.
 def evaluate(board, heuristics=frozenset()):
     if heuristics.isdisjoint(EVALUATION_HEURISTICS):
         return baselineScore(board)
-    tapered = "tapered" in heuristics
+    tapered, tuned = "tapered" in heuristics, "tuned" in heuristics
     if tapered and heuristics.isdisjoint(BOARD_TERMS):
-        return packedScore(board, PACKED["tuned" in heuristics])
-    weights = TUNED if "tuned" in heuristics else HANDWRITTEN
-    if not tapered:
-        middlegameValues = endgameValues = BASELINE
-    elif weights is TUNED:
-        middlegameValues, endgameValues = TUNED_MIDDLEGAME, TUNED_ENDGAME
-    else:
-        middlegameValues, endgameValues = MIDDLEGAME, ENDGAME
-    middlegame = endgame = phase = 0
-    whitePawns, blackPawns, pieces = [], [], []
-    kings = {}
-    for row in range(8):
-        for col in range(8):
-            square = board[row][col]
-            if square != "--":
-                middlegame += middlegameValues[square][row][col]
-                endgame += endgameValues[square][row][col]
-                phase += PHASE[square]
-                if square == "wp":
-                    whitePawns.append((row, col))
-                elif square == "bp":
-                    blackPawns.append((row, col))
-                elif square[1] == "K":
-                    kings[square[0]] = (row, col)
-                else:
-                    pieces.append((square, row, col))
+        return packedScore(board, PACKED[tuned])
+    reader = READERS[tapered, tuned]
+    weights = reader.weights
+    total = squares = whiteKing = blackKing = 0
+    pieces = []
+    for row, line in enumerate(board):
+        line = tuple(line)
+        found = reader.rows[row].get(line) or reader.read(row, line)
+        total += found[0]
+        squares |= found[1]
+        whiteKing += found[2] #0 in the rows without it
+        blackKing += found[3]
+        pieces += found[4]
+    whitePawns, blackPawns = squares >> 128 & ALL_SQUARES, squares >> 192
     if "pawns" in heuristics:
-        pawnMiddlegame, pawnEndgame = pawnStructure(tuple(whitePawns), tuple(blackPawns), weights)
-        middlegame += pawnMiddlegame
-        endgame += pawnEndgame
+        total += packedPawns(whitePawns, blackPawns, weights)
     mobility, kingSafety = "mobility" in heuristics, "king_safety" in heuristics
     if mobility or kingSafety:
-        activityMiddlegame, activityEndgame = pieceActivity(board, pieces, kings, whitePawns, blackPawns,
-                                                            mobility, kingSafety, weights)
-        middlegame += activityMiddlegame
-        endgame += activityEndgame
-    return taper(middlegame, endgame, phase)
+        white, black = squares & ALL_SQUARES, squares >> 64 & ALL_SQUARES
+        taken = white | black
+        notWhite, notBlack = ~white, ~black
+        whiteZone, blackZone = KING_ZONE[whiteKing], KING_ZONE[blackKing]
+        whiteAttackers = whiteWeight = blackAttackers = blackWeight = 0 #pieces that reach the squares around the enemy king
+        for isWhite, straightMask, straight, diagonalMask, diagonal, reachScore, attackWeight in pieces:
+            reach = straight[taken & straightMask] | diagonal[taken & diagonalMask]
+            if isWhite:
+                reach &= notWhite
+                if reach & blackZone:
+                    whiteAttackers += 1
+                    whiteWeight += attackWeight
+                if mobility:
+                    total += reachScore[reach.bit_count()]
+            else:
+                reach &= notBlack
+                if reach & whiteZone:
+                    blackAttackers += 1
+                    blackWeight += attackWeight
+                if mobility:
+                    total -= reachScore[reach.bit_count()]
+        if kingSafety: #only matters while there are pieces left to attack with, so it has no endgame part
+            total += (attackScore(whiteAttackers, whiteWeight, weights) - attackScore(blackAttackers, blackWeight, weights)
+                      + shieldOf(whiteKing, whitePawns, -1, weights) - shieldOf(blackKing, blackPawns, 1, weights))
+    return unpack(total)
 
 
 def baselineScore(board):

@@ -12,6 +12,7 @@ from pathlib import Path
 
 if __package__ in (None, ""): #run as a script: make the vitaminchess package importable
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from vitaminchess.arena.full_speed import keep_full_speed
 from vitaminchess.arena.sprt import Sprt, pair_scores
 from vitaminchess.arena.uci import STOCKFISH, StockfishPlayer
 from vitaminchess.arena.versions import VERSION, VersionPlayer, checkout
@@ -135,7 +136,7 @@ def run_match(a, b, games, limitsA, limitsB, startFens=None, maxPlies=200, seed=
         else:
             schedule.append((b, a, lb, la, fen, maxPlies))
     if jobs > 1:
-        with multiprocessing.Pool(jobs) as pool:
+        with multiprocessing.Pool(jobs, keep_full_speed) as pool:
             return collect(pool.imap(playScheduled, schedule), progress, stop)
     return collect(map(playScheduled, schedule), progress, stop)
 
@@ -221,6 +222,7 @@ def main(argv=None):
     if args.sprt and (args.games % 2 or args.sprt[0] >= args.sprt[1]):
         parser.error("--sprt needs an even number of games, and ELO0 below ELO1")
 
+    keep_full_speed()
     limitsA = SearchLimits(args.depth_a or args.depth, args.time_ms,
                            heuristics=parse_heuristics(args.heuristics_a))
     limitsB = SearchLimits(args.depth_b or args.depth, args.time_ms,
