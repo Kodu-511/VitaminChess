@@ -1,0 +1,50 @@
+{
+  "source": "https://database.lichess.org/standard/lichess_db_standard_rated_2013-12.pgn.zst",
+  "license": "CC0 1.0",
+  "sha256": "a77d132bdf7aece20f7f3b9b3aa69eae891f2a339e59bb148984c1577eba2de9",
+  "games": "the same filters and split as dataset.json",
+  "per game": {
+    "game positions": 2,
+    "searches": 2,
+    "positions per search": 2,
+    "search depth": 3,
+    "skip_plies": 12
+  },
+  "scores": {
+    "engine": "Stockfish 19",
+    "nodes": 20000,
+    "point of view": "white"
+  },
+  "splits": {
+    "train": {
+      "games": 67396,
+      "positions": 403864,
+      "from games": 134422,
+      "from searches": 269442,
+      "quiet": 201221,
+      "forced mates": 17409,
+      "white to move": 200454,
+      "sha256": "f487dd53e76415722949307df9e7eee9bf2ffff60c48ea003e1d644ac4755e3f"
+    },
+    "validation": {
+      "games": 8669,
+      "positions": 51914,
+      "from games": 17251,
+      "from searches": 34663,
+      "quiet": 25827,
+      "forced mates": 2274,
+      "white to move": 25864,
+      "sha256": "28e6b926ad5260d16dd6031773f7e84082a89109df567df61553460ed777df8f"
+    },
+    "test": {
+      "games": 8458,
+      "positions": 50646,
+      "from games": 16832,
+      "from searches": 33814,
+      "quiet": 25320,
+      "forced mates": 2162,
+      "white to move": 25044,
+      "sha256": "b5ad13e38066c2e2283cac14c71fada2f432fd359beaf7b452cd6c5b5d70e4bd"
+    }
+  }
+}
