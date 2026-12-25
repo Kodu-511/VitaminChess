@@ -1,10 +1,12 @@
 #Loads the numbers the evaluator and the heuristics use: weights.json was written by hand, and weights_tuned.json
-#holds the evaluation weights learned from Lichess games (see docs/learning.md)
+#holds the evaluation weights learned from Lichess games. weights_fitted.json holds the ones fitted to Stockfish's scores
+#(both in docs/learning.md)
 import json
 from pathlib import Path
 
 WEIGHTS_FILE = Path(__file__).resolve().parent / "weights.json"
 TUNED_FILE = WEIGHTS_FILE.with_name("weights_tuned.json")
+FITTED_FILE = WEIGHTS_FILE.with_name("weights_fitted.json")
 
 
 def load_weights(path=WEIGHTS_FILE):
@@ -31,8 +33,12 @@ class TermWeights:
         self.openFile = weights["king_safety"]["open_file"]
         self.attackers = weights["king_safety"]["attackers"]
         self.attackMax = weights["king_safety"]["attack_max"]
+        self.tempo = weights.get("tempo", 0) #what it is worth to have the move
+        self.material = weights["material"]
 
 
 TUNED_WEIGHTS = load_weights(TUNED_FILE)
 HANDWRITTEN = TermWeights(WEIGHTS)
+FITTED_WEIGHTS = load_weights(FITTED_FILE)
 TUNED = TermWeights(TUNED_WEIGHTS)
+FITTED = TermWeights(FITTED_WEIGHTS)

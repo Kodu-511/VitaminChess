@@ -208,6 +208,9 @@ def main(argv=None):
     parser.add_argument("--depth-b", type=int, default=None, help="depth for engine b only")
     parser.add_argument("--time-ms", type=int, default=None,
                         help="time per move for both engines (iterative deepening up to the depth)")
+    parser.add_argument("--nodes", type=int, default=None,
+                        help="most positions per move for both engines: a fair match for engines that cost the same per "
+                             "position, whatever the speed of the computer")
     parser.add_argument("--max-plies", type=int, default=200, help="adjudicate a draw after this many plies")
     parser.add_argument("--seed", type=int, default=1, help="base seed for tie-breaking; -1 turns shuffling off")
     parser.add_argument("--heuristics-a", default="default", help="engine a: all, none, default or a list")
@@ -224,9 +227,9 @@ def main(argv=None):
 
     keep_full_speed()
     limitsA = SearchLimits(args.depth_a or args.depth, args.time_ms,
-                           heuristics=parse_heuristics(args.heuristics_a))
+                           heuristics=parse_heuristics(args.heuristics_a), nodes=args.nodes)
     limitsB = SearchLimits(args.depth_b or args.depth, args.time_ms,
-                           heuristics=parse_heuristics(args.heuristics_b))
+                           heuristics=parse_heuristics(args.heuristics_b), nodes=args.nodes)
     startFens = None
     if args.positions:
         from vitaminchess.arena.benchmark import load_positions

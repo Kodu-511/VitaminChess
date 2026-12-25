@@ -1,10 +1,10 @@
 #Evaluation: the one shared evaluator (material + piece-square tables). The numbers come from weights.json,
-#or from weights_tuned.json when the "tuned" switch is on.
+#from weights_tuned.json when the "tuned" switch is on, or from weights_fitted.json when "fitted" is on.
 #Scores are whole centipawns from WHITE's point of view (positive is good for white).
 #The engines turn this into "good for the side to move", so every reported score uses that one perspective.
 from vitaminchess.eval.pawns import packedPawns
 from vitaminchess.eval.pieces import KING_ZONE, attackScore, attackTables, shieldOf
-from vitaminchess.eval.weights import HANDWRITTEN, TUNED, TUNED_WEIGHTS, WEIGHTS
+from vitaminchess.eval.weights import FITTED, FITTED_WEIGHTS, HANDWRITTEN, TUNED, TUNED_WEIGHTS, WEIGHTS
 
 CHECKMATE = 100000 #bigger than any material score; being mated in n plies scores -(CHECKMATE - n)
 STALEMATE = 0 #every draw scores 0
@@ -30,6 +30,8 @@ MIDDLEGAME = buildPieceValues(WEIGHTS["material"], WEIGHTS["tapered"]["middlegam
 ENDGAME = buildPieceValues(WEIGHTS["material"], WEIGHTS["tapered"]["endgame"], "pNBRQK")
 TUNED_MIDDLEGAME = buildPieceValues(TUNED_WEIGHTS["material"], TUNED_WEIGHTS["tapered"]["middlegame"], "pNBRQK")
 TUNED_ENDGAME = buildPieceValues(TUNED_WEIGHTS["material"], TUNED_WEIGHTS["tapered"]["endgame"], "pNBRQK")
+FITTED_MIDDLEGAME = buildPieceValues(FITTED_WEIGHTS["material"], FITTED_WEIGHTS["tapered"]["middlegame"], "pNBRQK")
+FITTED_ENDGAME = buildPieceValues(FITTED_WEIGHTS["material"], FITTED_WEIGHTS["tapered"]["endgame"], "pNBRQK")
 PHASE = {colour + kind: value for kind, value in WEIGHTS["tapered"]["phase"].items() for colour in "wb"}
 EVALUATION_HEURISTICS = frozenset({"tapered", "pawns", "mobility", "king_safety"}) #the switches that change this score
 BOARD_TERMS = EVALUATION_HEURISTICS - {"tapered"} #the ones that need more than the tables
@@ -46,7 +48,8 @@ def packTables(middlegame, endgame):
                        for col in range(8)) for row in range(8))
 
 
-PACKED = (packTables(MIDDLEGAME, ENDGAME), packTables(TUNED_MIDDLEGAME, TUNED_ENDGAME))
+PACKED = {HANDWRITTEN: packTables(MIDDLEGAME, ENDGAME), TUNED: packTables(TUNED_MIDDLEGAME, TUNED_ENDGAME),
+          FITTED: packTables(FITTED_MIDDLEGAME, FITTED_ENDGAME)}
 
 
 def packedScore(board, tables):
@@ -113,10 +116,15 @@ class RowReader:
 
 
 ALL_SQUARES = (1 << 64) - 1
-#by (tapered, tuned): the v2.1 tables have no tuned version, but the other terms do
-READERS = {(False, False): RowReader(BASELINE, BASELINE, HANDWRITTEN), (False, True): RowReader(BASELINE, BASELINE, TUNED),
-           (True, False): RowReader(MIDDLEGAME, ENDGAME, HANDWRITTEN),
-           (True, True): RowReader(TUNED_MIDDLEGAME, TUNED_ENDGAME, TUNED)}
+#by (tapered, weights): the v2.1 tables have no learned version, but the other terms do
+READERS = {**{(False, weights): RowReader(BASELINE, BASELINE, weights) for weights in (HANDWRITTEN, TUNED, FITTED)},
+           (True, HANDWRITTEN): RowReader(MIDDLEGAME, ENDGAME, HANDWRITTEN),
+           (True, TUNED): RowReader(TUNED_MIDDLEGAME, TUNED_ENDGAME, TUNED),
+           (True, FITTED): RowReader(FITTED_MIDDLEGAME, FITTED_ENDGAME, FITTED)}
+
+
+def chosen_weights(heuristics):
+    return FITTED if "fitted" in heuristics else TUNED if "tuned" in heuristics else HANDWRITTEN
 
 
 '''
@@ -130,16 +138,15 @@ def taper(middlegame, endgame, phase):
 '''
 Score in centipawns from white's point of view: material plus piece-square bonus, plus the heuristics that are on.
 Mate, stalemate and the draw rules are scored by the search, not here.
-"tuned" swaps the weights of whichever terms are on. It has no weights for the v2.1 tables, which "tapered" replaces.
+"tuned" and "fitted" swap the weights of whichever terms are on. They have no weights for the v2.1 tables, which "tapered" replaces.
 '''
 def evaluate(board, heuristics=frozenset()):
     if heuristics.isdisjoint(EVALUATION_HEURISTICS):
         return baselineScore(board)
-    tapered, tuned = "tapered" in heuristics, "tuned" in heuristics
+    tapered, weights = "tapered" in heuristics, chosen_weights(heuristics)
     if tapered and heuristics.isdisjoint(BOARD_TERMS):
-        return packedScore(board, PACKED[tuned])
-    reader = READERS[tapered, tuned]
-    weights = reader.weights
+        return packedScore(board, PACKED[weights])
+    reader = READERS[tapered, weights]
     total = squares = whiteKing = blackKing = 0
     pieces = []
     for row, line in enumerate(board):

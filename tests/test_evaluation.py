@@ -7,7 +7,7 @@ from vitaminchess.eval import evaluation
 from vitaminchess.eval.evaluation import FULL_PHASE, PHASE, evaluate, taper
 from vitaminchess.eval.pawns import pawnStructure
 from vitaminchess.eval.pieces import attackScore, shieldScore
-from vitaminchess.eval.weights import HANDWRITTEN, TUNED_WEIGHTS, WEIGHTS
+from vitaminchess.eval.weights import FITTED, FITTED_WEIGHTS, HANDWRITTEN, TUNED, TUNED_WEIGHTS, WEIGHTS
 from vitaminchess.heuristics import HEURISTICS
 
 DOUBLED, ISOLATED = HANDWRITTEN.doubled, HANDWRITTEN.isolated
@@ -66,7 +66,7 @@ def test_tapered_king_hides_in_the_middlegame_and_centralises_in_the_endgame():
 
 
 def test_every_table_is_complete():
-    for weights in (WEIGHTS, TUNED_WEIGHTS):
+    for weights in (WEIGHTS, TUNED_WEIGHTS, FITTED_WEIGHTS):
         for stage in ("middlegame", "endgame"):
             tables = weights["tapered"][stage]
             assert set(tables) == set("pNBRQK")
@@ -82,6 +82,14 @@ def test_tuned_switch_uses_the_tuned_weights():
     assert evaluate(board, frozenset({"tapered", "tuned", "pawns"})) == \
         expected + pawnTerms["isolated"][1] + pawnTerms["passed_endgame"][3]
     assert evaluate(board, frozenset({"tuned"})) == evaluate(board)  # the v2.1 tables have no tuned version
+
+
+def test_fitted_switch_uses_the_fitted_weights_and_wins_over_tuned():
+    board = GameState("4k3/8/8/8/4P3/8/8/4K3 w - - 0 1").board
+    table = FITTED_WEIGHTS["tapered"]["endgame"]
+    expected = FITTED_WEIGHTS["material"]["p"] + table["p"][4][4]
+    assert evaluate(board, frozenset({"tapered", "fitted"})) == expected
+    assert evaluate(board, frozenset({"tapered", "fitted", "tuned"})) == expected
 
 
 def pawns(*names):
@@ -151,10 +159,12 @@ def test_king_safety_prefers_an_intact_shield():
 
 
 # the default evaluation has its own faster path, which must never disagree with the plain sum
-@pytest.mark.parametrize("name", ["handwritten", "tuned"])
+@pytest.mark.parametrize("name", ["handwritten", "tuned", "fitted"])
 def test_packed_tables_match_the_plain_sum(name):
-    middlegame, endgame = {"handwritten": (evaluation.MIDDLEGAME, evaluation.ENDGAME),
-                           "tuned": (evaluation.TUNED_MIDDLEGAME, evaluation.TUNED_ENDGAME)}[name]
+    middlegame, endgame, weights = {
+        "handwritten": (evaluation.MIDDLEGAME, evaluation.ENDGAME, HANDWRITTEN),
+        "tuned": (evaluation.TUNED_MIDDLEGAME, evaluation.TUNED_ENDGAME, TUNED),
+        "fitted": (evaluation.FITTED_MIDDLEGAME, evaluation.FITTED_ENDGAME, FITTED)}[name]
     queens = GameState("QQQQQQQQ/QQQQQQQQ/8/k7/8/7K/8/8 w - - 0 1").board  # far from zero on both sides
     for board in random_boards(150) + [queens, GameState("qqqqqqqq/qqqqqqqq/8/k7/8/7K/8/8 w - - 0 1").board]:
         total = [0, 0, 0]
@@ -165,4 +175,4 @@ def test_packed_tables_match_the_plain_sum(name):
                     total[0] += middlegame[square][row][col]
                     total[1] += endgame[square][row][col]
                     total[2] += PHASE[square]
-        assert evaluation.packedScore(board, evaluation.PACKED[name == "tuned"]) == evaluation.taper(*total)
+        assert evaluation.packedScore(board, evaluation.PACKED[weights]) == evaluation.taper(*total)
