@@ -1,7 +1,7 @@
 from vitaminchess.core.ChessEngine import GameState
 from vitaminchess.engines.search import CHECKMATE, SearchLimits, choose_move
 
-ENGINES = ("minimax", "alphabeta")
+ENGINES = ("minimax", "alphabeta", "fast")
 
 
 def best_move(fen, seed, engine="alphabeta", depth=3):

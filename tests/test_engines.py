@@ -64,7 +64,7 @@ def test_scores_are_from_the_side_to_move():
     # the same material edge must score positive for whoever has it and is to move
     white_up = GameState("4k3/8/8/8/8/8/8/Q3K3 w - - 0 1")
     black_up = GameState("q3k3/8/8/8/8/8/8/4K3 b - - 0 1")
-    for engine in ("random", "minimax", "alphabeta"):
+    for engine in ("random", "minimax", "alphabeta", "fast"):
         assert choose_move(white_up, SearchLimits(depth=1), engine).score > 0
         assert choose_move(black_up, SearchLimits(depth=1), engine).score > 0
 
@@ -75,7 +75,7 @@ def test_mirrored_positions_score_the_same():
     assert choose_move(white, SearchLimits(depth=2)).score == choose_move(black, SearchLimits(depth=2)).score
 
 
-@pytest.mark.parametrize("engine", ["random", "minimax", "alphabeta"])
+@pytest.mark.parametrize("engine", ["random", "minimax", "alphabeta", "fast"])
 def test_search_leaves_the_game_unchanged(engine):
     gs = GameState("r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1")
     before = (gs.getFen(), len(gs.moveLog), gs.checkMate, gs.staleMate, gs.draw)

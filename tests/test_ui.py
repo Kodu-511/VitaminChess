@@ -19,10 +19,10 @@ def test_players_and_depth_come_from_the_command_line():
 def test_e_cycles_the_engine_side_only():
     players = {"w": "human", "b": "alphabeta"}
     seen = []
-    for _ in range(3):
+    for _ in range(4):
         ChessMain.nextEngine(players, shift=False)
         seen.append(players["b"])
-    assert players["w"] == "human" and sorted(seen) == ["alphabeta", "minimax", "random"]
+    assert players["w"] == "human" and sorted(seen) == ["alphabeta", "fast", "minimax", "random"]
 
 
 def test_shift_e_changes_white_when_both_sides_are_engines():
