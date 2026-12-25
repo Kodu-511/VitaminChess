@@ -5,7 +5,7 @@
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![pygame](https://img.shields.io/badge/pygame-board-6AA84F?style=for-the-badge)
 ![Course](https://img.shields.io/badge/course-AI--211-A3E635?style=for-the-badge)
-![Version](https://img.shields.io/badge/version-2.4.2-brightgreen?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-2.5.6-brightgreen?style=for-the-badge)
 
 </div>
 
@@ -15,7 +15,7 @@ An AI-based chess engine that was originally a high school hobby project, now tu
 
 The engine started at around 400 Elo (estimated) at depth 3. The goal was to get that up to 1000 Elo with reasonable compute time.
 
-It now measures about **1456 Elo** (95% range 1396 to 1517), from 150 games at 300 ms per move. That is on Stockfish 19's scale, not a chess.com rating. The [report](docs/report.md) has the details.
+It now measures about **1553 Elo** (95% range 1515 to 1593), from 500 games at 300 ms per move. That is on Stockfish 19's scale, not a chess.com rating. [How it was measured](docs/heuristics.md#rating-against-stockfish-v25). The [report](docs/report.md) covers v2.4, which measured 1456.
 
 <div align="center">
 <img src="assets/gameplay.png" alt="VitaminChess board with the move log" width="640">
@@ -96,14 +96,16 @@ Knights love the centre. Pawns dream of promotion. Kings get no bonus, they just
 
 ### v2.x.x (Latest)
 
-#### What's new in v2.4.2
+#### What's new in v2.5
 
-- The [experimental report](docs/report.md) is finished
-- Estimated rating of the default engine: 1456 (95% range 1396 to 1517), from 150 games against Stockfish 19 at 300 ms per move, on Stockfish's scale
-- It solves 281 of 500 Lichess puzzles at 300 ms per move
-- Without quiescence search it loses 91 of 100 games against itself
-- Known problem: with move ordering off and quiescence on, the engine can run far past its time limit
-- All games and measurements are in [bench/logs/v2.4](bench/logs/v2.4); the engine itself plays the same as v2.3.3
+- Every search now stops on time. Before, a 300 ms move could take seconds
+- The search runs 4 to 5 times faster on its own, with the same moves and scores as before
+- The engine remembers positions it has already searched, and spends less time on weak moves
+- At 300 ms per move it finishes 3 to 4 half-moves instead of 2, and about 5 at one second
+- Beat v2.4.2 with 166 wins, 27 draws and 7 losses at 300 ms per move
+- Solves 343 of 500 Lichess puzzles at 300 ms per move, up from 281 in v2.4
+- Matches can stop early once the result is clear (`--sprt`), and older versions can play as opponents (`version:v2.3.3`)
+- Definitions and measurements are in [docs/heuristics.md](docs/heuristics.md#search-heuristics-v25), and all games are in [bench/logs/v2.5](bench/logs/v2.5)
 
 Older versions are in the [release notes](RELEASE_NOTES.md). What each heuristic does and what it gained is in [docs/heuristics.md](docs/heuristics.md).
 
