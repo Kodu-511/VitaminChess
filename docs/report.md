@@ -8,6 +8,8 @@ AI-211 semester project, GIKI. December 2026.
 | Muhammad Sami | 2025617 |
 | Muhammad Wasif Shehraz | 2025654 |
 
+This report covers v2.4. The faster and deeper search of v2.5 is measured in [heuristics.md](heuristics.md#search-heuristics-v25).
+
 ## Summary
 
 We rebuilt a school chess engine in Python and measured what each part adds.

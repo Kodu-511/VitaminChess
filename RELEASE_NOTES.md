@@ -2,6 +2,15 @@
 
 Older v2.x.x versions, newest first. The latest version is in the [README](README.md#v2xx-latest).
 
+## v2.4.2
+
+- The [experimental report](docs/report.md) is finished
+- Estimated rating of the default engine: 1456 (95% range 1396 to 1517), from 150 games against Stockfish 19 at 300 ms per move, on Stockfish's scale
+- It solves 281 of 500 Lichess puzzles at 300 ms per move
+- Without quiescence search it loses 91 of 100 games against itself
+- Known problem, fixed in v2.5: with move ordering off and quiescence on, the engine can run far past its time limit
+- All games and measurements are in [bench/logs/v2.4](bench/logs/v2.4); the engine itself plays the same as v2.3.3
+
 ## v2.4.1
 
 - The plan for the final experiments, fixed before running them: [docs/experiments.md](docs/experiments.md)

@@ -1,6 +1,7 @@
-#The v2.4 experiments (docs/experiments.md): every setting is here, so one command repeats any of them
+#The experiments of v2.4 (docs/experiments.md) and v2.5: every setting is here, so one command repeats any of them
 #Run: python chess/vitaminchess/arena/experiments.py fixed-depth equal-time matches tactics stockfish
 #     python chess/vitaminchess/arena/experiments.py summary
+#Add --release v2.5 for the v2.5 ones. Each release has its own folder in bench/logs.
 #Finished logs are skipped, so a stopped run carries on where it was.
 import argparse
 import csv
@@ -13,7 +14,7 @@ from pathlib import Path
 if __package__ in (None, ""): #run as a script: make the vitaminchess package importable
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from vitaminchess.arena import benchmark, match, tactics
-from vitaminchess.arena.uci import STOCKFISH
+from vitaminchess.arena.uci import STOCKFISH as STOCKFISH_PREFIX
 from vitaminchess.engines.search import SearchLimits
 from vitaminchess.heuristics import parse_heuristics
 
@@ -60,7 +61,7 @@ MATCHES = [
 ]
 
 STOCKFISH_LEVELS = (1320, 1500, 1700)
-STOCKFISH = [("stockfish-%d" % elo, match_arguments("alphabeta", "%s%d" % (STOCKFISH, elo), 50))
+STOCKFISH = [("stockfish-%d" % elo, match_arguments("alphabeta", "%s%d" % (STOCKFISH_PREFIX, elo), 50))
              for elo in STOCKFISH_LEVELS]
 
 #tactics: (engine, heuristics), each at every limit
@@ -68,6 +69,39 @@ TACTICS_PLAYERS = [("random", "none"), ("minimax", "none"), ("alphabeta", "none"
                    ("alphabeta", "ordering,quiescence"), ("alphabeta", DEFAULT), ("alphabeta", HANDWRITTEN),
                    ("alphabeta", LEARNED)]
 TACTICS_TIMES = (300, 100)
+
+#v2.5: the search heuristics added one group at a time
+WITH_TABLE = DEFAULT + ",table,pvs"
+WITH_PRUNING = WITH_TABLE + ",null_move,late_moves,leaf_pruning"
+V2_5_FIXED_DEPTH = [
+    ("before", "alphabeta", DEFAULT, "3,4,5"),
+    ("table", "alphabeta", WITH_TABLE, "3,4,5"),
+    ("default", "alphabeta", WITH_PRUNING, "3,4,5,6"),
+]
+V2_5_STOCKFISH_LEVELS = STOCKFISH_LEVELS + (1900, 2100)
+V2_5 = {
+    "LOGS": LOGS.with_name("v2.5"),
+    "FIXED_DEPTH": V2_5_FIXED_DEPTH,
+    "EQUAL_TIME": [(ms, name, engine, heuristics) for ms in (300, 1000)
+                   for name, engine, heuristics, _ in V2_5_FIXED_DEPTH],
+    "MATCHES": [
+        ("pruning-on-against-off", match_arguments("alphabeta", "alphabeta", 200, WITH_PRUNING, WITH_TABLE, seed=2504)),
+        #an older version runs its own defaults when it is given ours
+        ("v2.5-against-v2.4", match_arguments("alphabeta", "version:v2.4.2", 200, WITH_PRUNING, "default")),
+    ],
+    "STOCKFISH_LEVELS": V2_5_STOCKFISH_LEVELS,
+    "STOCKFISH": [("stockfish-%d" % elo, match_arguments("alphabeta", "%s%d" % (STOCKFISH_PREFIX, elo), 50, WITH_PRUNING))
+                  for elo in V2_5_STOCKFISH_LEVELS],
+    "TACTICS_PLAYERS": [("alphabeta", DEFAULT), ("alphabeta", WITH_PRUNING)],
+}
+
+
+'''
+Switches every step to the plan of that release. The settings above are the v2.4 plan.
+'''
+def use_release(release):
+    if release == "v2.5":
+        globals().update(V2_5)
 
 
 def run_fixed_depth(jobs):
@@ -272,10 +306,12 @@ STEPS = {"fixed-depth": run_fixed_depth, "equal-time": run_equal_time, "matches"
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Run the v2.4 experiments, or print their tables.")
+    parser = argparse.ArgumentParser(description="Run the experiments of a release, or print their tables.")
     parser.add_argument("steps", nargs="+", choices=list(STEPS))
     parser.add_argument("--jobs", type=int, default=10, help="games or puzzles at the same time")
+    parser.add_argument("--release", choices=("v2.4", "v2.5"), default="v2.4")
     args = parser.parse_args(argv)
+    use_release(args.release)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8") #the tables use the plus-minus sign
     for step in args.steps:

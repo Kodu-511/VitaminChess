@@ -183,6 +183,104 @@ Reproduce, changing the list for the other two rows:
 python chess/vitaminchess/arena/match.py alphabeta alphabeta --heuristics-a ordering,quiescence,tapered,mobility --heuristics-b ordering,quiescence,tapered --games 200 --depth 30 --time-ms 300 --positions bench/openings.csv --jobs 10
 ```
 
+## Search heuristics (v2.5)
+
+These change how the search spends its time, not the evaluation. All are on by default. They apply to alpha-beta only.
+Before them, v2.5.2 made the search 4 to 5 times faster by finding legal moves without playing them, with the same moves, scores and node counts as v2.4.
+
+- **`table`, position memory (transposition table, v2.5.4):** the same position is often reached by different move orders. The
+  search keeps each result by position key and reuses it when it was searched deep enough. A shallower result still says
+  which move to try first. An unfinished depth can now improve the move, because the last best move is searched first.
+- **`pvs`, principal variation search (v2.5.4):** only the first move gets a full search window. The others get a window of
+  one point, which is enough to show that they are not better. A move that does better is searched again.
+- **`null_move` (v2.5.5):** when the side to move is already ahead, it gives the opponent a free move and searches 2 plies less.
+  If it is still ahead, the position is not searched further. Never in check, never with only king and pawns, and only with at
+  least 3 plies left.
+- **`late_moves`, late move reductions (v2.5.5):** after the first 3 moves, quiet moves are searched 1 ply less, or 2 from the
+  11th move on. A move that surprises is searched again at full depth. Checks and answers to checks are not reduced.
+- **`leaf_pruning` (v2.5.5):** at the last ply it only looks for captures, so a stalemate exactly there goes unseen. Captures
+  that could not reach the best score so far, even with 150 centipawns to spare, are skipped.
+
+`table` and `pvs` keep the root value on every test position up to depth 4. The other three can change it, because they skip
+moves on purpose.
+
+"Off" is the v2.4 set (ordering, quiescence and tapered) with the faster v2.5 move generation. Each row adds to the one above.
+
+| Fixed depth, 10 positions | Nodes, depth 4 | Time, depth 4 | Nodes, depth 5 | Time, depth 5 |
+|---|---|---|---|---|
+| v2.4 engine, for comparison | 134,993 | 20.2 s | 807,496 | 130.3 s |
+| Off | 134,993 | 8.7 s | 807,496 | 61.8 s |
+| + `table`, `pvs` | 96,096 | 7.5 s | 399,264 | 34.3 s |
+| + `null_move`, `late_moves`, `leaf_pruning` | 44,542 | 3.0 s | 115,167 | 7.6 s |
+
+| Equal time, 25 openings | Mean depth at 300 ms | Mean depth at 1000 ms |
+|---|---|---|
+| v2.4 engine, for comparison | 2.00 | 2.85 |
+| Off | 2.11 | 3.15 |
+| + `table`, `pvs` | 2.60 | 4.04 |
+| + `null_move`, `late_moves`, `leaf_pruning` | 3.21 | 5.11 |
+
+The goal was depth 4 at 300 ms. It was not reached: a cooler laptop gave 3.46 on average, and depth 4 on half of the searches.
+
+| Match at 300 ms per move | Games | Wins | Draws | Losses | Elo difference |
+|---|---|---|---|---|---|
+| `table` and `pvs`, on against off | 74, stopped early | 45 | 14 | 15 | +149 ± 76 |
+| `null_move`, `late_moves` and `leaf_pruning`, on against off | 200 | 99 | 47 | 54 | +80 ± 43 |
+| v2.5 against v2.4.2 | 200 | 166 | 27 | 7 | +377 ± 63 |
+
+A match that stops early tends to overstate the difference, so read the first row as "clearly better" and not as an exact
+number.
+
+| 500 Lichess puzzles solved | 100 ms | 300 ms |
+|---|---|---|
+| Off | 269 | 297 |
+| All on | 273 | 343 |
+
+**The laptop was slower during these runs than during v2.4's.** With 10 games at once the processor lowers its speed after a
+few minutes. v2.4.2 also runs past its time limit by more on a slow processor: it used 412 ms per move in the match above and
+v2.5 used 291 ms. Both matches between versions were played twice, and the other round agrees: +63 ± 45 and +334 ± 57.
+
+Reproduce:
+
+```bash
+python chess/vitaminchess/arena/experiments.py --release v2.5 fixed-depth equal-time matches tactics stockfish
+python chess/vitaminchess/arena/experiments.py --release v2.5 summary
+```
+
+## Rating against Stockfish (v2.5)
+
+Stockfish 19 held to five ratings, 50 games each per round, 300 ms per move, with v2.4's openings, seed and settings.
+
+| Stockfish level | v2.5, round 1 | v2.5, round 2 | v2.4.2 the same morning |
+|---|---|---|---|
+| 1320 | 38-3-9 | 30-7-13 | 22-5-23 |
+| 1500 | 21-5-24 | 19-5-26 | 20-1-29 |
+| 1700 | 12-5-33 | 12-9-29 | 4-4-42 |
+| 1900 | 7-8-35 | 5-7-38 | 1-2-47 |
+| 2100 | 5-10-35 | 2-5-43 | 4-0-46 |
+| Rating that fits best | 1585 (1528 to 1638) | 1521 (1464 to 1576) | 1385 (1320 to 1443) |
+
+Results are wins-draws-losses, and ranges are 95%. **Both v2.5 rounds together give 1553 (1515 to 1593) from 500 games.**
+
+- The first round was repeated because the laptop turned out to be slow. The second round was slowed as well, so both count.
+- v2.4 measured 1456 on 22 December, when the laptop ran faster. That is why v2.4.2 played again under the same slow conditions. By
+  that comparison v2.5 is about 167 points stronger (99 to 246).
+- That gain may be too high. The laptop kept slowing down during the v2.4.2 games: it used 427 ms per move in the
+  first match and about 650 ms in the last two.
+- The gain is much smaller than the +377 from playing v2.4.2 directly. Matches between versions of the same engine usually
+  exaggerate the difference.
+
+## Matches that stop early and older versions (v2.5.3)
+
+`--sprt 0 30` stops a match as soon as the games show whether the first engine is 30 Elo stronger or not stronger at all, with
+a 5% chance of a wrong verdict each way. It looks at the score of each pair of games with the same opening. `version:` plays an
+older version from the git history:
+
+```bash
+python chess/vitaminchess/arena/match.py alphabeta version:v2.4.2 --games 400 --depth 30 --time-ms 300 --positions bench/openings.csv --jobs 10 --sprt 0 30 --out bench/results/games.csv
+```
+
 ## Raw data
 
-Every game and benchmark run on this page is saved in [`bench/logs/v2.2`](../bench/logs/v2.2).
+Every game and benchmark run on this page is saved in [`bench/logs/v2.2`](../bench/logs/v2.2), and for v2.5 in
+[`bench/logs/v2.5`](../bench/logs/v2.5).

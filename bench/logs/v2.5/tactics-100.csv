@@ -1,0 +1,1001 @@
+puzzle,rating,engine,heuristics,depth_limit,time_limit_ms,seed,solved,first_move,moves_found,moves_needed,answer,nodes,time_ms,average_depth,python
+ErNBV,859,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,e1e8 d7e8,95,8.8,1.0,3.13.17
+DxVLq,893,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,1,1,g7e7,148,8.2,1.0,3.13.17
+3rwkB,952,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,a7a8 a8f8,65,4.3,1.0,3.13.17
+6r7Cr,945,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,f6c3 c3a1,2363,200.3,2.0,3.13.17
+7ik1M,956,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,1,1,f8f5,23,2.2,1.0,3.13.17
+0Xuss,952,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,1,1,d1h1,45,3.8,1.0,3.13.17
+LDGxn,904,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,d5d6 f2g1,2706,200.3,4.0,3.13.17
+AlaFL,962,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,1,1,g4f3,23,2.2,1.0,3.13.17
+6r8c1,981,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,f7b7 b7c8,3254,200.3,1.5,3.13.17
+EDGPD,865,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,d5e7 e7f5,2304,200.3,2.0,3.13.17
+Mg7Xn,981,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,d4d8 d8e7,3480,200.2,2.0,3.13.17
+N8XtK,973,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,e5g4,1377,100.2,2.0,3.13.17
+APvcU,967,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,1,1,g3h2,109,7.6,1.0,3.13.17
+Fbaep,989,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,d7g4 b2c1,116,9.0,1.0,3.13.17
+2LFDM,915,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,h4g5 h1h8,1653,79.0,2.0,3.13.17
+AZHQS,999,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,f4g3 g3g2,1003,75.7,2.0,3.13.17
+1LHzP,966,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,b7b1 b1c1,2609,200.3,2.0,3.13.17
+9qpkP,908,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,d5e7 e7f5,2920,200.3,3.0,3.13.17
+Fofeg,949,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,e6e1 d7f5,2330,200.3,2.0,3.13.17
+NsX4e,676,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,1,1,h1e1,33,3.3,1.0,3.13.17
+KYvLx,971,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,a4a8 e6e7,2478,200.2,3.0,3.13.17
+GWZW7,824,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,d3a6 e2b5 b5b7,3056,211.0,1.67,3.13.17
+MZ8LN,991,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,c4e3 e3d1,3161,201.1,2.0,3.13.17
+F5HMU,914,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,e7g5 g5f4,83,6.5,1.0,3.13.17
+KWACC,898,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,f8c5 e8h8,3406,200.3,2.0,3.13.17
+JHlCC,952,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,d3e3 e3g3,2856,200.3,4.5,3.13.17
+IpnTx,928,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,1,1,f6h8,30,2.6,1.0,3.13.17
+8lTnL,980,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,f1f7,1115,100.2,2.0,3.13.17
+1fn4L,835,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,1,1,d4f4,37,2.3,1.0,3.13.17
+FAqIl,982,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,a5e1 e1d1,66,4.7,1.0,3.13.17
+4xLqC,961,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,d2g2 f5g3,1622,104.9,1.5,3.13.17
+BWbD7,965,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,1,1,f1f8,264,14.6,1.0,3.13.17
+FQxNE,991,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,h5h7 h7c7,3922,200.3,2.0,3.13.17
+JlZS4,993,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,d8d1 e8e4,2684,200.2,2.5,3.13.17
+Axlor,987,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,e2c4 c4c3,2799,200.2,2.0,3.13.17
+3pYeM,994,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,4,4,c4c7 c7f7 e5g6 f7g6,6946,400.5,3.0,3.13.17
+IiBuO,916,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,1,1,g3g7,47,3.4,1.0,3.13.17
+5DqEd,930,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,g1g6,1699,100.1,1.0,3.13.17
+MsKQk,869,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,1,1,h6h7,58,4.9,1.0,3.13.17
+0xdlA,986,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,e4g3 g3e2,2940,200.2,2.0,3.13.17
+7oFro,930,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,1,1,f3f7,87,7.4,1.0,3.13.17
+ICS15,901,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,1,1,a1d1,95,6.9,1.0,3.13.17
+71SJV,956,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,g7d4 e1f1,96,5.5,1.0,3.13.17
+LcBIF,685,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,1,1,f8f1,48,3.4,1.0,3.13.17
+8MzyZ,956,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,h7g6,1613,100.1,2.0,3.13.17
+0att6,948,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,c1f4,2072,100.1,1.0,3.13.17
+IpLNI,916,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,a7f7 f7e8,579,27.7,1.0,3.13.17
+BnJE2,892,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,1,1,g2g7,74,4.9,1.0,3.13.17
+0urF2,924,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,1,1,a3f3,47,4.1,1.0,3.13.17
+HtPJh,921,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,1,1,d2c3,44,3.4,1.0,3.13.17
+Dd9YX,678,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,g5f7 f7d6,3004,200.3,2.0,3.13.17
+BEmmn,997,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,f5f7 f7e7,2586,200.3,2.5,3.13.17
+GVKT0,999,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,e8e1 f6g4 h5g4,4842,300.4,2.0,3.13.17
+96QRi,837,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,d2e2 e2e7,2590,200.2,3.0,3.13.17
+JOaXn,976,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,e2e5 e5f6,110,7.8,1.0,3.13.17
+0KHBN,998,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,e5d3 d3b4,2653,200.4,2.0,3.13.17
+Fk4vl,972,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,h5e8 f1f8,247,15.6,1.0,3.13.17
+KIee3,954,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,b1b2,1605,100.2,2.0,3.13.17
+1Bfdz,989,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,d6f4 h5f4,3058,200.2,2.0,3.13.17
+966fo,981,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,d6b7 b1d1,3406,200.3,2.5,3.13.17
+1WkhM,958,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,1,1,d2e2,96,5.9,1.0,3.13.17
+4am3M,988,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,c2g6 g6f6 f6h8,4289,300.6,2.0,3.13.17
+FvBaL,981,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,b7c6,1606,100.1,2.0,3.13.17
+7ri79,990,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,e5e6 d6d7,2627,200.3,2.5,3.13.17
+E3Elh,967,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,1,1,h3h1,49,4.0,1.0,3.13.17
+Haxt0,968,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,e3c2 c2d4 d4b3,3938,300.3,3.33,3.13.17
+HyXC2,950,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,e3e2 d2d1q e1a5,3889,300.4,3.67,3.13.17
+FrkRo,872,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,e1f2 e2h5,2613,200.4,2.5,3.13.17
+9T70y,972,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,1,1,e8e1,42,4.1,1.0,3.13.17
+3nyII,995,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,e1e7 h4e7,2360,200.3,2.5,3.13.17
+MOyES,975,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,b8g3 h8g7,3185,200.3,2.5,3.13.17
+NIhXD,985,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,e7c5 c8c5,3293,200.3,2.5,3.13.17
+FbLZ1,947,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,1,1,h4g3,80,6.1,1.0,3.13.17
+BrK9I,963,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,e5d4 d4c5,1994,200.3,2.5,3.13.17
+9gtil,969,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,h7h8 h8e8,1750,115.2,1.5,3.13.17
+G1Suj,838,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,e4g3 g3e2,2663,200.3,3.5,3.13.17
+8pCgO,997,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,f4e5 d4e5,2873,200.2,2.0,3.13.17
+69eCu,991,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,d4f2 f2g2,125,10.6,1.0,3.13.17
+9tXnU,847,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,1,1,e7d6,56,5.2,1.0,3.13.17
+6w8Ia,989,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,b1b6 b6e6,83,8.5,1.0,3.13.17
+3ZyTv,989,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,1,1,b4e1,45,5.0,1.0,3.13.17
+LiQ8j,778,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,h6g5,1304,100.1,3.0,3.13.17
+Ez3tw,953,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,d2e4,1516,100.1,2.0,3.13.17
+LxubZ,778,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,d4e6 e6c5,2599,200.2,2.5,3.13.17
+JZ7iX,970,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,c3c4,1489,100.1,2.0,3.13.17
+F0WVQ,996,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,1,1,c2c1,30,2.4,1.0,3.13.17
+H5ClM,965,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,b4a3 a3b2,3128,150.7,1.5,3.13.17
+5TEn5,992,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,e6h3 e8e2,2667,200.2,2.5,3.13.17
+Mn4hA,992,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,d5e3 e3d1,3513,200.3,1.5,3.13.17
+1AlO1,823,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,e5f3 f8f3,3299,200.3,1.5,3.13.17
+L3JdI,914,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,c1g5 h5g6,2655,200.3,2.0,3.13.17
+6WRsN,970,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,h1g1,1379,100.1,1.0,3.13.17
+F2A1W,956,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,e8e1 e1f1,89,8.3,1.0,3.13.17
+GfIHf,951,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,b6b7 c6b7,2557,200.4,3.0,3.13.17
+KhYFG,937,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,b4f8 f8f6,863,71.8,2.0,3.13.17
+76CIb,968,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,e5e1 e1f1,141,6.9,1.0,3.13.17
+5XrMF,804,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,1,1,e7b4,514,20.3,1.0,3.13.17
+96tRm,936,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,b7b8q b8b6,149,11.9,2.0,3.13.17
+AloQs,915,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,1,1,c6a7,85,4.2,1.0,3.13.17
+Ku2eG,975,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,e6d6 b5d6,2667,200.3,2.0,3.13.17
+FjviI,1333,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,b7e7,1370,100.1,2.0,3.13.17
+9sPDq,1122,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,1,1,g4f2,196,11.4,1.0,3.13.17
+5eOSS,1121,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,h3h1 h4h3,1509,120.1,1.5,3.13.17
+0iqc6,1203,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,d6b5 b5d4,2531,200.2,3.0,3.13.17
+KMFsG,1074,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,g3h3 h3h5,65,6.7,1.0,3.13.17
+L7qfX,1348,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,1,1,f5g4,72,5.3,1.0,3.13.17
+4vFsI,1285,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,c1h6 h5e8,154,10.7,1.0,3.13.17
+B9hik,1383,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,c7g3 h2h1,1708,103.7,1.5,3.13.17
+IySOd,1006,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,e4f6 g2d5,2018,207.3,2.0,3.13.17
+JiMyR,1358,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,d8a8,1082,100.2,2.0,3.13.17
+18yBn,1307,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,a1f1 d3c2,2565,200.3,2.5,3.13.17
+GSSW1,1367,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,b7c8 c8d8,449,31.9,1.0,3.13.17
+7Ap76,1355,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,e7e8 e8f8 h3g4,2871,300.4,2.67,3.13.17
+1x6A2,1257,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,4,4,h5f6 g5h6 h6g6 g6f5,5942,400.4,5.5,3.13.17
+D5QOa,1045,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,f1f8 g7f8,110,9.0,1.0,3.13.17
+L1Dmn,1171,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,d7f5,1728,100.1,2.0,3.13.17
+8MlGl,1297,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,d5e5 c7e5,3269,200.3,2.0,3.13.17
+48STf,1129,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,d6e6 f4d6,1692,110.3,1.5,3.13.17
+EpHTl,1359,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,h7h8,1116,100.2,2.0,3.13.17
+BwKeU,1387,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,e6h6 h6f8,256,21.9,1.0,3.13.17
+AsjJX,1157,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,1,1,h6g7,140,8.2,1.0,3.13.17
+852RE,1180,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,1,1,b4b3,52,3.8,1.0,3.13.17
+1Mg5n,1085,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,a6d3 d3h7,2372,200.2,3.5,3.13.17
+5qeeB,1370,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,e4g3 e2h5,1299,86.9,2.0,3.13.17
+03mei,1182,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,g2d5,2068,100.2,2.0,3.13.17
+Ifuly,1191,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,a4a2 a5b6,2424,200.3,2.5,3.13.17
+IaJZy,1346,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,a6c4 d8d4,3268,200.4,2.0,3.13.17
+CO06W,1238,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,d3d5 d5a8,3875,200.3,2.0,3.13.17
+GqA6n,1360,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,e2c1,1590,100.2,2.0,3.13.17
+1xDYQ,1316,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,a5a6 b5c5 c5d5,4036,300.3,4.67,3.13.17
+1ukq1,1193,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,b5c4 d3c4,3483,200.3,2.0,3.13.17
+8Oo5i,1264,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,f2e1 d2e1q,354,21.2,1.0,3.13.17
+2lDla,1307,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,c6e7 e7d5,2720,200.2,2.5,3.13.17
+0OvAb,1152,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,g7d7 e1c1,3268,200.3,2.0,3.13.17
+78L18,1388,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,e4e1 c2e1,2747,200.2,3.0,3.13.17
+4yUaL,1297,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,b6c7 c6a6,3193,200.3,2.0,3.13.17
+09ZOa,1372,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,c2f2,1530,100.1,2.0,3.13.17
+8Iw89,1334,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,a2g2 g2g3 g3e3,4393,300.4,2.33,3.13.17
+0cjOf,1307,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,h7g6,2214,100.2,1.0,3.13.17
+5oMMt,1101,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,h3d7 e1e8 d7e8,4067,300.4,2.0,3.13.17
+N0QTh,1016,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,c1f4 f4d6 b6d6,4776,300.4,2.0,3.13.17
+EcAw4,1285,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,d6b4 b4c4,2768,200.4,2.0,3.13.17
+4RgTq,1278,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,g7g6 e8f6 g6g8,2322,169.5,2.33,3.13.17
+9VJHS,1388,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,h4g4 h3g3 g2g1q,3518,300.5,3.0,3.13.17
+6nYTa,1211,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,f6e4 d4e4 g7a1,3716,300.4,2.33,3.13.17
+8oY8l,1157,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,f6g4 g4h6,3141,200.3,2.5,3.13.17
+NZDBM,1331,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,d7c5,1938,100.2,1.0,3.13.17
+7ny7A,1121,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,5,5,e8e6 d3e4 d4d3 d3d2 d2d1q,6621,500.6,4.0,3.13.17
+3jLaB,1276,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,g5f6 h4h8,166,12.0,1.0,3.13.17
+4ZHHX,1285,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,g3f2 f2a7,2772,200.2,3.0,3.13.17
+Mji0H,1253,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,b1b2 d6c5,2628,200.3,2.0,3.13.17
+I8iGe,1328,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,f2d3,1923,100.1,1.0,3.13.17
+3yrWY,1304,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,b7f3 d6h2,3568,200.5,1.0,3.13.17
+3zoXH,1320,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,d4f3 f3h2,3348,200.4,2.0,3.13.17
+NGdTi,1127,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,f8f6 d8d6 d6e6,4409,300.4,2.67,3.13.17
+3Isjc,1392,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,h7f7,1381,100.1,2.0,3.13.17
+J10DB,1244,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,h5f3,1603,100.2,1.0,3.13.17
+IieWf,1210,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,4,h7h5,1417,100.1,3.0,3.13.17
+65iuL,1163,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,d5f6 f1f6,3608,200.4,1.5,3.13.17
+0ArIk,1179,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,c2e1 e1d3,2573,200.3,3.0,3.13.17
+JiOX1,1070,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,c8b8,1871,100.2,2.0,3.13.17
+AcBnV,1230,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,g7h6 h6d2,2170,200.3,2.0,3.13.17
+I4TJG,1085,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,c4d3 d3e4 e4f5,4028,300.6,2.33,3.13.17
+2oIkP,1135,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,e7d8 c7d8q,88,7.4,1.0,3.13.17
+4z96f,1323,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,g8g7 g7c7,2900,200.2,3.5,3.13.17
+942h3,1337,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,e3c5 c4f7 c3c5,3523,300.5,2.0,3.13.17
+H4tHl,1175,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,d1b2 b2d3,2466,201.1,3.5,3.13.17
+7Mpbn,1327,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,e7g7 g7g6 g6g5,4281,300.4,3.33,3.13.17
+5f4wW,1095,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,1,1,h4h7,76,6.2,1.0,3.13.17
+7fHOy,1384,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,d8d6 c6e5,2943,200.4,2.0,3.13.17
+2OHdl,1384,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,b5c5,1369,100.2,2.0,3.13.17
+HHiOp,1285,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,d1g1 f5f8,2330,200.3,2.5,3.13.17
+DAscH,1093,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,d1d8 g5f6,3279,200.3,2.0,3.13.17
+5D2qE,1025,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,1,1,b5d6,176,11.1,1.0,3.13.17
+9bUVu,1059,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,g5e4,1321,100.1,2.0,3.13.17
+9Wc7C,1163,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,h3h2 h2h1q,3042,200.3,3.5,3.13.17
+5rVnt,1317,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,1,1,h4h8,336,16.7,1.0,3.13.17
+LgR24,1371,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,g1g2,1920,100.1,2.0,3.13.17
+Bxtxe,1383,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,f3d5,1308,100.1,2.0,3.13.17
+EbuvB,1047,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,d1d2 d2a5,2842,200.2,2.5,3.13.17
+CYzXQ,1107,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,h5b5,1539,100.1,2.0,3.13.17
+2gUqf,1150,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,b6f2 f2g2,116,9.5,1.0,3.13.17
+7ZcPY,1314,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,g7g6 f5g6 c7d6,4732,300.4,2.0,3.13.17
+Bs9vX,1271,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,c5f2,1507,100.1,2.0,3.13.17
+KuVYg,1268,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,a7a5 g3f4 f4f5,3198,300.4,3.67,3.13.17
+2Wg6j,1185,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,3,f8f1 b5d5,2230,209.0,2.0,3.13.17
+HUmJH,1172,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,f2f8 c2c1q,2740,200.2,4.0,3.13.17
+3v9OW,1242,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,e2e1 d3e2 b4f8,2598,306.2,2.0,3.13.17
+4Fz3i,1317,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,d4e5 d5c7 c7a8,2117,310.0,2.33,3.13.17
+Aec3N,1253,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,f6f2 f2f3,1239,106.0,1.5,3.13.17
+2kUr4,1187,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,h5g3 f3f5,1604,103.2,1.5,3.13.17
+FV07h,1219,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,1,1,b6f2,294,12.8,1.0,3.13.17
+DBqXz,1358,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,c2d3,1459,100.2,2.0,3.13.17
+6WBXc,1363,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,f7e6 f8d8,101,8.7,1.0,3.13.17
+7hhy1,1335,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,c8c1 d7a4,2000,207.6,2.0,3.13.17
+53ncs,1274,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,d3d2,472,101.5,1.0,3.13.17
+93HT3,1256,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,f8g7,1511,100.1,2.0,3.13.17
+CB7jZ,1130,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,d1d8 f7f8 f1f8,437,128.1,0.67,3.13.17
+1awoN,1268,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,a2b2 c8a8 b2a2,1467,301.5,2.0,3.13.17
+BKuV7,1232,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,a8e8 e8e3,641,203.1,1.5,3.13.17
+IiKLS,1616,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,4,e6e7,409,102.6,1.0,3.13.17
+0db6n,1550,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,1,1,d6f8,89,31.5,1.0,3.13.17
+GqLUN,1652,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,e1d1,462,102.5,1.0,3.13.17
+2Y8U7,1464,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,g6g4 h5f7,872,201.7,1.5,3.13.17
+IPzWm,1672,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,g3g4,423,100.2,2.0,3.13.17
+5RHZe,1535,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,h2h4 b7h7,207,51.6,1.0,3.13.17
+FazPY,1702,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,c1f1 e6c4 c4a6,1145,306.5,2.0,3.13.17
+9CEUN,1620,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,e2c2,558,100.2,1.0,3.13.17
+LZQSS,1531,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,e6a2,472,100.2,1.0,3.13.17
+CGSb1,1647,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,c6b8 c8d6,861,201.0,2.0,3.13.17
+Hmi1I,1484,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,2,e4g3 h4e7,981,203.1,1.5,3.13.17
+M7urd,1715,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,e5d4,483,101.0,1.0,3.13.17
+GpHU4,1476,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,3,h3h7 h7e7,862,207.0,1.5,3.13.17
+0HayW,1633,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,c5e4 c8c1,773,203.9,2.0,3.13.17
+EjKQT,1524,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,a1f1 c4f7,1052,202.8,1.0,3.13.17
+4S7NN,1542,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,f3f6 g1g8 g8a8,1282,301.7,1.67,3.13.17
+BuV0y,1426,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,e8e2 e2e3 b6e3,1305,305.4,1.33,3.13.17
+0sKJl,1797,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,b3g3 g3f4,929,200.3,1.5,3.13.17
+HJ7BD,1451,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,f3e2 e2d3,736,201.9,2.5,3.13.17
+5kKL1,1521,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,5,f1c4,466,100.1,2.0,3.13.17
+JMABq,1656,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,h8h2 a8f3,877,203.1,2.0,3.13.17
+BDRmz,1435,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,d1a4 a4d4 f3d4,1047,304.6,2.0,3.13.17
+J7YTQ,1668,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,h4e7,521,100.2,1.0,3.13.17
+CjQAU,1727,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,2,b6c7 g4g3,849,202.0,2.5,3.13.17
+FGKT9,1455,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,a1c1,462,103.1,1.0,3.13.17
+5ilW0,1660,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,f6f2,444,100.2,2.0,3.13.17
+IqpBW,1634,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,f4f3 f5f3,874,205.8,1.5,3.13.17
+BN7J6,1715,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,b2b4,333,101.7,2.0,3.13.17
+IX9Du,1789,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,h1h7,400,101.1,1.0,3.13.17
+5a57L,1416,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,c2f2 g5h3 h3f4,1337,303.7,1.67,3.13.17
+197jj,1704,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,h6f4 f4d2,1002,200.3,1.5,3.13.17
+J0V4r,1409,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,f4h2,388,102.3,1.0,3.13.17
+2A0W1,1495,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,2,4,f4e4 f5e4 e4e3,1178,302.7,3.33,3.13.17
+0jg3P,1659,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,f4f6,379,102.5,1.0,3.13.17
+0LdRN,1623,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,f7e7 e7e6,1058,200.3,1.5,3.13.17
+5SZ8i,1629,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,d4a7,413,100.2,1.0,3.13.17
+0pKiO,1686,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,d6d5 e5c7,935,200.4,1.5,3.13.17
+IS00h,1401,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,f4e5 e5b2,722,200.4,2.0,3.13.17
+3nkLT,1523,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,d5e6,499,100.8,0.0,3.13.17
+8Z37N,1735,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,c7d7,547,100.9,0.0,3.13.17
+M6gqP,1450,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,c6c4 e3d2 d2c1,1223,304.1,3.0,3.13.17
+CPmtD,1751,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,e2e3 e3f3 b8b1,1092,303.7,1.67,3.13.17
+Ne7uP,1673,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,h5h7,441,103.0,1.0,3.13.17
+4Ppx2,1648,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,f2b2,428,102.2,2.0,3.13.17
+FBxkH,1580,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,c6c7 g3f5 c7c8q,1545,302.5,1.67,3.13.17
+9aoas,1565,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,h3h1 h1h2,867,207.1,1.0,3.13.17
+9Fr2h,1629,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,h6f8 e7f8q,125,36.0,1.0,3.13.17
+6bsZ2,1414,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,g7d4 b6c6,830,203.0,2.0,3.13.17
+F5r0b,1558,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,a3a2 a2f2 g4f5,1045,303.8,2.67,3.13.17
+HY4XW,1599,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,f5e4 g4d1,831,206.1,1.5,3.13.17
+0wdxc,1427,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,b4c2 d8d1,525,117.6,1.0,3.13.17
+Lh27O,1725,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,e5d5 c6e7 e7d5,1218,305.2,1.67,3.13.17
+5OUiP,1772,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,d7d5,495,103.3,1.0,3.13.17
+DYoS9,1517,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,d1d4 d4f4 h6f4,1283,308.4,1.67,3.13.17
+IINZx,1474,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,a1h1 a2a1q,871,202.5,2.5,3.13.17
+1mkmA,1592,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,f3e5 e5c6,885,202.5,1.5,3.13.17
+BeWQz,1481,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,d2e3 d1d7,1033,203.6,0.5,3.13.17
+Ja3r1,1514,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,b2b4,386,100.2,1.0,3.13.17
+1Qrjy,1722,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,c8h3 d8a8,994,204.5,2.0,3.13.17
+ItBUg,1486,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,e6b6,376,101.6,2.0,3.13.17
+7cKzV,1529,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,h4h5,363,103.7,1.0,3.13.17
+5E4Y4,1760,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,e7e5 b8a8,1074,200.5,1.0,3.13.17
+JxV8y,1590,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,f5d5 d5e4,875,202.9,1.5,3.13.17
+8rf2d,1580,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,e7c5 c5f2,1063,203.1,1.0,3.13.17
+LUh9Z,1446,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,g3h3 h3h2,98,34.5,1.0,3.13.17
+1jm6u,1729,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,3,c6d5 d5e6,928,202.0,1.5,3.13.17
+Lq3vR,1550,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,e5c6 c8d8 d8d4,1093,302.0,2.0,3.13.17
+39qip,1502,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,e5d5 g6f7 f7e8,938,304.8,3.33,3.13.17
+AQG00,1487,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,h5h6,344,100.2,3.0,3.13.17
+MPDnx,1632,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,d4d5,353,100.2,1.0,3.13.17
+1y2wA,1450,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,4,f4d5,476,103.6,1.0,3.13.17
+5s9s0,1627,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,d4b4 c3d5 e3e7,1294,305.3,1.67,3.13.17
+1IS2e,1600,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,c4e5,381,100.8,2.0,3.13.17
+KBDH9,1546,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,f5h6 d2h6,919,204.0,1.0,3.13.17
+0OaLr,1413,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,f3g4 g1h1 h1h2,644,136.7,1.0,3.13.17
+9EKjm,1674,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,b4b3,441,100.2,2.0,3.13.17
+M0WtO,1761,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,h7g7,472,100.2,1.0,3.13.17
+06bKN,1636,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,d3e2 h5e2 d8d7,1203,303.8,1.67,3.13.17
+KjYoL,1442,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,c3c4,495,103.3,2.0,3.13.17
+0RHQx,1770,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,g4e5 e5d3,957,203.8,1.5,3.13.17
+KqINe,1629,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,a5e1 e1e5 e5c7,1226,300.6,1.33,3.13.17
+6hDMx,1600,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,h6h7,555,102.5,1.0,3.13.17
+MPvaR,1689,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,f5d4,565,102.6,0.0,3.13.17
+L03Y2,1520,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,4,4,d6c5 g8g1 d3e3 c5e3,1591,401.6,1.75,3.13.17
+AruhN,1754,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,f2g2,444,100.6,2.0,3.13.17
+3CSdn,1627,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,g7c3,554,102.6,1.0,3.13.17
+5LwT5,1412,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,d4c3 f6c3,116,40.9,1.0,3.13.17
+8YMuB,1425,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,d5c4 e5f3 c4f1,1290,302.5,1.67,3.13.17
+D9Jan,1594,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,b2c3,438,100.7,1.0,3.13.17
+0rNIp,1621,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,e4g4,516,100.9,0.0,3.13.17
+31Qdg,1452,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,e4d5 d5a2,798,203.8,2.0,3.13.17
+InQbG,1673,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,4,b3d5,535,102.3,0.0,3.13.17
+HysTF,1768,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,f4f3,434,101.0,2.0,3.13.17
+4SI6s,1677,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,d5e4,614,103.9,0.0,3.13.17
+CYNpP,1443,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,c7c4,446,100.5,1.0,3.13.17
+CKqIw,1537,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,c3a1 a1d4 d4c4,1423,306.8,1.33,3.13.17
+GUet6,1609,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,c4c3 d1a1 f7b3,1462,305.2,2.0,3.13.17
+73AOv,1712,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,b1d2,484,100.2,1.0,3.13.17
+EKkLE,1501,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,c7c6 e6e5 c6c5,1133,304.4,3.0,3.13.17
+3GTJR,1459,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,h4h3 h3h2 f4f1,1185,302.9,2.33,3.13.17
+FJNnQ,2086,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,c8g4,450,100.1,1.0,3.13.17
+99HTD,2048,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,2,g7d4 d4f2,993,203.8,1.0,3.13.17
+IUwxt,2005,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,c6d4,392,100.2,3.0,3.13.17
+8DzxN,1816,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,e3b6 b3d2,926,200.4,2.0,3.13.17
+My4ox,2030,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,c4c5,608,102.4,1.0,3.13.17
+0gugF,1876,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,g8g7,518,103.6,1.0,3.13.17
+03rAq,2064,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,c5c6,382,100.2,3.0,3.13.17
+IAjpt,1920,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,h5f3,423,100.3,1.0,3.13.17
+EA2rz,1982,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,c4c3 a6a7,926,200.3,1.0,3.13.17
+Ns9KS,1990,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,2,e3e4 e4g4,1135,203.7,0.5,3.13.17
+7CPsX,1838,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,d3g6,465,100.2,1.0,3.13.17
+45LUV,2046,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,d5d4,499,100.1,1.0,3.13.17
+8N8b8,2134,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,d4b5 b5d4 d4b3,1075,303.9,2.67,3.13.17
+CVZvC,1940,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,4,h5h6 f6g5,805,202.3,1.5,3.13.17
+BkIKn,1810,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,a4d7 d5f6 f6d7,1482,304.4,1.0,3.13.17
+G1YCu,2054,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,c7c8,480,100.6,1.0,3.13.17
+6kwJw,1968,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,2,f3f7 f7a7,954,201.0,1.5,3.13.17
+NmCDK,1990,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,a1d1,349,101.3,1.0,3.13.17
+AoQjm,1922,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,4,e3e4,499,100.2,1.0,3.13.17
+IVpha,1829,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,d5b5,431,101.0,1.0,3.13.17
+7LCmv,1846,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,2,g2h3 d3b5,957,200.8,1.0,3.13.17
+A2gxW,1848,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,e8e1 d6d4,837,201.8,2.0,3.13.17
+3Ow64,1893,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,g5g6,371,100.8,2.0,3.13.17
+IaNOe,1889,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,f2f4 f4e5,1083,201.6,1.0,3.13.17
+Iad0t,1834,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,a1b1,499,103.2,1.0,3.13.17
+9QKaL,1873,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,b7f3,569,104.1,0.0,3.13.17
+IQ5r3,2118,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,4,4,g7c3 b8b1 f7f6 g8g7,1723,404.6,1.5,3.13.17
+CBOkZ,1864,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,3,f6e5 e5c7,858,203.9,1.5,3.13.17
+EZBbu,2044,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,e1d2 f2e3,926,202.0,2.0,3.13.17
+IrQcT,2061,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,4,g7g1 f4e4,755,205.1,2.0,3.13.17
+Ftfy3,1917,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,g2f3,533,101.9,1.0,3.13.17
+5FV5M,1883,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,2,g6f7 e3d4,1059,203.6,1.0,3.13.17
+AaKVi,1893,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,g6d3,409,100.2,1.0,3.13.17
+K3mfS,2013,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,4,e5c4,439,100.2,1.0,3.13.17
+4mE3B,1849,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,4,h3h4,465,100.2,1.0,3.13.17
+07AKC,2018,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,4,a4a3 a3a2,728,202.0,3.0,3.13.17
+7wddY,1921,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,d4c5,468,104.9,1.0,3.13.17
+HY6r6,1916,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,c1c8 c8g4 e3d4,1283,303.9,1.33,3.13.17
+7nZlA,1877,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,f2d2 f3g5,757,202.8,1.5,3.13.17
+8tpIr,1925,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,d3e3,315,100.2,3.0,3.13.17
+LZWdp,2142,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,b8d8,424,100.6,1.0,3.13.17
+3Zn2L,1886,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,e5f4 f4g3 g7f6,1105,302.8,1.67,3.13.17
+BUnQN,2096,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,b5d4,573,104.0,0.0,3.13.17
+Mhqh5,1895,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,g3g2 f5f4,842,201.4,2.0,3.13.17
+BFmOK,2059,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,b5a4,552,100.2,1.0,3.13.17
+G2uPC,1965,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,c3d5 c4d5 h5d5,1579,301.6,1.0,3.13.17
+Ae8Xj,1854,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,b2b4 d3d4,797,203.5,1.5,3.13.17
+1k37I,2035,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,f6f7,549,103.2,0.0,3.13.17
+Ia923,1828,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,c8d8,430,100.2,1.0,3.13.17
+4qTpG,2142,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,d2a2,380,102.5,1.0,3.13.17
+KZ9Ni,2091,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,f3f4,396,103.0,3.0,3.13.17
+I2juq,1888,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,d6e5 d5g2 d8d1,1479,300.5,1.33,3.13.17
+Jv50V,1882,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,3,c3d5 d5f4,1009,202.4,1.0,3.13.17
+2wMQd,1808,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,f6f3 d8g5,724,200.7,1.5,3.13.17
+5e7Sv,1943,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,a1f1,448,103.5,1.0,3.13.17
+4NdX8,1803,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,g3g4,536,102.6,1.0,3.13.17
+5hICU,2167,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,g6f6,602,101.1,0.0,3.13.17
+ADyUa,2056,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,a6a5,355,100.2,2.0,3.13.17
+MFYbN,1989,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,2,h4g5 b8g8,907,200.9,1.5,3.13.17
+GQfi6,2152,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,2,e4g2 g2a8,791,206.5,2.0,3.13.17
+BDpHw,1971,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,g3g2 g7g2 e4f3,1482,302.2,1.67,3.13.17
+3GWg9,1925,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,c8d7,435,104.3,1.0,3.13.17
+7wqeQ,1968,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,g4g5 f4g5 d4e4,1168,304.9,3.67,3.13.17
+GY5EH,1976,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,e2d3,418,100.1,2.0,3.13.17
+6HKe2,2084,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,a7d4,486,101.3,1.0,3.13.17
+FvaCX,1876,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,4,4,d1f1 f5e3 e3c2 c2a1,1804,403.6,2.0,3.13.17
+G1TMn,1884,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,e3e4,413,103.8,4.0,3.13.17
+NLsjN,1855,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,e4e2 b1d3,911,200.4,2.0,3.13.17
+K22xM,1807,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,f3e3 d1d8 d8f8,1236,307.1,1.67,3.13.17
+Gl36g,2081,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,e2e1q,493,102.7,0.0,3.13.17
+3iiBU,1917,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,3,h5h6 a3a4,612,204.8,2.5,3.13.17
+65MLk,1990,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,3,e1f2 f2g1,677,202.5,1.5,3.13.17
+JT4Yc,1866,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,h4f3,530,101.6,1.0,3.13.17
+MgBOq,2013,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,e8e5,527,100.7,1.0,3.13.17
+NpdrE,1971,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,d5e7 e7g6 e6d8,1391,303.2,2.0,3.13.17
+Hmugq,1912,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,e5f6 e4f5 f6f5,1223,307.4,2.33,3.13.17
+0bUa4,1982,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,d4g4,551,103.8,0.0,3.13.17
+CJNGj,1822,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,d6d7 g7g1,865,202.9,2.0,3.13.17
+CzoZU,1820,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,d7c6 f6d8 a1a2,1236,305.7,1.67,3.13.17
+HOoYC,1867,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,e2e5 b2e5 e5f6,1262,303.7,2.33,3.13.17
+1qakP,2166,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,3,e4f6 h2d6,1073,204.3,0.0,3.13.17
+7ffqh,1912,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,5,h1g1,541,100.1,1.0,3.13.17
+0ywds,1842,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,2,h6c6 h3h2,771,200.4,3.0,3.13.17
+3ZpIw,1968,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,b1c3,478,100.9,1.0,3.13.17
+HMdIg,2137,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,3,b4c3 a5a4,704,201.2,3.5,3.13.17
+HfedC,1943,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,d3g6,493,100.7,1.0,3.13.17
+2Bial,1868,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,b3e6,398,100.2,2.0,3.13.17
+9gZvj,2057,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,a1d1,430,100.2,1.0,3.13.17
+78F3j,2060,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,h4g4 f5c8,855,203.6,2.0,3.13.17
+GxHsD,1854,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,4,h6e3,417,101.0,1.0,3.13.17
+5rsOK,2172,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,c3c6,538,100.9,0.0,3.13.17
+DiRwE,1828,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,a4a3 a3b2,977,203.8,1.5,3.13.17
+8Yada,2008,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,f5f4 g5h4,697,200.4,3.0,3.13.17
+BkZ0k,1803,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,a1g7,639,104.3,0.0,3.13.17
+4b3vC,2125,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,4,e2f4,492,101.6,1.0,3.13.17
+5ve7h,1918,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,e3e8 e1e8 f3d5,1245,302.9,1.67,3.13.17
+04tyQ,1863,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,5,e8f8,542,102.5,1.0,3.13.17
+4rEXu,1990,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,g5f6 c1a1 f6a1,1291,305.8,2.0,3.13.17
+NIcpA,2139,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,d6d8,460,100.2,2.0,3.13.17
+3ofcj,1897,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,c6e8 c1c8 g1f2,1313,305.7,1.33,3.13.17
+1ebjC,2227,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,4,b4c3,454,101.9,2.0,3.13.17
+EiaDa,2251,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,a4b3 e6f7,738,202.9,3.0,3.13.17
+A7XDn,2332,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,4,g3g2,401,100.2,1.0,3.13.17
+7n18S,2314,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,c3c4,400,101.9,2.0,3.13.17
+9PjSI,2320,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,5,5,g4g6 h3h6 e5f6 f6g7 g6e8,2261,505.7,1.4,3.13.17
+6gPUG,2378,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,4,c2c1q c1g5,939,206.7,1.5,3.13.17
+KqBCq,2287,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,a5a4,440,100.2,2.0,3.13.17
+J3eF0,2307,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,2,6,b5b4 b4b3 e6e5,1055,304.0,3.33,3.13.17
+2pZvy,2237,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,2,4,c4c3 c3c2 c2c1q,1308,308.7,2.0,3.13.17
+31Kuy,2284,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,4,f5f6 e4d4,814,203.6,1.0,3.13.17
+82lid,2342,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,f7g6,381,103.0,2.0,3.13.17
+5sJzn,2200,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,4,g4e5,425,100.2,1.0,3.13.17
+9vQql,2432,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,b6c5,317,100.6,3.0,3.13.17
+8M9WS,2398,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,5,a7a4,449,100.2,1.0,3.13.17
+AAjvQ,2281,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,2,3,g4e2 e2f1 g6g2,1609,302.2,1.33,3.13.17
+6mdyJ,2346,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,2,5,g1f1 d1d7 b7d6,1328,302.4,1.67,3.13.17
+Ijbka,2216,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,c5a6,502,100.1,1.0,3.13.17
+JwLMT,2256,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,h3g2 f5f1,218,47.4,1.0,3.13.17
+K7Xz0,2242,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,4,4,h6f4 c8a6 a6b5 d4d1,1882,408.0,1.5,3.13.17
+5eW0X,2357,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,4,d5d7,385,103.3,1.0,3.13.17
+4mne6,2239,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,5,5,f2g2 g2g6 c6d5 d5e4 e4f3,905,187.2,1.2,3.13.17
+LtjFi,2319,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,3,d6c4 b3b2,689,200.3,2.5,3.13.17
+Jaw4X,2410,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,g3f2,410,100.2,1.0,3.13.17
+1DLYH,2218,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,h8e8,364,101.7,1.0,3.13.17
+6WanY,2301,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,d4d3,453,101.5,1.0,3.13.17
+DTEhT,2471,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,g3e3,470,104.0,1.0,3.13.17
+9EtAU,2300,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,a3b4 f6g7 g7h6,978,303.9,2.0,3.13.17
+FPcnZ,2543,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,3,4,f2d4 h5h4 a6a5 e6f5,1315,401.9,3.0,3.13.17
+MSRw9,2236,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,4,e3e5 e5d5,816,200.4,2.0,3.13.17
+EDlRg,2361,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,f5g4,416,102.0,1.0,3.13.17
+CC2Hm,2331,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,e2e4,461,102.7,1.0,3.13.17
+BLLYV,2203,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,e1c3,483,100.2,1.0,3.13.17
+KXvuo,2341,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,h4h5,500,100.2,1.0,3.13.17
+8Qa1J,2312,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,3,c1b2 b2d4,1042,202.7,1.0,3.13.17
+6xl98,2470,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,2,3,e5d6 d6d7 h2g3,1269,303.1,1.33,3.13.17
+8fhcH,2220,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,2,3,d7e6 e6d5 e3e4,1176,304.3,2.33,3.13.17
+1QNZH,2211,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,e2d4,447,100.6,1.0,3.13.17
+DFxQN,2258,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,3,e6f5 d5d4,699,200.6,3.0,3.13.17
+Lvi0D,2399,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,e1g1,403,100.2,2.0,3.13.17
+JkkIv,2587,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,c1b2,503,100.2,1.0,3.13.17
+6XPoR,2225,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,g4f4,468,102.1,2.0,3.13.17
+5ujkc,2521,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,3,f3f1 f1d1,892,206.5,2.0,3.13.17
+BOyZr,2212,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,b1e4,427,100.6,2.0,3.13.17
+DRRsT,2208,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,f4e4,385,100.2,1.0,3.13.17
+2oVAS,2220,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,5,c5c6,346,102.5,3.0,3.13.17
+Jl0Iv,2297,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,4,c3c8 g4g5,819,200.3,1.5,3.13.17
+5ZTsg,2280,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,g2h3,534,100.8,0.0,3.13.17
+6PCJr,2259,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,b4e1,440,103.6,1.0,3.13.17
+BmTjt,2276,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,4,g5g4,544,102.0,1.0,3.13.17
+6nN10,2397,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,5,f5c5,469,100.2,1.0,3.13.17
+A79nu,2414,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,g3e5 e5b5,834,204.5,2.0,3.13.17
+L4J5k,2413,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,d5e6 a6a8,860,201.6,1.0,3.13.17
+51nA9,2322,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,5,d8e7 b7b2,934,200.9,1.0,3.13.17
+54FMQ,2245,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,5,5,e4d5 d4c5 e3e4 e4f5 f5g6,1866,507.2,3.0,3.13.17
+MT1g6,2227,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,4,e4d5,460,101.1,1.0,3.13.17
+JQLYD,2350,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,a8b7,472,100.2,1.0,3.13.17
+AVDvV,2516,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,g4f5,457,101.6,4.0,3.13.17
+He7C7,2306,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,5,c3d4,440,103.3,2.0,3.13.17
+9liAR,2271,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,a4d7 d6a6 a6a8,1422,302.1,1.33,3.13.17
+5bXzY,2304,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,4,4,c3e2 e8e2 e2d2 c5c2,2098,401.8,1.5,3.13.17
+MNBfS,2367,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,f3a8,417,101.7,1.0,3.13.17
+0wbPe,2451,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,e3f3,422,100.7,2.0,3.13.17
+GfQX7,2266,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,f4h3 h6h4 h3g1,1323,303.3,1.33,3.13.17
+4R6cn,2269,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,d7c6,386,100.2,1.0,3.13.17
+0Zy6z,2242,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,5,h1g2,499,100.2,1.0,3.13.17
+8HoaG,2461,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,3,3,f3f4 f4f5 f5e4,1038,306.4,3.0,3.13.17
+LQ00Q,2207,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,c8e8,580,101.7,1.0,3.13.17
+4KF1v,2243,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,c4d2 c7f4,923,204.2,1.0,3.13.17
+4fLee,2236,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,e1e6,435,101.0,1.0,3.13.17
+HWoWH,2264,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,b2b3,376,102.3,3.0,3.13.17
+1izO0,2352,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,h5g5,576,101.4,0.0,3.13.17
+39iDL,2263,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,3,h4f3 d6d5,1032,205.2,1.0,3.13.17
+9h1Cs,2349,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,4,4,d3h7 d2b4 b4f8 f8c8,1881,406.9,1.25,3.13.17
+Gmavb,2351,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,e7g5,467,101.6,2.0,3.13.17
+AVlpU,2367,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,4,a6a7 a7a8q,791,204.3,2.0,3.13.17
+LfdGz,2390,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,5,d3e3,457,100.2,1.0,3.13.17
+DAfAS,2332,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,h2g1,419,100.4,1.0,3.13.17
+Aa7Ox,2270,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,c7d6,483,101.3,1.0,3.13.17
+C8cmn,2517,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,2,4,d7d6 e5d6 d6c5,1030,301.2,2.67,3.13.17
+MYjWW,2374,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,h5e2,601,103.8,0.0,3.13.17
+9Q4cn,2387,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,4,b1c1,457,102.5,2.0,3.13.17
+8iB4R,2258,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,b4b5 f4g5,815,205.7,2.5,3.13.17
+MbPvF,2250,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,3,f3f8 g3f2,906,203.6,1.5,3.13.17
+HMIJi,2375,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,2,2,a3c2 e4d3,722,200.9,2.0,3.13.17
+Bkb5x,2377,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,3,b3a3 f5f4,821,203.2,4.0,3.13.17
+6ChxG,2298,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,4,d1e3 g7b2,1022,204.7,1.5,3.13.17
+4qwPy,2257,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,3,f2g3 g3a3,931,204.2,1.0,3.13.17
+AFxx5,2353,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,2,5,e4d5 d3d4 c3c4,1129,302.5,3.0,3.13.17
+3IZWi,2327,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,g1e1,422,102.4,1.0,3.13.17
+49zPU,2261,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,b7b5,386,100.8,3.0,3.13.17
+EEvNH,2241,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,4,g3h4 c3c6,959,202.3,1.0,3.13.17
+AYnyp,2246,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,2,g4f5 c4e3,812,201.6,2.0,3.13.17
+IRCA8,2220,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,a2a3,442,100.2,1.0,3.13.17
+9nf2j,2379,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,3,f1c4 d2d3,977,200.4,1.0,3.13.17
+DllGN,2268,alphabeta,ordering+quiescence+tapered,30,100,2001,1,1,5,5,f8f7 d8d2 f7f8 a2g8 f8g8,2459,505.9,1.4,3.13.17
+JSjTe,2513,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,4,c7e6,463,100.2,1.0,3.13.17
+0MtiM,2225,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,3,g8g3,460,100.2,1.0,3.13.17
+6tHG3,2347,alphabeta,ordering+quiescence+tapered,30,100,2001,0,0,0,2,e2e7,496,103.7,0.0,3.13.17
+8YkNS,2237,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,4,7,d6c5 e7d7 c5c4 d7d6 d6e5,1794,505.6,3.8,3.13.17
+HHjxN,2333,alphabeta,ordering+quiescence+tapered,30,100,2001,0,1,1,3,h4h5 b3c2,713,200.4,3.0,3.13.17
+ErNBV,859,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e1e8 d7e8,83,15.0,1.0,3.13.17
+DxVLq,893,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,g7e7,104,25.5,1.0,3.13.17
+3rwkB,952,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,a7a8 a8f8,67,6.8,1.0,3.13.17
+6r7Cr,945,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f6c3 c3a1,1110,200.5,2.0,3.13.17
+7ik1M,956,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,f8f5,27,5.2,1.0,3.13.17
+0Xuss,952,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,d1h1,43,8.1,1.0,3.13.17
+LDGxn,904,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d5d6 f2g1,1081,200.7,4.0,3.13.17
+AlaFL,962,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,g4f3,23,1.3,1.0,3.13.17
+6r8c1,981,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f7b7 b7c8,1111,200.4,2.0,3.13.17
+EDGPD,865,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d5e7 e7f5,1259,200.8,2.0,3.13.17
+Mg7Xn,981,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d4d8 d8e7,1028,200.3,1.5,3.13.17
+N8XtK,973,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,e5g4,554,103.2,2.0,3.13.17
+APvcU,967,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,g3h2,76,14.4,1.0,3.13.17
+Fbaep,989,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d7g4 b2c1,116,20.4,1.0,3.13.17
+2LFDM,915,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,h4g5 h1h8,745,132.6,1.5,3.13.17
+AZHQS,999,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f4g3 g3g2,721,126.5,1.5,3.13.17
+1LHzP,966,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,a5a4,612,103.5,1.0,3.13.17
+9qpkP,908,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d5e7 e7f5,1343,200.4,3.0,3.13.17
+Fofeg,949,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e6e1 d7f5,1404,204.7,2.0,3.13.17
+NsX4e,676,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,h1e1,36,5.8,1.0,3.13.17
+KYvLx,971,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,e6e7,711,100.7,2.0,3.13.17
+GWZW7,824,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,d3a6 e2b5 b5b7,1236,224.2,1.67,3.13.17
+MZ8LN,991,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,c4e3 e3d1,1184,202.8,2.0,3.13.17
+F5HMU,914,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,e7f8,507,100.3,2.0,3.13.17
+KWACC,898,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f8c5 e8h8,1174,204.6,2.0,3.13.17
+JHlCC,952,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d3e3 e3g3,1245,204.8,4.5,3.13.17
+IpnTx,928,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,f6h8,32,4.8,1.0,3.13.17
+8lTnL,980,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,h4f6 f6f7,763,107.3,1.5,3.13.17
+1fn4L,835,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,d4f4,32,5.7,1.0,3.13.17
+FAqIl,982,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,a5e1 e1d1,65,9.8,1.0,3.13.17
+4xLqC,961,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d2g2 f5g3,583,108.4,1.5,3.13.17
+BWbD7,965,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,f1f8,251,46.4,1.0,3.13.17
+FQxNE,991,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,h5h7 h7c7,1023,200.4,2.0,3.13.17
+JlZS4,993,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d8d1 e8e4,1243,200.3,2.0,3.13.17
+Axlor,987,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e2c4 c4c3,1184,203.0,2.0,3.13.17
+3pYeM,994,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,4,4,c4c7 c7f7 e5g6 f7g6,2586,407.8,2.25,3.13.17
+IiBuO,916,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,g3g7,58,9.6,1.0,3.13.17
+5DqEd,930,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,g1g6,471,101.9,1.0,3.13.17
+MsKQk,869,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,h6h7,53,6.1,1.0,3.13.17
+0xdlA,986,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e4g3 g3e2,1306,202.0,2.0,3.13.17
+7oFro,930,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,f3f7,72,9.1,1.0,3.13.17
+ICS15,901,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,a1d1,89,15.7,1.0,3.13.17
+71SJV,956,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,g7d4 e1f1,99,11.6,1.0,3.13.17
+LcBIF,685,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,f8f1,48,5.4,1.0,3.13.17
+8MzyZ,956,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,h7g6,548,100.3,2.0,3.13.17
+0att6,948,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,c1f4,549,100.2,1.0,3.13.17
+IpLNI,916,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,a7f7 f7e8,199,37.2,1.0,3.13.17
+BnJE2,892,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,g2g7,71,9.5,1.0,3.13.17
+0urF2,924,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,a3f3,47,5.1,1.0,3.13.17
+HtPJh,921,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,d2c3,44,5.5,1.0,3.13.17
+Dd9YX,678,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,g5f7 f7d6,1274,203.1,2.0,3.13.17
+BEmmn,997,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f5f7 f7e7,1201,203.1,2.5,3.13.17
+GVKT0,999,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e8e1 f6g4 h5g4,2078,304.2,2.0,3.13.17
+96QRi,837,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d2e2 e2e7,1240,206.2,4.0,3.13.17
+JOaXn,976,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e2e5 e5f6,103,14.9,1.0,3.13.17
+0KHBN,998,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e5d3 d3b4,1072,204.2,2.0,3.13.17
+Fk4vl,972,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,h5e8 f1f8,208,32.7,1.0,3.13.17
+KIee3,954,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,b1a2,577,100.1,1.0,3.13.17
+1Bfdz,989,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,g7h6,591,100.2,1.0,3.13.17
+966fo,981,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d6b7 b1d1,1099,200.5,2.5,3.13.17
+1WkhM,958,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,d2e2,100,18.9,1.0,3.13.17
+4am3M,988,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,c2g6 g6f6 f6h8,1481,302.9,1.67,3.13.17
+FvBaL,981,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,b7c6,568,103.2,2.0,3.13.17
+7ri79,990,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,d1d4,576,100.2,2.0,3.13.17
+E3Elh,967,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,h3h1,45,5.7,1.0,3.13.17
+Haxt0,968,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e3c2 c2d4 d4b3,1879,303.2,2.67,3.13.17
+HyXC2,950,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e3e2 d2d1q e1a5,1743,303.9,4.0,3.13.17
+FrkRo,872,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e1f2 e2h5,1028,200.4,2.0,3.13.17
+9T70y,972,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,e8e1,38,4.9,1.0,3.13.17
+3nyII,995,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e1e7 h4e7,1023,203.3,2.0,3.13.17
+MOyES,975,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b8g3 h8g7,1222,200.4,2.5,3.13.17
+NIhXD,985,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e7c5 c8c5,1290,202.0,2.0,3.13.17
+FbLZ1,947,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,h4g3,73,10.3,1.0,3.13.17
+BrK9I,963,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e5d4 d4c5,1416,204.0,2.5,3.13.17
+9gtil,969,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,h7h8 h8e8,676,135.2,1.5,3.13.17
+G1Suj,838,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e4g3 g3e2,1112,200.3,3.5,3.13.17
+8pCgO,997,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f4e5 d4e5,1088,202.9,2.0,3.13.17
+69eCu,991,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d4f2 f2g2,116,19.5,1.0,3.13.17
+9tXnU,847,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,e7d6,64,13.6,1.0,3.13.17
+6w8Ia,989,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b1b6 b6e6,83,16.7,1.0,3.13.17
+3ZyTv,989,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,b4e1,46,2.0,1.0,3.13.17
+LiQ8j,778,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,h6g5,676,100.6,3.0,3.13.17
+Ez3tw,953,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,d2e4,539,101.1,2.0,3.13.17
+LxubZ,778,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d4e6 e6c5,1323,200.7,2.5,3.13.17
+JZ7iX,970,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,c3c4,509,100.1,2.0,3.13.17
+F0WVQ,996,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,c2c1,30,4.9,1.0,3.13.17
+H5ClM,965,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b4a3 a3b2,654,126.7,1.5,3.13.17
+5TEn5,992,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e6h3 e8e2,1396,203.1,2.5,3.13.17
+Mn4hA,992,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d5e3 e3d1,1053,200.4,2.0,3.13.17
+1AlO1,823,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,c7c5,599,103.5,0.0,3.13.17
+L3JdI,914,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,c1g5 h5g6,1192,200.4,2.0,3.13.17
+6WRsN,970,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,h1g1,594,101.1,1.0,3.13.17
+F2A1W,956,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e8e1 e1f1,85,11.0,1.0,3.13.17
+GfIHf,951,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b6b7 c6b7,1167,203.7,2.5,3.13.17
+KhYFG,937,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b4f8 f8f6,750,112.6,2.0,3.13.17
+76CIb,968,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e5e1 e1f1,141,20.6,1.0,3.13.17
+5XrMF,804,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,e7b4,356,68.1,1.0,3.13.17
+96tRm,936,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b7b8q b8b6,156,25.6,2.0,3.13.17
+AloQs,915,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,c6a7,66,9.9,1.0,3.13.17
+Ku2eG,975,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e6d6 b5d6,886,202.2,2.0,3.13.17
+FjviI,1333,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,b7b6,509,107.9,1.0,3.13.17
+9sPDq,1122,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,g4f2,155,32.5,1.0,3.13.17
+5eOSS,1121,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,h3h1 h4h3,417,125.0,1.0,3.13.17
+0iqc6,1203,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d6b5 b5d4,887,205.8,3.0,3.13.17
+KMFsG,1074,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,g3h3 h3h5,67,7.2,1.0,3.13.17
+L7qfX,1348,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,f5g4,45,6.8,1.0,3.13.17
+4vFsI,1285,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,c1h6 h5e8,144,35.3,1.0,3.13.17
+B9hik,1383,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,c7g3 h2h1,354,113.1,1.0,3.13.17
+IySOd,1006,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e4f6 g2d5,836,203.9,2.0,3.13.17
+JiMyR,1358,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,d8a8,363,100.2,2.0,3.13.17
+18yBn,1307,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,a1f1 d3c2,881,202.1,2.0,3.13.17
+GSSW1,1367,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,b7a8,285,102.5,0.0,3.13.17
+7Ap76,1355,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e7e8 e8f8 h3g4,2066,302.4,2.67,3.13.17
+1x6A2,1257,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,3,4,h5f6 g5h6 h6g6 g6f6,2062,407.0,5.25,3.13.17
+D5QOa,1045,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f1f8 g7f8,90,15.7,1.0,3.13.17
+L1Dmn,1171,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,d7f5,526,100.3,1.0,3.13.17
+8MlGl,1297,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d5e5 c7e5,1019,203.1,2.0,3.13.17
+48STf,1129,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d6e6 f4d6,544,111.6,1.5,3.13.17
+EpHTl,1359,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,h7h8,468,100.2,2.0,3.13.17
+BwKeU,1387,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e6h6 h6f8,185,30.1,1.0,3.13.17
+AsjJX,1157,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,h6g7,127,22.9,1.0,3.13.17
+852RE,1180,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,b4b3,48,9.9,1.0,3.13.17
+1Mg5n,1085,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,a6d3 d3h7,1137,202.5,3.5,3.13.17
+5qeeB,1370,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,c2b2,505,103.7,2.0,3.13.17
+03mei,1182,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,b2b4,594,100.1,1.0,3.13.17
+Ifuly,1191,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,a4a2 a5b6,1363,206.1,2.0,3.13.17
+IaJZy,1346,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,a6c4 d8d4,946,200.4,2.0,3.13.17
+CO06W,1238,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d3d5 d5a8,988,200.6,2.0,3.13.17
+GqA6n,1360,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,e2c1,568,100.3,1.0,3.13.17
+1xDYQ,1316,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,a5a6 b5c5 c5d5,1701,306.0,4.33,3.13.17
+1ukq1,1193,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b5c4 d3c4,1090,206.5,2.0,3.13.17
+8Oo5i,1264,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f2e1 d2e1q,308,52.1,1.0,3.13.17
+2lDla,1307,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,c6e7 e7d5,1387,200.3,2.0,3.13.17
+0OvAb,1152,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,g7d7 e1c1,883,202.6,2.0,3.13.17
+78L18,1388,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e4e1 c2e1,1334,206.6,2.5,3.13.17
+4yUaL,1297,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b6c7 c6a6,1340,202.9,2.0,3.13.17
+09ZOa,1372,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,c2b2,571,101.3,1.0,3.13.17
+8Iw89,1334,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,a2g2 g2g3 g3e3,2228,310.1,2.0,3.13.17
+0cjOf,1307,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,f6g6,488,101.7,1.0,3.13.17
+5oMMt,1101,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,h3d7 e1e8 d7e8,1734,302.4,2.0,3.13.17
+N0QTh,1016,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,c1f4 f4d6 b6d6,1723,300.6,2.0,3.13.17
+EcAw4,1285,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d6b4 b4c4,981,202.9,2.0,3.13.17
+4RgTq,1278,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,g7e7,587,101.2,2.0,3.13.17
+9VJHS,1388,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,h4g4 h3g3 g2g1q,1775,305.6,2.33,3.13.17
+6nYTa,1211,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,f6e4 d4e4 g7a1,1777,301.9,1.67,3.13.17
+8oY8l,1157,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f6g4 g4h6,1265,202.7,2.0,3.13.17
+NZDBM,1331,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,d7c5,561,100.2,1.0,3.13.17
+7ny7A,1121,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,5,5,e8e6 d3e4 d4d3 d3d2 d2d1q,2852,507.7,3.6,3.13.17
+3jLaB,1276,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,g5f6 h4h8,120,14.9,1.0,3.13.17
+4ZHHX,1285,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,g3f2 f2a7,1323,203.4,3.0,3.13.17
+Mji0H,1253,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b1b2 d6c5,1157,203.5,2.0,3.13.17
+I8iGe,1328,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,a7a2,567,100.9,0.0,3.13.17
+3yrWY,1304,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b7f3 d6h2,1098,202.0,1.0,3.13.17
+3zoXH,1320,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d4f3 f3h2,1141,204.4,2.0,3.13.17
+NGdTi,1127,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,f8f6 d8d6 d6e6,1975,302.6,2.0,3.13.17
+3Isjc,1392,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,h7f7,491,101.3,2.0,3.13.17
+J10DB,1244,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,h5f3,645,100.2,1.0,3.13.17
+IieWf,1210,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,4,h7h5,547,100.1,2.0,3.13.17
+65iuL,1163,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d5f6 f1f6,924,207.3,2.0,3.13.17
+0ArIk,1179,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,c2e1 e1d3,1142,203.7,3.0,3.13.17
+JiOX1,1070,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,c8b8,530,100.2,2.0,3.13.17
+AcBnV,1230,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,g7h6 h6d2,1081,207.1,2.0,3.13.17
+I4TJG,1085,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,c2c1,353,101.7,1.0,3.13.17
+2oIkP,1135,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e7d8 c7d8q,75,15.2,1.0,3.13.17
+4z96f,1323,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,g8g7 g7c7,929,204.2,3.0,3.13.17
+942h3,1337,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e3c5 c4f7 c3c5,1601,309.5,2.0,3.13.17
+H4tHl,1175,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d1b2 b2d3,920,203.9,3.5,3.13.17
+7Mpbn,1327,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e7g7 g7g6 g6g5,1501,304.7,3.67,3.13.17
+5f4wW,1095,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,h4h7,53,7.9,1.0,3.13.17
+7fHOy,1384,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d8d6 c6e5,847,204.7,1.5,3.13.17
+2OHdl,1384,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,b5c5,411,101.5,2.0,3.13.17
+HHiOp,1285,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d1g1 f5f8,1116,200.4,2.0,3.13.17
+DAscH,1093,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d1d8 g5f6,1013,205.3,1.5,3.13.17
+5D2qE,1025,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,b5d6,132,32.3,1.0,3.13.17
+9bUVu,1059,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,f6f4,518,104.1,1.0,3.13.17
+9Wc7C,1163,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,h3h2 h2h1q,919,203.2,3.0,3.13.17
+5rVnt,1317,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,h4h8,235,51.9,1.0,3.13.17
+LgR24,1371,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,g1g2,469,101.3,2.0,3.13.17
+Bxtxe,1383,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b7c8 c8d7,937,203.6,2.0,3.13.17
+EbuvB,1047,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d1d2 d2a5,866,202.3,2.0,3.13.17
+CYzXQ,1107,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,h5b5,537,102.7,2.0,3.13.17
+2gUqf,1150,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b6f2 f2g2,107,18.9,1.0,3.13.17
+7ZcPY,1314,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,e8f8,523,111.2,1.0,3.13.17
+Bs9vX,1271,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,h4f2 f2g2,702,170.6,1.5,3.13.17
+KuVYg,1268,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,a7a5 g3f4 f4f5,1407,309.7,3.33,3.13.17
+2Wg6j,1185,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,3,f8f1 b5d5,857,205.2,1.5,3.13.17
+HUmJH,1172,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f2f8 c2c1q,879,210.5,3.5,3.13.17
+3v9OW,1242,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,3,e2e1 d1d2,715,203.6,1.5,3.13.17
+4Fz3i,1317,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,d4e5 d5c7 c7a8,1555,311.7,2.33,3.13.17
+Aec3N,1253,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f6f2 f2f3,382,120.6,1.0,3.13.17
+2kUr4,1187,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,h5g3 f3f5,308,108.9,1.0,3.13.17
+FV07h,1219,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,b6f2,204,60.1,1.0,3.13.17
+DBqXz,1358,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,c2d3,377,100.2,1.0,3.13.17
+6WBXc,1363,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f7e6 f8d8,97,17.3,1.0,3.13.17
+7hhy1,1335,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,c8c1 d7a4,1005,203.7,2.0,3.13.17
+53ncs,1274,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,d3d2,512,103.0,2.0,3.13.17
+93HT3,1256,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,f8g7,434,100.3,2.0,3.13.17
+CB7jZ,1130,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,f7c4,518,100.1,1.0,3.13.17
+1awoN,1268,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,a2b2 c8a8 b2a2,1901,302.3,2.33,3.13.17
+BKuV7,1232,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,a8e8 e8e3,1269,200.3,2.5,3.13.17
+IiKLS,1616,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,4,e6e7,497,100.1,1.0,3.13.17
+0db6n,1550,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,1,1,d6f8,88,18.4,1.0,3.13.17
+GqLUN,1652,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,g3g2,618,100.7,1.0,3.13.17
+2Y8U7,1464,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,g6g4 h5f7,1188,200.8,2.0,3.13.17
+IPzWm,1672,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,g3g4,587,100.1,2.0,3.13.17
+5RHZe,1535,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,h2h4 b7h7,216,30.9,1.0,3.13.17
+FazPY,1702,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,c1f1 e6c4 c4a6,2225,306.8,2.67,3.13.17
+9CEUN,1620,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,e2c2,537,102.5,1.0,3.13.17
+LZQSS,1531,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,h5h1,592,103.3,2.0,3.13.17
+CGSb1,1647,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,c6b8 c8d6,1554,200.3,3.0,3.13.17
+Hmi1I,1484,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,2,e4g3 h4e7,1141,204.2,2.0,3.13.17
+M7urd,1715,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,e5d4,580,100.6,1.0,3.13.17
+GpHU4,1476,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,3,h3h7 h7e7,1117,201.2,2.0,3.13.17
+0HayW,1633,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,c5e4 c8c1,1333,205.6,2.0,3.13.17
+EjKQT,1524,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,a1f1 c4f7,1068,202.4,2.0,3.13.17
+4S7NN,1542,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,f3f6 g1g8 g8a8,1734,305.3,1.67,3.13.17
+BuV0y,1426,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e8e2 e2e3 b6e3,1746,301.8,2.0,3.13.17
+0sKJl,1797,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b3g3 g3f4,1160,203.7,2.0,3.13.17
+HJ7BD,1451,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f3e2 e2d3,1218,200.5,3.5,3.13.17
+5kKL1,1521,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,5,f1c4,565,102.6,2.0,3.13.17
+JMABq,1656,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,h8h2 a8f3,1067,204.3,2.0,3.13.17
+BDRmz,1435,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,d1a4 a4d4 f3d4,1478,303.6,2.0,3.13.17
+J7YTQ,1668,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,h4e7,580,101.3,2.0,3.13.17
+CjQAU,1727,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b6c7 c7b6,1125,202.4,3.5,3.13.17
+FGKT9,1455,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,a1c1,515,101.5,1.0,3.13.17
+5ilW0,1660,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,g4e3 f6h6,619,90.4,2.0,3.13.17
+IqpBW,1634,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f4f3 f5f3,1115,202.4,1.5,3.13.17
+BN7J6,1715,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,d2e3,504,102.0,2.0,3.13.17
+IX9Du,1789,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,h1h7,500,100.2,2.0,3.13.17
+5a57L,1416,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,g5f3,502,100.3,1.0,3.13.17
+197jj,1704,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,h6f4 f4d2,994,202.8,1.5,3.13.17
+J0V4r,1409,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,f4h2,382,101.1,1.0,3.13.17
+2A0W1,1495,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,2,4,f4e4 f5e4 e4e3,1557,304.6,5.0,3.13.17
+0jg3P,1659,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,2,f4h6 c3b1,1148,209.9,2.0,3.13.17
+0LdRN,1623,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f7e7 e7e6,1049,204.5,2.0,3.13.17
+5SZ8i,1629,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,g2g4,481,102.5,1.0,3.13.17
+0pKiO,1686,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d6d5 e5c7,1081,200.4,2.0,3.13.17
+IS00h,1401,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f4e5 e5b2,1133,208.5,2.0,3.13.17
+3nkLT,1523,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,d5e6,440,104.5,0.0,3.13.17
+8Z37N,1735,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,c5b3 c7c2,476,97.1,1.0,3.13.17
+M6gqP,1450,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,c6c4 e3d2 d2c1,1573,302.7,4.0,3.13.17
+CPmtD,1751,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e2e3 e3f3 b8b1,1592,305.8,2.33,3.13.17
+Ne7uP,1673,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,f4e5,503,100.2,1.0,3.13.17
+4Ppx2,1648,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,f2b2,556,100.2,2.0,3.13.17
+FBxkH,1580,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,c6c7 g3f5 c7c8q,1643,301.2,2.33,3.13.17
+9aoas,1565,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,h3h1 h1h2,944,204.1,2.0,3.13.17
+9Fr2h,1629,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,h6f8 e7f8q,111,18.8,1.0,3.13.17
+6bsZ2,1414,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,g7d4 b6c6,1379,205.8,2.0,3.13.17
+F5r0b,1558,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,a3a2 a2f2 g4f5,1700,302.4,4.0,3.13.17
+HY4XW,1599,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f5e4 g4d1,987,201.4,2.0,3.13.17
+0wdxc,1427,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b4c2 d8d1,523,108.5,1.5,3.13.17
+Lh27O,1725,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e5d5 c6e7 e7d5,1950,300.9,2.0,3.13.17
+5OUiP,1772,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,d7d5,497,100.2,1.0,3.13.17
+DYoS9,1517,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,d1d4 d4f4 h6f4,1937,306.3,2.33,3.13.17
+IINZx,1474,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,a1h1 a2a1q,1175,202.3,3.5,3.13.17
+1mkmA,1592,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f3e5 e5c6,1192,200.3,2.0,3.13.17
+BeWQz,1481,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d2e3 d1d7,1019,202.3,1.5,3.13.17
+Ja3r1,1514,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,b2b4,594,100.9,2.0,3.13.17
+1Qrjy,1722,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,c8h3 d8a8,1122,201.1,2.5,3.13.17
+ItBUg,1486,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,g6f6,518,101.7,2.0,3.13.17
+7cKzV,1529,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,f4d6,647,103.6,1.0,3.13.17
+5E4Y4,1760,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e7e5 b8a8,1096,200.5,1.5,3.13.17
+JxV8y,1590,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f5d5 d5e4,1164,202.0,2.0,3.13.17
+8rf2d,1580,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e7c5 c5f2,1213,202.0,2.0,3.13.17
+LUh9Z,1446,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,g3h3 h3h2,93,11.4,1.0,3.13.17
+1jm6u,1729,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,c6d6,581,100.6,2.0,3.13.17
+Lq3vR,1550,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e5c6 c8d8 d8d4,2009,303.4,2.67,3.13.17
+39qip,1502,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e5d5 g6f7 f7e8,1718,300.8,4.33,3.13.17
+AQG00,1487,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,d6d7,608,103.6,3.0,3.13.17
+MPDnx,1632,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,d4d5,579,102.5,1.0,3.13.17
+1y2wA,1450,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,4,f4d5,574,100.2,1.0,3.13.17
+5s9s0,1627,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,d4b4 c3d5 e3e7,2050,304.8,2.0,3.13.17
+1IS2e,1600,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,c4e5,554,102.7,2.0,3.13.17
+KBDH9,1546,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f5h6 d2h6,1120,200.4,1.5,3.13.17
+0OaLr,1413,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,f3g4 g1h1 h1h2,561,118.1,1.33,3.13.17
+9EKjm,1674,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,b4b3,556,100.8,4.0,3.13.17
+M0WtO,1761,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,f4d3,560,103.2,1.0,3.13.17
+06bKN,1636,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,d3e2 h5e2 d8d7,1640,302.8,2.0,3.13.17
+KjYoL,1442,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,c3c4,652,102.3,2.0,3.13.17
+0RHQx,1770,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,g4e5 e5d3,1064,203.6,2.0,3.13.17
+KqINe,1629,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,a5e1 e1e5 e5c7,1788,303.1,2.0,3.13.17
+6hDMx,1600,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,h6h7,573,101.3,2.0,3.13.17
+MPvaR,1689,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,f5d4,497,100.8,0.0,3.13.17
+L03Y2,1520,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,4,4,d6c5 g8g1 d3e3 c5e3,2549,404.7,2.5,3.13.17
+AruhN,1754,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,f2g2,583,100.4,2.0,3.13.17
+3CSdn,1627,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,g7c3,620,100.2,1.0,3.13.17
+5LwT5,1412,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d4c3 f6c3,105,8.0,1.0,3.13.17
+8YMuB,1425,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,d5c4 e5f3 c4f1,1931,304.3,2.0,3.13.17
+D9Jan,1594,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,h4d8,578,101.7,2.0,3.13.17
+0rNIp,1621,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,e4g4,491,100.9,0.0,3.13.17
+31Qdg,1452,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e4d5 d5a2,1364,200.8,3.0,3.13.17
+InQbG,1673,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,4,b3d5,500,102.8,0.0,3.13.17
+HysTF,1768,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,f4f3,559,103.0,2.0,3.13.17
+4SI6s,1677,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,d5e4,571,102.5,0.0,3.13.17
+CYNpP,1443,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,c7c4,484,100.6,2.0,3.13.17
+CKqIw,1537,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,c3a1 a1d4 d4c4,1645,307.6,2.0,3.13.17
+GUet6,1609,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,c4c3 d1a1 f7b3,1778,304.4,2.67,3.13.17
+73AOv,1712,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,b1d2,548,100.2,1.0,3.13.17
+EKkLE,1501,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,3,c7c6 c6d7,1177,203.2,4.0,3.13.17
+3GTJR,1459,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,h4h3 h3h2 f4f1,1894,306.7,3.67,3.13.17
+FJNnQ,2086,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,c8g4,522,103.0,1.0,3.13.17
+99HTD,2048,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,2,g7d4 d4f2,1090,202.0,2.0,3.13.17
+IUwxt,2005,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,c6e5 e5d3,1098,202.5,3.5,3.13.17
+8DzxN,1816,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e3b6 b3d2,1320,204.2,2.0,3.13.17
+My4ox,2030,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,c4c5,574,101.3,1.0,3.13.17
+0gugF,1876,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,g8g7,572,100.1,1.0,3.13.17
+03rAq,2064,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e3e4 f3e3,1110,203.8,4.0,3.13.17
+IAjpt,1920,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,h5g6 c7f4,1232,205.6,2.0,3.13.17
+EA2rz,1982,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,e1f1,597,103.0,2.0,3.13.17
+Ns9KS,1990,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e3e4 e4e5,1120,201.7,1.0,3.13.17
+7CPsX,1838,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,d3g6,443,100.2,1.0,3.13.17
+45LUV,2046,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,d5d4,527,101.9,2.0,3.13.17
+8N8b8,2134,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,d4b5 b5d4 d4b3,1605,303.5,3.33,3.13.17
+CVZvC,1940,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,4,h5h6 f6g5,1146,200.5,1.5,3.13.17
+BkIKn,1810,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,d5f6,459,103.1,2.0,3.13.17
+G1YCu,2054,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,c7c8,542,101.9,1.0,3.13.17
+6kwJw,1968,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,2,f3f7 f7a7,1234,201.9,2.0,3.13.17
+NmCDK,1990,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,a1d1,556,101.6,1.0,3.13.17
+AoQjm,1922,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,4,e3e4,550,102.8,1.0,3.13.17
+IVpha,1829,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,d5b5,525,102.8,1.0,3.13.17
+7LCmv,1846,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,g2h3 f3g3,1097,203.0,2.0,3.13.17
+A2gxW,1848,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e8e1 d6d4,1303,205.5,2.0,3.13.17
+3Ow64,1893,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,h5g4,621,102.5,4.0,3.13.17
+IaNOe,1889,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f2f4 f4e5,1062,202.6,1.5,3.13.17
+Iad0t,1834,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,a1b1,489,100.2,1.0,3.13.17
+9QKaL,1873,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d4f3 d8d1,1037,202.3,1.0,3.13.17
+IQ5r3,2118,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,4,4,g7c3 b8b1 f7f6 g8g7,2139,409.0,2.25,3.13.17
+CBOkZ,1864,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,f6e5 e5f4 f8f4,2009,304.5,2.33,3.13.17
+EZBbu,2044,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e1d2 f2e3,999,201.2,2.0,3.13.17
+IrQcT,2061,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,4,g7g1 f4e4,1172,203.4,3.0,3.13.17
+Ftfy3,1917,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,g2f3,635,102.1,1.0,3.13.17
+5FV5M,1883,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,g6f7 f7d5,1110,202.3,2.0,3.13.17
+AaKVi,1893,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,c2g2 g6g4,1036,201.9,1.5,3.13.17
+K3mfS,2013,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,4,e5c4,565,100.9,1.0,3.13.17
+4mE3B,1849,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,4,4,g4g3 h3g3 g3h4 h4h3,1245,238.8,1.25,3.13.17
+07AKC,2018,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,4,a4a3 a3a2,1065,201.1,3.0,3.13.17
+7wddY,1921,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,d4c5,493,103.4,1.0,3.13.17
+HY6r6,1916,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,c1c8 c8g4 e3d4,1636,306.8,2.0,3.13.17
+7nZlA,1877,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f2d2 f3g5,1092,203.6,2.0,3.13.17
+8tpIr,1925,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,d3e3,666,101.8,5.0,3.13.17
+LZWdp,2142,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,c2c1,454,100.7,1.0,3.13.17
+3Zn2L,1886,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e5f4 f4g3 g7f6,2153,300.5,2.67,3.13.17
+BUnQN,2096,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b5c7 d1d4,1100,203.0,1.0,3.13.17
+Mhqh5,1895,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,g3g2 f5f4,1105,204.3,2.5,3.13.17
+BFmOK,2059,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,b5a4,510,100.2,2.0,3.13.17
+G2uPC,1965,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,c3d5 c4d5 h5d5,1564,307.6,1.0,3.13.17
+Ae8Xj,1854,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b2b4 d3d4,966,205.0,2.0,3.13.17
+1k37I,2035,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,f6f7,478,103.8,0.0,3.13.17
+Ia923,1828,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,f6f5,604,102.4,2.0,3.13.17
+4qTpG,2142,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,d2a2,477,100.6,1.0,3.13.17
+KZ9Ni,2091,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,f3f4,628,103.3,5.0,3.13.17
+I2juq,1888,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,d6e5 d5g2 d8d1,1555,304.4,1.33,3.13.17
+Jv50V,1882,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,3,c3d5 d5f4,1154,200.3,1.0,3.13.17
+2wMQd,1808,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,f6f3 d8g5,1093,202.7,2.0,3.13.17
+5e7Sv,1943,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,a1f1,500,103.5,2.0,3.13.17
+4NdX8,1803,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,g3g4,522,101.5,2.0,3.13.17
+5hICU,2167,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,g6f6,512,102.6,0.0,3.13.17
+ADyUa,2056,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,a6a5,567,100.1,3.0,3.13.17
+MFYbN,1989,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,2,h4g5 b8b7,1372,201.6,2.5,3.13.17
+GQfi6,2152,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,2,e4g2 g2a8,1061,207.6,2.0,3.13.17
+BDpHw,1971,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,g3g2 g7g2 e4f3,1657,304.1,2.67,3.13.17
+3GWg9,1925,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,d1f1,667,100.1,1.0,3.13.17
+7wqeQ,1968,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,g4g5 f4g5 d4e4,1656,307.2,5.0,3.13.17
+GY5EH,1976,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,e2d3,599,100.2,2.0,3.13.17
+6HKe2,2084,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,a7d4,528,100.2,1.0,3.13.17
+FvaCX,1876,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,4,4,d1f1 f5e3 e3c2 c2a1,2671,402.2,2.0,3.13.17
+G1TMn,1884,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,e3e4,643,100.2,5.0,3.13.17
+NLsjN,1855,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,e4e2 b1d3,1292,205.1,2.5,3.13.17
+K22xM,1807,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,f3e3 d1d8 d8f8,1771,301.3,2.33,3.13.17
+Gl36g,2081,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,a6d3 e5f4 d3g6,1282,304.6,1.33,3.13.17
+3iiBU,1917,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,3,h5h6 d3d2,1194,202.3,2.5,3.13.17
+65MLk,1990,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e1f2 c3d5 d3c3,1455,308.5,1.67,3.13.17
+JT4Yc,1866,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,h4f3,562,101.0,1.0,3.13.17
+MgBOq,2013,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,e8e5,510,101.6,1.0,3.13.17
+NpdrE,1971,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,d5e7 e7g6 e6d8,2069,306.2,2.0,3.13.17
+Hmugq,1912,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e5f6 e4f5 f6f5,1499,303.5,2.67,3.13.17
+0bUa4,1982,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,e6g4,546,104.4,1.0,3.13.17
+CJNGj,1822,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d6d7 g7g1,960,202.0,2.0,3.13.17
+CzoZU,1820,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,d7c6 f6d8 a1a2,1988,304.3,2.0,3.13.17
+HOoYC,1867,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e2e5 b2e5 e5f6,2001,306.4,3.0,3.13.17
+1qakP,2166,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,3,e4f6 h2d6,882,207.5,0.0,3.13.17
+7ffqh,1912,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,5,h1g1,479,103.5,1.0,3.13.17
+0ywds,1842,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,2,h6c6 h3h2,1093,202.5,4.0,3.13.17
+3ZpIw,1968,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,b1c3,461,101.8,1.0,3.13.17
+HMdIg,2137,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,3,b4c3 a5a4,1199,207.7,4.5,3.13.17
+HfedC,1943,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,d3g6,593,101.8,1.0,3.13.17
+2Bial,1868,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,b3e6,701,100.1,2.0,3.13.17
+9gZvj,2057,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,a1d1,577,100.2,1.0,3.13.17
+78F3j,2060,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,h4g4 f5c8,1127,207.1,2.0,3.13.17
+GxHsD,1854,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,4,h6e3,549,104.3,1.0,3.13.17
+5rsOK,2172,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,c3c5,504,100.4,1.0,3.13.17
+DiRwE,1828,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,a4a3 a3b2,1073,204.8,2.0,3.13.17
+8Yada,2008,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,2,f5f4 f4f3,1120,200.3,4.0,3.13.17
+BkZ0k,1803,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,a1e5,593,102.6,1.0,3.13.17
+4b3vC,2125,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,4,e2f4,613,103.0,1.0,3.13.17
+5ve7h,1918,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e3e8 e1e8 f3d5,1927,301.6,2.0,3.13.17
+04tyQ,1863,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,5,e8f8,507,102.8,1.0,3.13.17
+4rEXu,1990,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,g5f6 c1a1 f6a1,1718,301.7,2.33,3.13.17
+NIcpA,2139,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,d6d8,697,100.5,2.0,3.13.17
+3ofcj,1897,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,c6e8 c1c8 g1f2,1473,309.2,1.67,3.13.17
+1ebjC,2227,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,4,b4c3,516,100.2,2.0,3.13.17
+EiaDa,2251,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,a4b3 e6f7,1104,201.0,3.5,3.13.17
+A7XDn,2332,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,4,g3g2,478,102.3,2.0,3.13.17
+7n18S,2314,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,c3c4,575,103.5,3.0,3.13.17
+9PjSI,2320,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,5,g4h4,498,101.9,1.0,3.13.17
+6gPUG,2378,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,4,c2c1q c1f1,933,202.4,1.5,3.13.17
+KqBCq,2287,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,a5a4,661,100.2,3.0,3.13.17
+J3eF0,2307,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,2,6,b5b4 b4b3 e6e5,1601,305.6,4.33,3.13.17
+2pZvy,2237,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,2,4,c4c3 c3c2 c2c1q,1770,300.6,2.33,3.13.17
+31Kuy,2284,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,4,e4d4,481,103.3,2.0,3.13.17
+82lid,2342,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,f7g6,673,100.6,3.0,3.13.17
+5sJzn,2200,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,4,b6b5,593,102.8,1.0,3.13.17
+9vQql,2432,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,b6c5,637,101.0,3.0,3.13.17
+8M9WS,2398,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,5,a7a4,465,102.8,1.0,3.13.17
+AAjvQ,2281,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,2,3,g4e2 e2f1 g6g2,1666,301.2,1.67,3.13.17
+6mdyJ,2346,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,2,5,g1f1 d1d7 b7d6,1988,302.0,2.33,3.13.17
+Ijbka,2216,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,c5a6,481,101.3,2.0,3.13.17
+JwLMT,2256,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,f5f2,492,102.4,2.0,3.13.17
+K7Xz0,2242,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,4,4,h6f4 c8a6 a6b5 d4d1,2419,401.0,2.0,3.13.17
+5eW0X,2357,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,4,d5d7,479,101.6,2.0,3.13.17
+4mne6,2239,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,5,5,f2g2 g2g6 c6d5 d5e4 e4f3,923,147.0,1.2,3.13.17
+LtjFi,2319,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,3,d6c4 b3b2,1183,200.3,3.5,3.13.17
+Jaw4X,2410,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,g3f2,494,102.3,1.0,3.13.17
+1DLYH,2218,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,h8e8,499,102.9,1.0,3.13.17
+6WanY,2301,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,d4d3,469,100.3,1.0,3.13.17
+DTEhT,2471,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,g3e3,454,100.2,1.0,3.13.17
+9EtAU,2300,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,a3b4 f6g7 g7h6,1895,305.9,3.33,3.13.17
+FPcnZ,2543,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,4,4,f2d4 h5h4 a6a5 a5a4,2239,407.6,4.0,3.13.17
+MSRw9,2236,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,4,e3e5 e5d5,1108,200.9,2.0,3.13.17
+EDlRg,2361,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,f5g4,560,103.4,1.0,3.13.17
+CC2Hm,2331,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,e2e4,475,100.2,1.0,3.13.17
+BLLYV,2203,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,e1c3,588,100.2,1.0,3.13.17
+KXvuo,2341,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,h4h5,513,103.5,1.0,3.13.17
+8Qa1J,2312,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,3,c1b2 b2d4,1060,208.6,1.5,3.13.17
+6xl98,2470,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,e5d6 d6d7 f4e5,1716,302.7,2.0,3.13.17
+8fhcH,2220,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,2,3,d7e6 e6d5 e3e4,1827,304.0,3.33,3.13.17
+1QNZH,2211,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,e2d4,541,103.4,1.0,3.13.17
+DFxQN,2258,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,e6d7,626,102.9,4.0,3.13.17
+Lvi0D,2399,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,e1g1,482,102.6,2.0,3.13.17
+JkkIv,2587,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,c1b2,584,103.1,1.0,3.13.17
+6XPoR,2225,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,f3h4,629,100.7,4.0,3.13.17
+5ujkc,2521,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,f3f1 d5c4 c4c3,1569,301.2,2.0,3.13.17
+BOyZr,2212,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,b1e4,661,100.3,3.0,3.13.17
+DRRsT,2208,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,f4c7,542,100.6,2.0,3.13.17
+2oVAS,2220,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,5,e4e5,597,100.3,3.0,3.13.17
+Jl0Iv,2297,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,4,c3c8 f2b2,1214,205.2,2.0,3.13.17
+5ZTsg,2280,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,c3d5,691,103.8,1.0,3.13.17
+6PCJr,2259,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,b8g8,619,100.3,2.0,3.13.17
+BmTjt,2276,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,4,g5g4,561,102.5,1.0,3.13.17
+6nN10,2397,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,5,f5d7,550,100.2,2.0,3.13.17
+A79nu,2414,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,g3e5 e5b5,1149,203.8,2.0,3.13.17
+L4J5k,2413,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,d5e6 a6a8,1000,204.1,2.0,3.13.17
+51nA9,2322,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,5,d8e7 b7b2,1043,202.9,1.5,3.13.17
+54FMQ,2245,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,5,5,e4d5 d4c5 e3e4 e4f5 f5g6,2741,504.5,3.8,3.13.17
+MT1g6,2227,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,4,e4d5,467,100.2,1.0,3.13.17
+JQLYD,2350,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,a8b7,550,100.1,1.0,3.13.17
+AVDvV,2516,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,g4f5,634,100.1,5.0,3.13.17
+He7C7,2306,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,5,c3b2 f6f7,1110,200.4,2.5,3.13.17
+9liAR,2271,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,a4d7 d6a6 a6a8,1767,305.4,2.0,3.13.17
+5bXzY,2304,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,4,4,c3e2 e8e2 e2d2 c5c2,2251,403.8,1.75,3.13.17
+MNBfS,2367,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,h1f1,678,100.1,1.0,3.13.17
+0wbPe,2451,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,e3f3,594,100.2,2.0,3.13.17
+GfQX7,2266,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,f4h3 h6h4 h3g1,1822,301.5,2.0,3.13.17
+4R6cn,2269,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,g7g5,707,103.5,1.0,3.13.17
+0Zy6z,2242,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,5,e2c2,626,100.4,1.0,3.13.17
+8HoaG,2461,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,f3f4 f4f5 f5e4,1714,304.8,3.67,3.13.17
+LQ00Q,2207,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,c8c7,621,100.6,1.0,3.13.17
+4KF1v,2243,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,c4d2 c7f4,1085,203.9,1.0,3.13.17
+4fLee,2236,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,e1e6,539,101.9,2.0,3.13.17
+HWoWH,2264,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,b2b3,575,102.2,3.0,3.13.17
+1izO0,2352,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,h1d1,468,102.8,1.0,3.13.17
+39iDL,2263,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,3,h4f3 d6d5,1114,200.4,1.0,3.13.17
+9h1Cs,2349,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,4,4,d3h7 d2b4 b4f8 f8c8,2375,402.9,2.0,3.13.17
+Gmavb,2351,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,e7g5,669,100.1,2.0,3.13.17
+AVlpU,2367,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,4,a6a7 a7a8q,1196,204.1,2.0,3.13.17
+LfdGz,2390,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,5,a6c4 c4d5,1170,205.2,1.0,3.13.17
+DAfAS,2332,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,h2g1,520,101.6,1.0,3.13.17
+Aa7Ox,2270,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,c7d6,536,100.6,1.0,3.13.17
+C8cmn,2517,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,2,4,d7d6 e5d6 d6c5,1791,302.1,3.33,3.13.17
+MYjWW,2374,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,h5e2,573,103.4,0.0,3.13.17
+9Q4cn,2387,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,4,b1c1,542,102.2,2.0,3.13.17
+8iB4R,2258,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,b4b5 f4g5,1272,205.6,3.0,3.13.17
+MbPvF,2250,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,3,f3f8 f1f2,1216,203.1,2.0,3.13.17
+HMIJi,2375,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,2,2,a3c2 e4d3,1135,203.0,3.5,3.13.17
+Bkb5x,2377,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,3,b3a3 f5f4,1267,202.5,5.0,3.13.17
+6ChxG,2298,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,4,d1e3 g7b2,1305,203.1,1.5,3.13.17
+4qwPy,2257,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,g8g6,508,100.8,1.0,3.13.17
+AFxx5,2353,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,2,5,e4d5 d3d4 g2g3,1736,301.5,3.67,3.13.17
+3IZWi,2327,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,h1h6,519,102.5,1.0,3.13.17
+49zPU,2261,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,b7b5,554,101.5,4.0,3.13.17
+EEvNH,2241,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,4,4,g3h4 f4f6 e5f6 c3c6,3707,402.3,2.25,3.13.17
+AYnyp,2246,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,2,g4f5 d4e3,1273,200.4,3.0,3.13.17
+IRCA8,2220,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,3,a2a3,469,100.7,1.0,3.13.17
+9nf2j,2379,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,3,f1c4 d2d7,1109,205.0,1.5,3.13.17
+DllGN,2268,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,5,5,f8f7 d8d2 f7f8 a2g8 f8g8,5610,504.3,3.0,3.13.17
+JSjTe,2513,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,4,c7b5 a2a3,1409,200.4,2.0,3.13.17
+0MtiM,2225,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,3,3,d7e5 f2g3 g8g3,2566,302.7,2.0,3.13.17
+6tHG3,2347,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,0,0,2,a1b1,519,103.0,1.0,3.13.17
+8YkNS,2237,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,1,1,7,7,d6c5 e7d7 c5c4 d7d6 d6c6 c6b5 b5a5,8646,701.4,5.71,3.13.17
+HHjxN,2333,alphabeta,ordering+quiescence+tapered+table+pvs+null_move+late_moves+leaf_pruning,30,100,2001,0,1,1,3,h4h5 b3c3,1770,200.6,4.5,3.13.17
