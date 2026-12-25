@@ -3,8 +3,9 @@ import pytest
 np = pytest.importorskip("numpy")
 
 from test_evaluation import random_boards
+from vitaminchess.core.ChessEngine import GameState
 from vitaminchess.eval.weights import WEIGHTS
-from vitaminchess.learning import linear, pairs
+from vitaminchess.learning import final, linear, pairs
 from vitaminchess.learning.compare import Split, measure, mover_rows, search_pairs, to_centipawns
 from vitaminchess.learning.features import extract, to_vector
 from vitaminchess.learning.scored_positions import SLOPE
@@ -128,3 +129,25 @@ def test_saved_trees_answer_like_scikit_learn(model, tmp_path, monkeypatch):
     trees = train(x, target, settings, (x[:100], target[:100]))
     trees.save(tmp_path / "trees.npz")
     assert Trees.load(tmp_path / "trees.npz").predict(x) == pytest.approx(fitted[0].predict(x), abs=1e-6)
+
+
+def test_left_out_terms_stay_zero():
+    data = make_split(random_boards(500), np.random.default_rng(1).integers(-300, 300, 500))
+    vector = linear.fit(data, linear.logistic_loss, 1e-7, iterations=3, terms=linear.FAST_TERMS)
+    off = ~np.append(linear.active_columns(linear.FAST_TERMS), True)
+    assert off.any() and (vector[off] == 0).all() and vector[linear.TEMPO] != 0
+
+
+def test_adding_pairs_square_by_square_gives_the_same_score():
+    fens = ["r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R %s KQkq - 0 1" % side for side in "wb"]
+    weights = np.triu(np.random.default_rng(1).normal(size=(pairs.PLACES, pairs.PLACES)), 1).ravel()
+    add = final.pair_adder(weights)
+    assert [add(GameState(fen).board, " w " in fen) for fen in fens] == pytest.approx(pairs.Pairs(fens).score(weights))
+
+
+def test_walking_the_trees_one_position_at_a_time_gives_the_same_answer():
+    trees = Trees.join([(np.array([2, -1, 0, -1, -1]), np.array([0.5, 0, 1, 0, 0]), np.array([1, 0, 3, 0, 0]),
+                         np.array([2, 0, 4, 0, 0]), np.array([0, 0.25, 0, 0.5, 1]))] * 2, 0.0)
+    x = np.random.default_rng(1).integers(-2, 4, (50, 3)).astype(np.float32)
+    walk = final.tree_walker(trees)
+    assert [walk(row) for row in x.tolist()] == pytest.approx(trees.predict(x).tolist())

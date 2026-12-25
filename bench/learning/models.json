@@ -318,5 +318,340 @@
         "validation_squared_error": 0.02191
       }
     ]
+  },
+  "boosted": {
+    "chosen": {
+      "max_leaf_nodes": 255,
+      "learning_rate": 0.05,
+      "max_iter": 2000,
+      "trees": 795,
+      "nodes": 404655
+    },
+    "seconds": 270.8,
+    "validation": {
+      "squared_error": 0.01901,
+      "squared_error_games": 0.02127,
+      "squared_error_searches": 0.01737,
+      "cross_entropy": 0.44194,
+      "centipawn_error": 204.61235,
+      "right_order": 0.84055,
+      "winner_picked": 0.68157
+    },
+    "runs": [
+      {
+        "max_leaf_nodes": 15,
+        "learning_rate": 0.1,
+        "max_iter": 2000,
+        "trees": 2000,
+        "nodes": 58000,
+        "seconds": 159.1,
+        "train_squared_error": 0.01716,
+        "validation_squared_error": 0.02085
+      },
+      {
+        "max_leaf_nodes": 63,
+        "learning_rate": 0.1,
+        "max_iter": 2000,
+        "trees": 927,
+        "nodes": 115875,
+        "seconds": 127.3,
+        "train_squared_error": 0.01345,
+        "validation_squared_error": 0.0197
+      },
+      {
+        "max_leaf_nodes": 255,
+        "learning_rate": 0.05,
+        "max_iter": 2000,
+        "trees": 795,
+        "nodes": 404655,
+        "seconds": 270.8,
+        "train_squared_error": 0.00994,
+        "validation_squared_error": 0.01901
+      }
+    ]
+  },
+  "boosted, from logistic": {
+    "chosen": {
+      "max_leaf_nodes": 255,
+      "learning_rate": 0.05,
+      "max_iter": 2000,
+      "trees": 1004,
+      "nodes": 511036
+    },
+    "seconds": 298.2,
+    "validation": {
+      "squared_error": 0.01737,
+      "squared_error_games": 0.01992,
+      "squared_error_searches": 0.01552,
+      "cross_entropy": 0.42871,
+      "centipawn_error": 171.45751,
+      "right_order": 0.86201,
+      "winner_picked": 0.68518
+    },
+    "runs": [
+      {
+        "max_leaf_nodes": 15,
+        "learning_rate": 0.1,
+        "max_iter": 2000,
+        "trees": 1890,
+        "nodes": 54810,
+        "seconds": 162.5,
+        "train_squared_error": 0.01434,
+        "validation_squared_error": 0.01813
+      },
+      {
+        "max_leaf_nodes": 63,
+        "learning_rate": 0.1,
+        "max_iter": 2000,
+        "trees": 956,
+        "nodes": 119500,
+        "seconds": 130.9,
+        "train_squared_error": 0.01118,
+        "validation_squared_error": 0.01773
+      },
+      {
+        "max_leaf_nodes": 255,
+        "learning_rate": 0.05,
+        "max_iter": 2000,
+        "trees": 1004,
+        "nodes": 511036,
+        "seconds": 298.2,
+        "train_squared_error": 0.00733,
+        "validation_squared_error": 0.01737
+      }
+    ]
+  },
+  "logistic, fast terms": {
+    "chosen": {
+      "strength": 1e-11
+    },
+    "slope": 0.0048,
+    "tempo": 37.0,
+    "seconds": 56.2,
+    "validation": {
+      "squared_error": 0.02128,
+      "squared_error_games": 0.02427,
+      "squared_error_searches": 0.01912,
+      "cross_entropy": 0.43706,
+      "centipawn_error": 189.68951,
+      "right_order": 0.87973,
+      "winner_picked": 0.67397
+    },
+    "runs": [
+      {
+        "strength": 1e-11,
+        "seconds": 56.2,
+        "train_squared_error": 0.0205,
+        "validation_squared_error": 0.02128
+      },
+      {
+        "strength": 1e-10,
+        "seconds": 48.1,
+        "train_squared_error": 0.02052,
+        "validation_squared_error": 0.02128
+      },
+      {
+        "strength": 1e-09,
+        "seconds": 46.1,
+        "train_squared_error": 0.02063,
+        "validation_squared_error": 0.02132
+      },
+      {
+        "strength": 1e-08,
+        "seconds": 37.4,
+        "train_squared_error": 0.02133,
+        "validation_squared_error": 0.02183
+      },
+      {
+        "strength": 1e-07,
+        "seconds": 27.6,
+        "train_squared_error": 0.0234,
+        "validation_squared_error": 0.0237
+      }
+    ]
+  },
+  "pairs, fast terms": {
+    "chosen": {
+      "strength": 5e-09,
+      "epochs": 19
+    },
+    "weights_in_use": 198754,
+    "seconds": 51.8,
+    "validation": {
+      "squared_error": 0.01804,
+      "squared_error_games": 0.02006,
+      "squared_error_searches": 0.01658,
+      "cross_entropy": 0.42857,
+      "centipawn_error": 178.80981,
+      "right_order": 0.88484,
+      "winner_picked": 0.69259
+    },
+    "runs": [
+      {
+        "strength": 1e-09,
+        "epochs": 19,
+        "seconds": 42.0,
+        "train_squared_error": 0.00921,
+        "validation_squared_error": 0.01843,
+        "by_epoch": [
+          0.01937,
+          0.019,
+          0.01887,
+          0.01915,
+          0.01896,
+          0.01877,
+          0.01877,
+          0.01885,
+          0.01869,
+          0.01858,
+          0.0186,
+          0.01867,
+          0.01855,
+          0.01851,
+          0.0185,
+          0.01846,
+          0.01846,
+          0.01844,
+          0.01843,
+          0.01843
+        ]
+      },
+      {
+        "strength": 2e-09,
+        "epochs": 19,
+        "seconds": 42.1,
+        "train_squared_error": 0.01089,
+        "validation_squared_error": 0.01809,
+        "by_epoch": [
+          0.01935,
+          0.01895,
+          0.01877,
+          0.01899,
+          0.01877,
+          0.01853,
+          0.01851,
+          0.01855,
+          0.01838,
+          0.01826,
+          0.01828,
+          0.01834,
+          0.01821,
+          0.01818,
+          0.01817,
+          0.01813,
+          0.01812,
+          0.01811,
+          0.01809,
+          0.0181
+        ]
+      },
+      {
+        "strength": 5e-09,
+        "epochs": 19,
+        "seconds": 51.8,
+        "train_squared_error": 0.01308,
+        "validation_squared_error": 0.01804,
+        "by_epoch": [
+          0.01936,
+          0.01894,
+          0.01875,
+          0.01892,
+          0.01872,
+          0.01847,
+          0.01844,
+          0.01846,
+          0.01831,
+          0.01819,
+          0.01822,
+          0.01828,
+          0.01815,
+          0.01812,
+          0.01812,
+          0.01808,
+          0.01807,
+          0.01806,
+          0.01804,
+          0.01805
+        ]
+      },
+      {
+        "strength": 1e-08,
+        "epochs": 19,
+        "seconds": 52.1,
+        "train_squared_error": 0.01459,
+        "validation_squared_error": 0.01825,
+        "by_epoch": [
+          0.01942,
+          0.01906,
+          0.01889,
+          0.01905,
+          0.01886,
+          0.01864,
+          0.01861,
+          0.01864,
+          0.01851,
+          0.01839,
+          0.01841,
+          0.01848,
+          0.01835,
+          0.01832,
+          0.01833,
+          0.01828,
+          0.01828,
+          0.01827,
+          0.01825,
+          0.01825
+        ]
+      }
+    ]
+  },
+  "logistic, all positions": {
+    "chosen": {
+      "strength": 1e-11
+    },
+    "slope": 0.0048,
+    "tempo": 154.6,
+    "seconds": 91.9,
+    "validation": {
+      "squared_error": 0.03761,
+      "squared_error_games": 0.04553,
+      "squared_error_searches": 0.03186,
+      "cross_entropy": 0.47448,
+      "centipawn_error": 233.11436,
+      "right_order": 0.8477,
+      "winner_picked": 0.62691
+    },
+    "runs": [
+      {
+        "strength": 1e-11,
+        "seconds": 91.9,
+        "train_squared_error": 0.04792,
+        "validation_squared_error": 0.03761
+      },
+      {
+        "strength": 1e-10,
+        "seconds": 93.1,
+        "train_squared_error": 0.04801,
+        "validation_squared_error": 0.03769
+      },
+      {
+        "strength": 1e-09,
+        "seconds": 91.2,
+        "train_squared_error": 0.04829,
+        "validation_squared_error": 0.03786
+      },
+      {
+        "strength": 1e-08,
+        "seconds": 84.0,
+        "train_squared_error": 0.04897,
+        "validation_squared_error": 0.03813
+      },
+      {
+        "strength": 1e-07,
+        "seconds": 1694.9,
+        "train_squared_error": 0.05016,
+        "validation_squared_error": 0.03884
+      }
+    ]
   }
 }
