@@ -2,9 +2,9 @@ import subprocess
 
 import pytest
 
-from vitaminchess.arena import match, versions
+from vitaminchess.arena import experiments, match, versions
 from vitaminchess.core.ChessEngine import GameState
-from vitaminchess.engines.search import SearchLimits
+from vitaminchess.engines.search import SearchLimits, choose_move
 from vitaminchess.heuristics import DEFAULT_HEURISTICS
 
 
@@ -55,3 +55,17 @@ def test_match_against_an_older_version():
 def test_unknown_version_is_rejected():
     with pytest.raises(ValueError):
         versions.checkout("no-such-version")
+
+
+# v2.8 added the fast engine and plays it by default. The search module's own default stayed alphabeta.
+def test_newer_versions_play_the_fast_engine():
+    frozen = experiments.FROZEN.removeprefix(versions.VERSION)
+    if not has(frozen):
+        pytest.skip("needs the git history with the frozen engine")
+    player = versions.VersionPlayer(frozen, KIWIPETE)
+    try:
+        old = player.choose_move(GameState(KIWIPETE), SearchLimits(depth=4))
+    finally:
+        player.close()
+    new = choose_move(GameState(KIWIPETE), SearchLimits(depth=4), "fast")
+    assert (old.move.getChessNotation(), old.score, old.nodes) == (new.move.getChessNotation(), new.score, new.nodes)
