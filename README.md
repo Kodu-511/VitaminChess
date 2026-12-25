@@ -108,7 +108,7 @@ Knights love the centre. Pawns dream of promotion. Kings get no bonus, they just
 - Fixed: `version:` opponents from v2.8 on played the older `alphabeta` engine, not `fast`
 - All games are in [bench/logs/v2.9](bench/logs/v2.9)
 
-Older versions are in the [release notes](RELEASE_NOTES.md). What each heuristic does and what it gained is in [docs/heuristics.md](docs/heuristics.md).
+The whole 2.x series, from start to end, is summed up in the [2.x notes](V2_NOTES.md). Older versions are in the [release notes](RELEASE_NOTES.md). What each heuristic does and what it gained is in [docs/heuristics.md](docs/heuristics.md).
 
 ## Elo Ladder
 
