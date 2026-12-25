@@ -1,6 +1,6 @@
 #Logistic regression with piece pairs: the logistic model of linear.py plus one weight for every pair of pieces on
 #their squares, such as "own knight on f3 with an enemy bishop on g4"
-#Run: python chess/vitaminchess/learning/pairs.py (after linear.py logistic)
+#Run: python chess/vitaminchess/learning/pairs.py (after linear.py logistic; with --fast after linear.py logistic --fast)
 #The pair weights only learn what the sum of single pieces gets wrong. It never opens the test split.
 import argparse
 import json
@@ -114,9 +114,9 @@ def fit(pairs, base, target, strength, check, epochs=EPOCHS, step=STEP, seed=1):
 shared = {} #the positions, once in each worker process
 
 
-def start_worker(folder):
+def start_worker(path):
     keep_full_speed()
-    with np.load(Path(folder) / "logistic.npz") as saved:
+    with np.load(path) as saved:
         vector = saved["vector"]
     for split in ("train", "validation"):
         data = load_split(split)
@@ -144,13 +144,15 @@ def attempt(strength):
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Fit one weight for every pair of pieces.")
     parser.add_argument("--strengths", type=float, nargs="+", default=STRENGTHS)
+    parser.add_argument("--fast", action="store_true", help="start from the logistic model with only the fast terms")
     parser.add_argument("--out", default=str(MODELS_DIR), help="folder with logistic.npz, and for the trained model")
     parser.add_argument("--report", default=str(REPORT))
     parser.add_argument("--jobs", type=int, default=4, help="fits at the same time")
     args = parser.parse_args(argv)
     keep_full_speed()
+    ending = ", fast terms" if args.fast else ""
     best, runs = None, []
-    with multiprocessing.Pool(args.jobs, start_worker, (args.out,)) as pool:
+    with multiprocessing.Pool(args.jobs, start_worker, (Path(args.out) / ("logistic%s.npz" % ending),)) as pool:
         for run in pool.imap(attempt, args.strengths, chunksize=1):
             print(json.dumps(run[0]), flush=True)
             runs.append(run[0])
@@ -158,8 +160,8 @@ def main(argv=None):
                 best = run
     chosen, errors, weights = best
     print(json.dumps(errors))
-    np.savez_compressed(Path(args.out) / "pairs.npz", weights=weights)
-    save_report("pairs", {"chosen": {name: chosen[name] for name in ("strength", "epochs")},
+    np.savez_compressed(Path(args.out) / ("pairs%s.npz" % ending), weights=weights)
+    save_report("pairs" + ending, {"chosen": {name: chosen[name] for name in ("strength", "epochs")},
                           "weights_in_use": int((weights != 0).sum()), "seconds": chosen["seconds"],
                           "validation": errors, "runs": runs}, args.report)
 

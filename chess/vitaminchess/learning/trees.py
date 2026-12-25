@@ -104,8 +104,8 @@ def forest_settings():
 
 
 def boosted_settings():
-    for leaves in (15, 63):
-        yield {"max_leaf_nodes": leaves, "learning_rate": 0.1, "max_iter": 2000}
+    for leaves, rate in ((15, 0.1), (63, 0.1), (255, 0.05)):
+        yield {"max_leaf_nodes": leaves, "learning_rate": rate, "max_iter": 2000}
 
 
 def train_forest(x, target, settings, check):

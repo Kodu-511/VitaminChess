@@ -196,7 +196,7 @@ chess.com player. Those games are never used for training and stay out of the re
 ## Better training data (v2.6.3)
 
 The v2.3 data had two weak points: every position was quiet and came from a game, and its label was only who won in the end.
-The new data has positions the engine really scores, and each has a Stockfish score. Training on it belongs to v2.7.
+The new data has positions the engine really scores, and each has a Stockfish score. v2.7 trains on it.
 
 From each of the same 84,523 games, with the same split by game:
 
@@ -232,3 +232,106 @@ python chess/vitaminchess/learning/scored_dataset.py
 
 The files go to `data/v2.6`, which is not in git. Counts, settings and checksums are in
 [`bench/learning/scored_dataset.json`](../bench/learning/scored_dataset.json).
+
+## Five kinds of models (v2.7)
+
+v2.7 trains five kinds of models on the same positions and compares them. **None of them is in the engine yet**: v2.8 puts
+the best candidates in and tests them in matches.
+
+### The rules
+
+- **Same positions for all:** the 201,221 quiet training positions of v2.6.3, and 25,827 quiet validation positions to pick
+  settings. The 25,320 quiet test positions were opened once, after the models and the script were committed.
+- **Target:** Stockfish's score as an expected result, `1 / (1 + e^(-0.0048 * score))`.
+- **View:** every model sees the position from the side to move, so both colours are treated the same.
+- **Main number:** squared error of the expected result on quiet positions. Lower is better.
+
+**Why only quiet positions.** In the others a capture is due, and Stockfish's score already includes it. The engine's
+quiescence search plays captures out by itself before it uses the evaluation. The logistic model trained on all positions gave
+155 centipawns just for having the move, and its error on quiet validation positions was 0.0376. Trained on quiet positions it
+gives 36 centipawns and has an error of 0.0201.
+
+### The models
+
+| Version | Model | What it is |
+|---|---|---|
+| v2.7.1 | Logistic regression | The engine's own evaluation with new weights: 803 weights and one for having the move |
+| v2.7.2 | Linear regression | The same weights, fitted to centipawns and not to the expected result |
+| v2.7.3 | Piece pairs | The logistic model plus one weight for every pair of pieces on their squares |
+| v2.7.4 | Random forest | The average of 100 deep trees |
+| v2.7.5 | Boosted trees | 795 smaller trees, each correcting the ones before. A second version starts from the logistic model |
+
+"Fast terms" are versions with only the tables and pawn structure, which is what the engine has on by default.
+
+### Errors on the test positions
+
+| Model | Squared error | Change from logistic (95% range) | Centipawn error | Right order | Winner picked |
+|---|---|---|---|---|---|
+| Engine default (v2.6) | 0.0264 | +0.0060 to +0.0069 | 207 | 87.5% | 67.1% |
+| Handwritten, all terms | 0.0251 | +0.0048 to +0.0056 | 204 | 88.7% | 68.3% |
+| Tuned on game results (v2.3), all terms | 0.0232 | +0.0030 to +0.0035 | 199 | 88.3% | 68.8% |
+| Logistic regression | 0.0200 | | 185 | 89.1% | 68.5% |
+| Logistic regression, fast terms | 0.0212 | +0.0011 to +0.0015 | 189 | 88.2% | 68.1% |
+| Linear regression | 0.0223 | +0.0021 to +0.0026 | 185 | 88.9% | 68.3% |
+| **Piece pairs** | 0.0175 | -0.0027 to -0.0022 | 177 | **89.3%** | **69.7%** |
+| Piece pairs, fast terms | 0.0179 | -0.0023 to -0.0018 | 178 | 88.8% | 69.6% |
+| Random forest | 0.0214 | +0.0010 to +0.0019 | **172** | 86.4% | 68.0% |
+| Boosted trees | 0.0189 | -0.0015 to -0.0007 | 203 | 84.4% | 68.7% |
+| Boosted trees, from logistic | **0.0171** | -0.0031 to -0.0026 | 172 | 86.2% | 69.1% |
+
+- "Right order": of two positions the engine met in the same search, how often the model prefers the one Stockfish prefers, when
+  they differ by at least 50 centipawns. The search only compares positions, so this is close to what it needs. It comes from
+  2,875 pairs, so differences of about 1 point mean little.
+- "Winner picked": how often the side the model prefers won the real game, drawn games left out.
+- The ranges come from resampling whole games.
+
+The trees have the worst order, even the version with the lowest error. A likely reason, not tested: a tree gives similar
+positions the same answer or jumps between them, so it is weak at telling two of them apart.
+
+### Speed
+
+One position at a time in plain Python, like the engine. A depth 3 search takes 28.8 µs for each evaluation it asks for, 4.4 µs
+of them in the evaluation itself.
+
+| Model | One evaluation | The whole search would take |
+|---|---|---|
+| Engine default, logistic with fast terms | 4.4 µs | the same time |
+| Logistic or linear, all terms | 9.1 µs | 1.2 times as long |
+| Piece pairs, fast terms | 18.8 µs | 1.5 times as long |
+| Piece pairs, all terms | 23.5 µs | 1.7 times as long |
+| Random forest | at least 462 µs | at least 17 times as long |
+| Boosted trees | at least 784 µs | at least 28 times as long |
+| Boosted trees, from logistic | at least 610 µs | at least 22 times as long |
+
+The last column is worked out from the times, not measured in a search. The tree times leave out working out the features. The
+boosted times are for smaller versions than the final ones, which are slower still.
+
+### What to take into v2.8
+
+1. **Logistic regression with fast terms.** It costs no extra time and lowers the error from 0.0264 to 0.0212.
+2. **Piece pairs with fast terms.** The largest gain the engine can afford. One move changes only the pairs of the piece that
+   moved or was taken, so the sum can be updated and not added up again. That may win back part of the time.
+3. **Not the trees.** They would slow the search down at least 17 times, and they order positions worse.
+
+A lower error is not a promise: the v2.3 weights also predicted better and did not play better. Only matches can decide.
+
+### Reproduce
+
+Needs the v2.6.3 data. The trees need scikit-learn, for training only. Measure the speed with mains power.
+
+```bash
+python chess/vitaminchess/learning/linear.py logistic
+python chess/vitaminchess/learning/linear.py logistic --fast
+python chess/vitaminchess/learning/linear.py logistic --all-positions
+python chess/vitaminchess/learning/linear.py linear
+python chess/vitaminchess/learning/pairs.py
+python chess/vitaminchess/learning/pairs.py --fast
+python chess/vitaminchess/learning/trees.py forest
+python chess/vitaminchess/learning/trees.py boosted
+python chess/vitaminchess/learning/final.py --final
+python chess/vitaminchess/learning/final.py --speed
+```
+
+Settings and validation errors are in [`models.json`](../bench/learning/models.json), test errors in
+[`models_test.json`](../bench/learning/models_test.json) and times in [`models_speed.json`](../bench/learning/models_speed.json).
+The trained models go to `data/v2.7`, which is not in git.
