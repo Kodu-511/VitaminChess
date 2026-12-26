@@ -128,7 +128,7 @@ Positions searched at depth 3, over 10 test positions. All three pick moves with
 - The search parts of `fast` were not tested one by one, so the gain of each is not known.
 - `fast` always promotes to a queen when it picks a move. The game itself supports every promotion.
 - Two ideas were left untried: tuning the search settings of `fast` with matches, and training on about 634,000 more positions.
-- The chess.com bot ladder in the README has not been played.
+- The engine has not played the chess.com bots, so it has no chess.com rating.
 
 ## Try it
 
