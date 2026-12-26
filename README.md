@@ -13,9 +13,9 @@
 
 An AI-based chess engine that was originally a high school hobby project, now turned into a 3rd semester project for the course AI-211.
 
-The engine started at around 400 Elo (estimated) at depth 3. The goal was to get that up to 1000 Elo with reasonable compute time.
+It is written in Python and rated about **2120 Elo** (95% range 2088 to 2154), from 1,400 games against Stockfish 19 at 300 ms per move. In that time it looks 6 to 7 half-moves ahead, and it scores positions with weights learned from Stockfish's evaluations.
 
-It now measures about **2120 Elo** (95% range 2088 to 2154), from 1,400 games at 300 ms per move. That is on Stockfish 19's scale, not a chess.com rating, and it depends on which Stockfish levels are played. The [report](docs/report.md) covers everything up to v2.9.
+The rating is on Stockfish's scale, not chess.com's, and it depends on which Stockfish levels are played. The [report](docs/report.md) covers everything up to v2.9.
 
 <div align="center">
 <img src="assets/gameplay.png" alt="VitaminChess board with the move log" width="640">
@@ -110,21 +110,24 @@ Knights love the centre. Pawns dream of promotion. Kings get no bonus, they just
 
 The whole 2.x series, from start to end, is summed up in the [2.x notes](V2_NOTES.md). Older versions are in the [release notes](RELEASE_NOTES.md). What each heuristic does and what it gained is in [docs/heuristics.md](docs/heuristics.md).
 
-## Elo Ladder
+## Elo by version
 
-VitaminChess vs the [chess.com](https://www.chess.com/play/computer) bots, climbing one rung at a time.
+Every rating comes from games against Stockfish 19 at 300 ms per move. It is on Stockfish's scale, not chess.com's.
 
-| Bot | Elo | Result | Version |
+| Version | What changed | Elo, levels up to 2100 | Elo, levels up to 2500 |
 |---|---|---|---|
-| Zach | 100 | — | — |
-| Pepe | 150 | — | — |
-| Martin | 250 | — | — |
-| Elani | 400 | — | — |
-| Janjay | 700 | — | — |
-| Maria | 1000 | — | — |
-| Magnus Carlsen | 2882 | 🥀 | — |
+| v2.4 | First measured rating | 1456 | — |
+| v2.5 | Moves found 4 to 5 times faster, more pruning | 1553 | — |
+| v2.6 | Pawn structure, tests at full speed on Windows | 1740 | — |
+| v2.8 | New `fast` engine with learned weights | 2076 | 2173 |
+| **v2.9** | Same engine as v2.8, four times as many games | **2010** | **2120** |
 
-✅ Won · 🤝 Draw · ❌ Lost · — Not played yet
+- **Compare numbers in the same column only.** The rating changes with the Stockfish levels played. v2.4 played levels up to 1700 only.
+- **v2.9 is not weaker than v2.8.** Both play the same, and the v2.9 numbers replace v2.8's because they come from more games.
+- **v2.5 is probably rated too low.** Windows was slowing the engine down, so much of the step to v2.6 is likely the laptop back at full speed.
+- **Not listed:** v2.0 to v2.3 were never rated against Stockfish, and v2.7 plays the same as v2.6.
+
+The games and 95% ranges are in the [2.x notes](V2_NOTES.md#rating).
 
 ## 🪦 Hall of Shame
 
